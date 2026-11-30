@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T00:35:11.873Z",
+  "generatedAt": "2026-11-30T09:14:30.370Z",
   "apps": [
     {
       "appKey": "cbfb03b9f6f6df89afd977a68ecce85b",
@@ -1429,59 +1429,38 @@
     },
     {
       "appKey": "168f71265ff50e97ae9ed249293ceb1f",
-      "buildKey": "710132f9f75a6ed63dbd09de9d97782d",
+      "buildKey": "138752f4f18da07803e2a84f3d66aa1e",
       "name": "[DEV] JBA Indonesia",
-      "icon": "https://loadly.io/image/view/app_icons/f5f2a43a2ced7580a9829af77e4be159/120",
+      "icon": "https://loadly.io/image/view/app_icons/e3f9e55f7c87a6fea14584c49e31aea6/120",
       "platform": "Android",
-      "version": "3.6.0-dev-",
-      "buildVersion": "39",
+      "version": "3.7.0-dev-",
+      "buildVersion": "40",
       "identifier": "id.logique.jbabiddingrevamp.dev",
-      "fileSize": 131541609,
+      "fileSize": 130360267,
       "shortcut": "jba-bidding-dev",
       "installUrl": "https://loadly.io/jba-bidding-dev",
       "channels": [],
-      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/da6cdbbf1d6fa7950c6ca7b899e7729d826039006692312530c2edd3f38ead33",
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/96d902a20856aa31c1c51e8dbba9e054ac9f3c3407f4372be40716746b848441",
       "protection": "Public",
       "isProtected": false,
       "downloadable": true,
-      "created": "2026-11-25 10:29:50",
-      "updated": "2026-11-25 10:29:50",
+      "created": "2026-11-30 07:20:05",
+      "updated": "2026-11-30 07:20:05",
       "account": "default",
       "builds": [
+        {
+          "buildKey": "138752f4f18da07803e2a84f3d66aa1e",
+          "version": "3.7.0-dev-",
+          "buildVersion": "40",
+          "fileSize": 130360267,
+          "created": "2026-11-30 07:20:05"
+        },
         {
           "buildKey": "710132f9f75a6ed63dbd09de9d97782d",
           "version": "3.6.0-dev-",
           "buildVersion": "39",
           "fileSize": 131541609,
           "created": "2026-11-25 10:29:50"
-        },
-        {
-          "buildKey": "21d9dcf3601dc9501c6c13df3409600d",
-          "version": "3.6.0-dev-",
-          "buildVersion": "38",
-          "fileSize": 131471064,
-          "created": "2026-11-23 06:30:25"
-        },
-        {
-          "buildKey": "e2d3f9746b9c00c108b303a5af464d2a",
-          "version": "3.6.0-dev-",
-          "buildVersion": "37",
-          "fileSize": 131328636,
-          "created": "2026-11-23 05:16:23"
-        },
-        {
-          "buildKey": "1c35584ae204343c42a569968f5e82ac",
-          "version": "3.6.0-dev-",
-          "buildVersion": "36",
-          "fileSize": 131331432,
-          "created": "2026-11-20 08:50:19"
-        },
-        {
-          "buildKey": "6295c19729c773dc7d57aa242a4bc39f",
-          "version": "3.6.0-dev-",
-          "buildVersion": "35",
-          "fileSize": 131305844,
-          "created": "2026-11-19 05:23:52"
         }
       ],
       "groupKey": "id.logique.jbabiddingrevamp",
