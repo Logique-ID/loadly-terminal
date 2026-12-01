@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T22:47:36.119Z",
+  "generatedAt": "2026-12-01T11:21:11.447Z",
   "apps": [
     {
       "appKey": "cbfb03b9f6f6df89afd977a68ecce85b",
@@ -445,6 +445,70 @@
       "groupLabel": "Assist Forward"
     },
     {
+      "appKey": "aab983d31b8acb85e9462ac9b845f1e4",
+      "buildKey": "9172e774d9c19955ef155fabbd8fe3e3",
+      "name": "Auction Express [DEV]",
+      "icon": "https://loadly.io/image/view/app_icons/151f258cbab305407cf43c0297bfbb0e/120",
+      "platform": "Android",
+      "version": "1.0.0",
+      "buildVersion": "1",
+      "identifier": "th.co.auctionexpress.auction.dev",
+      "fileSize": 190545775,
+      "shortcut": "ae-auction-dev",
+      "installUrl": "https://loadly.io/ae-auction-dev",
+      "channels": [],
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/677987eed87c8333f28cb23740473b41241db1bc2318b0bf8d6e585883917d0a",
+      "protection": "Public",
+      "isProtected": false,
+      "downloadable": true,
+      "created": "2026-12-01 03:10:32",
+      "updated": "2026-12-01 03:10:32",
+      "account": "account2",
+      "builds": [
+        {
+          "buildKey": "9172e774d9c19955ef155fabbd8fe3e3",
+          "version": "1.0.0",
+          "buildVersion": "1",
+          "fileSize": 190545775,
+          "created": "2026-12-01 03:10:32"
+        }
+      ],
+      "groupKey": "th.co.auctionexpress.auction",
+      "groupLabel": "Auction Express"
+    },
+    {
+      "appKey": "ac4c989bfa36724f0e7f78268e78aa8d",
+      "buildKey": "bef69fb776e4a574ddb01cc79bb8225f",
+      "name": "Auction Express [STG]",
+      "icon": "https://loadly.io/image/view/app_icons/4529da726e7adae13e6f964efff43756/120",
+      "platform": "Android",
+      "version": "1.0.0",
+      "buildVersion": "1",
+      "identifier": "th.co.auctionexpress.auction.stg",
+      "fileSize": 190549231,
+      "shortcut": "ae-auction-stg",
+      "installUrl": "https://loadly.io/ae-auction-stg",
+      "channels": [],
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/f13c6c5bb4e1656111ffcbf8e193402e8b86fa59420aba0bb24796a1f8e45ac4",
+      "protection": "Public",
+      "isProtected": false,
+      "downloadable": true,
+      "created": "2026-12-01 03:06:30",
+      "updated": "2026-12-01 03:06:30",
+      "account": "default",
+      "builds": [
+        {
+          "buildKey": "bef69fb776e4a574ddb01cc79bb8225f",
+          "version": "1.0.0",
+          "buildVersion": "1",
+          "fileSize": 190549231,
+          "created": "2026-12-01 03:06:30"
+        }
+      ],
+      "groupKey": "th.co.auctionexpress.auction",
+      "groupLabel": "Auction Express"
+    },
+    {
       "appKey": "04054db2964ec782855f3d0f3f81adaa",
       "buildKey": "c9e60f5615cb6d0e63480643145f7320",
       "name": "Auction Express Inspection",
@@ -863,25 +927,32 @@
     },
     {
       "appKey": "3bc8caec9367b0b71f05bb170bbe8cbf",
-      "buildKey": "439aa440a596c8b5bc14352adf200b48",
+      "buildKey": "a724a42c428447e3f80ea7ff56e5f26b",
       "name": "Blue-T Dev",
-      "icon": "https://loadly.io/image/view/app_icons/3a6cd2b5db7de63754658a26df66e786/120",
+      "icon": "https://loadly.io/image/view/app_icons/f48444f9b0065071b03c3fe24a6b1145/120",
       "platform": "Android",
-      "version": "3.3.0",
-      "buildVersion": "18",
+      "version": "3.3.1",
+      "buildVersion": "19",
       "identifier": "com.toyotatsusho.automotive.bluetsrilanka.dev",
-      "fileSize": 90987050,
+      "fileSize": 91003990,
       "shortcut": "blue-t-cam-dev",
       "installUrl": "https://loadly.io/blue-t-cam-dev",
       "channels": [],
-      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/799eaadb42d4daf580b32975307e44074391aaa4699536c8fe695c2ad96a5275",
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/988968758f086b0784cd1425cb06460c80e5ec174d7150d0d7f5496e1d522259",
       "protection": "Public",
       "isProtected": false,
       "downloadable": true,
-      "created": "2026-10-16 06:05:55",
-      "updated": "2026-10-16 06:05:55",
+      "created": "2026-12-01 10:11:26",
+      "updated": "2026-12-01 10:11:26",
       "account": "account2",
       "builds": [
+        {
+          "buildKey": "a724a42c428447e3f80ea7ff56e5f26b",
+          "version": "3.3.1",
+          "buildVersion": "19",
+          "fileSize": 91003990,
+          "created": "2026-12-01 10:11:26"
+        },
         {
           "buildKey": "439aa440a596c8b5bc14352adf200b48",
           "version": "3.3.0",
@@ -1429,38 +1500,38 @@
     },
     {
       "appKey": "168f71265ff50e97ae9ed249293ceb1f",
-      "buildKey": "138752f4f18da07803e2a84f3d66aa1e",
+      "buildKey": "93a464f35cbb8722fb544ada0f854b91",
       "name": "[DEV] JBA Indonesia",
-      "icon": "https://loadly.io/image/view/app_icons/e3f9e55f7c87a6fea14584c49e31aea6/120",
+      "icon": "https://loadly.io/image/view/app_icons/56620003aa818cb048151ce2695ad109/120",
       "platform": "Android",
-      "version": "3.7.0-dev-",
-      "buildVersion": "40",
+      "version": "4.0.0-dev-",
+      "buildVersion": "42",
       "identifier": "id.logique.jbabiddingrevamp.dev",
-      "fileSize": 130360267,
+      "fileSize": 130396939,
       "shortcut": "jba-bidding-dev",
       "installUrl": "https://loadly.io/jba-bidding-dev",
       "channels": [],
-      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/96d902a20856aa31c1c51e8dbba9e054ac9f3c3407f4372be40716746b848441",
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/ef9ca49c2600587f1f21a5f4fff9360def2924cd44a93feb2ff1c94499c2ebc3",
       "protection": "Public",
       "isProtected": false,
       "downloadable": true,
-      "created": "2026-11-30 07:20:05",
-      "updated": "2026-11-30 07:20:05",
+      "created": "2026-12-01 10:58:00",
+      "updated": "2026-12-01 10:58:00",
       "account": "default",
       "builds": [
         {
-          "buildKey": "138752f4f18da07803e2a84f3d66aa1e",
-          "version": "3.7.0-dev-",
-          "buildVersion": "40",
-          "fileSize": 130360267,
-          "created": "2026-11-30 07:20:05"
+          "buildKey": "93a464f35cbb8722fb544ada0f854b91",
+          "version": "4.0.0-dev-",
+          "buildVersion": "42",
+          "fileSize": 130396939,
+          "created": "2026-12-01 10:58:00"
         },
         {
-          "buildKey": "710132f9f75a6ed63dbd09de9d97782d",
-          "version": "3.6.0-dev-",
-          "buildVersion": "39",
-          "fileSize": 131541609,
-          "created": "2026-11-25 10:29:50"
+          "buildKey": "0fc503c4b602c053b07b761bddc01b0d",
+          "version": "4.0.0-dev-",
+          "buildVersion": "41",
+          "fileSize": 130394011,
+          "created": "2026-12-01 08:26:57"
         }
       ],
       "groupKey": "id.logique.jbabiddingrevamp",
@@ -1468,52 +1539,31 @@
     },
     {
       "appKey": "5f71dd6619459536d72333344ab8a3a6",
-      "buildKey": "cc5b4fb39c037439188500292e068a0d",
+      "buildKey": "30ccbc9bd4bf3715efa7d651b6c64206",
       "name": "[STG] JBA Indonesia",
-      "icon": "https://loadly.io/image/view/app_icons/95bd8c6dc6138abbe9c6af6b98a14fd5/120",
+      "icon": "https://loadly.io/image/view/app_icons/751ce89ca117a32162004c8b534e2e85/120",
       "platform": "Android",
-      "version": "3.6.0",
-      "buildVersion": "12",
+      "version": "4.0.0",
+      "buildVersion": "13",
       "identifier": "id.logique.jbabiddingrevamp.staging",
-      "fileSize": 123578688,
+      "fileSize": 122534079,
       "shortcut": "jba-bidding-stg",
       "installUrl": "https://loadly.io/jba-bidding-stg",
       "channels": [],
-      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/e243c730a611a1a0dfb500e03366434c607b36192068fe6d791a067f51fddb12",
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/4316cbe78583399937c2257f16a26dec026395100c5ebfbf2c226f769e770fb2",
       "protection": "Public",
       "isProtected": false,
       "downloadable": true,
-      "created": "2026-11-16 03:38:34",
-      "updated": "2026-11-16 03:38:34",
+      "created": "2026-12-01 09:16:58",
+      "updated": "2026-12-01 09:16:58",
       "account": "default",
       "builds": [
         {
-          "buildKey": "cc5b4fb39c037439188500292e068a0d",
-          "version": "3.6.0",
-          "buildVersion": "12",
-          "fileSize": 123578688,
-          "created": "2026-11-16 03:38:34"
-        },
-        {
-          "buildKey": "ef64dc81b2bcd72413823fa9be62afa7",
-          "version": "3.5.0",
-          "buildVersion": "11",
-          "fileSize": 119501753,
-          "created": "2026-11-11 11:24:57"
-        },
-        {
-          "buildKey": "25112ba9d4e6cc8b9fd120f94fae7a0a",
-          "version": "3.3.0",
-          "buildVersion": "10",
-          "fileSize": 118709784,
-          "created": "2026-10-22 07:24:03"
-        },
-        {
-          "buildKey": "792775b1e5fdbb65d7b45e21617e548f",
-          "version": "3.0.0",
-          "buildVersion": "9",
-          "fileSize": 117512941,
-          "created": "2026-10-07 08:55:02"
+          "buildKey": "30ccbc9bd4bf3715efa7d651b6c64206",
+          "version": "4.0.0",
+          "buildVersion": "13",
+          "fileSize": 122534079,
+          "created": "2026-12-01 09:16:58"
         }
       ],
       "groupKey": "id.logique.jbabiddingrevamp",
