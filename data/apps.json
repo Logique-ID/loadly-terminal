@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T11:51:55.745Z",
+  "generatedAt": "2026-12-04T07:29:31.362Z",
   "apps": [
     {
       "appKey": "cbfb03b9f6f6df89afd977a68ecce85b",
@@ -701,25 +701,32 @@
     },
     {
       "appKey": "c07fd875d5499cf6b032d097cf3daea2",
-      "buildKey": "e72d50e8f7a921c6375dddca62f6969b",
+      "buildKey": "a218213c567aad6e764bb2f16967fb94",
       "name": "Blue-T Cambodia",
-      "icon": "https://loadly.io/image/view/app_icons/e963f6b7c1447716d0ad9c54841253c9/120",
+      "icon": "https://loadly.io/image/view/app_icons/0429f0b6751c3b9d5a3b46101915fb01/120",
       "platform": "Android",
-      "version": "3.3.0",
-      "buildVersion": "6",
+      "version": "3.3.1",
+      "buildVersion": "7",
       "identifier": "com.toyotatsusho.automotive.bluetcambodia",
-      "fileSize": 89631704,
+      "fileSize": 89631266,
       "shortcut": "blue-t-cambodia",
       "installUrl": "https://loadly.io/blue-t-cambodia",
       "channels": [],
-      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/22382fcfb16cff8138ab65561bec84fadcbf802654b7186181acfa966ba772f0",
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/ce575f3bb27b4869e4df62166a6d2d9fdb0bb73d04e16367b654a7835ce45e8a",
       "protection": "Public",
       "isProtected": false,
       "downloadable": true,
-      "created": "2026-09-01 09:37:44",
-      "updated": "2026-09-01 09:37:44",
+      "created": "2026-12-03 12:09:17",
+      "updated": "2026-12-03 12:09:17",
       "account": "account2",
       "builds": [
+        {
+          "buildKey": "a218213c567aad6e764bb2f16967fb94",
+          "version": "3.3.1",
+          "buildVersion": "7",
+          "fileSize": 89631266,
+          "created": "2026-12-03 12:09:17"
+        },
         {
           "buildKey": "e72d50e8f7a921c6375dddca62f6969b",
           "version": "3.3.0",
