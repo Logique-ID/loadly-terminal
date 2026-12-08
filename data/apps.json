@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T23:57:47.564Z",
+  "generatedAt": "2026-12-08T08:54:02.002Z",
   "apps": [
     {
       "appKey": "cbfb03b9f6f6df89afd977a68ecce85b",
@@ -1514,25 +1514,32 @@
     },
     {
       "appKey": "168f71265ff50e97ae9ed249293ceb1f",
-      "buildKey": "93a464f35cbb8722fb544ada0f854b91",
+      "buildKey": "e1328b29b92106148f72be224c5b195b",
       "name": "[DEV] JBA Indonesia",
-      "icon": "https://loadly.io/image/view/app_icons/56620003aa818cb048151ce2695ad109/120",
+      "icon": "https://loadly.io/image/view/app_icons/5b215abdb3ff3cc0e9a26a72105e1097/120",
       "platform": "Android",
-      "version": "4.0.0-dev-",
-      "buildVersion": "42",
+      "version": "4.2.0-dev-",
+      "buildVersion": "43",
       "identifier": "id.logique.jbabiddingrevamp.dev",
-      "fileSize": 130396939,
+      "fileSize": 130400355,
       "shortcut": "jba-bidding-dev",
       "installUrl": "https://loadly.io/jba-bidding-dev",
       "channels": [],
-      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/ef9ca49c2600587f1f21a5f4fff9360def2924cd44a93feb2ff1c94499c2ebc3",
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/10e285d9aadb2b5f04485fc72ec9b5f64ab63768084070838205d65d459b6895",
       "protection": "Public",
       "isProtected": false,
       "downloadable": true,
-      "created": "2026-12-01 10:58:00",
-      "updated": "2026-12-01 10:58:00",
+      "created": "2026-12-08 04:37:16",
+      "updated": "2026-12-08 04:37:16",
       "account": "default",
       "builds": [
+        {
+          "buildKey": "e1328b29b92106148f72be224c5b195b",
+          "version": "4.2.0-dev-",
+          "buildVersion": "43",
+          "fileSize": 130400355,
+          "created": "2026-12-08 04:37:16"
+        },
         {
           "buildKey": "93a464f35cbb8722fb544ada0f854b91",
           "version": "4.0.0-dev-",
