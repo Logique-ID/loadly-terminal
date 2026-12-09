@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T21:01:38.710Z",
+  "generatedAt": "2026-12-09T05:22:19.629Z",
   "apps": [
     {
       "appKey": "cbfb03b9f6f6df89afd977a68ecce85b",
@@ -510,25 +510,32 @@
     },
     {
       "appKey": "04054db2964ec782855f3d0f3f81adaa",
-      "buildKey": "3800ed83ffbbb763c97a32e4e1bf5861",
+      "buildKey": "8aa6c516b4a6de3a08e96e90828b0d66",
       "name": "Auction Express Inspection",
-      "icon": "https://loadly.io/image/view/app_icons/93e9a505c6fda48e7f39ea4596c9f0a9/120",
+      "icon": "https://loadly.io/image/view/app_icons/6a955c18c4a7329f19cdbb3ec03ffd64/120",
       "platform": "Android",
       "version": "1.6.7",
-      "buildVersion": "3",
+      "buildVersion": "4",
       "identifier": "id.logique.auctionexpress",
-      "fileSize": 19599090,
+      "fileSize": 20939849,
       "shortcut": "ae-inspection",
       "installUrl": "https://loadly.io/ae-inspection",
       "channels": [],
-      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/27860ede229b12600d171b5ce61d9bb70ff7a75de15869ee22321f3dde2795d6",
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/e8e7b35188bf3fadf9d3c7cb750c86925b46f6bce378ada1fec2fa3cef9dc1ba",
       "protection": "Public",
       "isProtected": false,
       "downloadable": true,
-      "created": "2026-12-07 13:41:14",
-      "updated": "2026-12-07 13:41:14",
+      "created": "2026-12-09 02:13:07",
+      "updated": "2026-12-09 02:13:07",
       "account": "default",
       "builds": [
+        {
+          "buildKey": "8aa6c516b4a6de3a08e96e90828b0d66",
+          "version": "1.6.7",
+          "buildVersion": "4",
+          "fileSize": 20939849,
+          "created": "2026-12-09 02:13:07"
+        },
         {
           "buildKey": "3800ed83ffbbb763c97a32e4e1bf5861",
           "version": "1.6.7",
@@ -1514,45 +1521,45 @@
     },
     {
       "appKey": "168f71265ff50e97ae9ed249293ceb1f",
-      "buildKey": "e1328b29b92106148f72be224c5b195b",
+      "buildKey": "3c3f9e0a8f0c7512ef8ee3c84f5c8ca0",
       "name": "[DEV] JBA Indonesia",
-      "icon": "https://loadly.io/image/view/app_icons/5b215abdb3ff3cc0e9a26a72105e1097/120",
+      "icon": "https://loadly.io/image/view/app_icons/a3c383594e85c48fd0f3926750e81353/120",
       "platform": "Android",
       "version": "4.2.0-dev-",
-      "buildVersion": "43",
+      "buildVersion": "45",
       "identifier": "id.logique.jbabiddingrevamp.dev",
-      "fileSize": 130400355,
+      "fileSize": 130426987,
       "shortcut": "jba-bidding-dev",
       "installUrl": "https://loadly.io/jba-bidding-dev",
       "channels": [],
-      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/10e285d9aadb2b5f04485fc72ec9b5f64ab63768084070838205d65d459b6895",
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/eb2bdb929e91ddbcfff6696cb6200ad64be7d6c01f543fbf116355bb03442ede",
       "protection": "Public",
       "isProtected": false,
       "downloadable": true,
-      "created": "2026-12-08 04:37:16",
-      "updated": "2026-12-08 04:37:16",
+      "created": "2026-12-09 04:58:45",
+      "updated": "2026-12-09 04:58:45",
       "account": "default",
       "builds": [
+        {
+          "buildKey": "3c3f9e0a8f0c7512ef8ee3c84f5c8ca0",
+          "version": "4.2.0-dev-",
+          "buildVersion": "45",
+          "fileSize": 130426987,
+          "created": "2026-12-09 04:58:45"
+        },
+        {
+          "buildKey": "58b6b05a8f3ac260f8d104807e5ec649",
+          "version": "4.2.0-dev-",
+          "buildVersion": "44",
+          "fileSize": 130425051,
+          "created": "2026-12-09 03:59:26"
+        },
         {
           "buildKey": "e1328b29b92106148f72be224c5b195b",
           "version": "4.2.0-dev-",
           "buildVersion": "43",
           "fileSize": 130400355,
           "created": "2026-12-08 04:37:16"
-        },
-        {
-          "buildKey": "93a464f35cbb8722fb544ada0f854b91",
-          "version": "4.0.0-dev-",
-          "buildVersion": "42",
-          "fileSize": 130396939,
-          "created": "2026-12-01 10:58:00"
-        },
-        {
-          "buildKey": "0fc503c4b602c053b07b761bddc01b0d",
-          "version": "4.0.0-dev-",
-          "buildVersion": "41",
-          "fileSize": 130394011,
-          "created": "2026-12-01 08:26:57"
         }
       ],
       "groupKey": "id.logique.jbabiddingrevamp",
