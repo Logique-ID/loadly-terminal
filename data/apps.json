@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T14:00:15.581Z",
+  "generatedAt": "2026-12-14T04:49:10.402Z",
   "apps": [
     {
       "appKey": "cbfb03b9f6f6df89afd977a68ecce85b",
@@ -948,25 +948,32 @@
     },
     {
       "appKey": "3bc8caec9367b0b71f05bb170bbe8cbf",
-      "buildKey": "a724a42c428447e3f80ea7ff56e5f26b",
+      "buildKey": "eef153ca8491805012060e202840b03c",
       "name": "Blue-T Dev",
-      "icon": "https://loadly.io/image/view/app_icons/f48444f9b0065071b03c3fe24a6b1145/120",
+      "icon": "https://loadly.io/image/view/app_icons/eaeb354481e5f9516dff7853875f5aad/120",
       "platform": "Android",
       "version": "3.3.1",
-      "buildVersion": "19",
+      "buildVersion": "20",
       "identifier": "com.toyotatsusho.automotive.bluetsrilanka.dev",
-      "fileSize": 91003990,
+      "fileSize": 91142246,
       "shortcut": "blue-t-cam-dev",
       "installUrl": "https://loadly.io/blue-t-cam-dev",
       "channels": [],
-      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/988968758f086b0784cd1425cb06460c80e5ec174d7150d0d7f5496e1d522259",
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/77eea89feb53f5006f76920d38a4fa04705066c5301fa70e22396bbd3439b636",
       "protection": "Public",
       "isProtected": false,
       "downloadable": true,
-      "created": "2026-12-01 10:11:26",
-      "updated": "2026-12-01 10:11:26",
+      "created": "2026-12-14 02:55:19",
+      "updated": "2026-12-14 02:55:19",
       "account": "account2",
       "builds": [
+        {
+          "buildKey": "eef153ca8491805012060e202840b03c",
+          "version": "3.3.1",
+          "buildVersion": "20",
+          "fileSize": 91142246,
+          "created": "2026-12-14 02:55:19"
+        },
         {
           "buildKey": "a724a42c428447e3f80ea7ff56e5f26b",
           "version": "3.3.1",
@@ -1521,38 +1528,38 @@
     },
     {
       "appKey": "168f71265ff50e97ae9ed249293ceb1f",
-      "buildKey": "26ae0a636ececd8dc58048bedd18466c",
+      "buildKey": "f293416584cd1c5690ac90627e2c34ec",
       "name": "[DEV] JBA Indonesia",
-      "icon": "https://loadly.io/image/view/app_icons/94750205595efe8df9a6beb9c371637d/120",
+      "icon": "https://loadly.io/image/view/app_icons/a858b23cdd704a2ffb8cd5549d400374/120",
       "platform": "Android",
-      "version": "4.2.0-dev-",
-      "buildVersion": "46",
+      "version": "4.3.0-dev-",
+      "buildVersion": "47",
       "identifier": "id.logique.jbabiddingrevamp.dev",
-      "fileSize": 130428143,
+      "fileSize": 130442255,
       "shortcut": "jba-bidding-dev",
       "installUrl": "https://loadly.io/jba-bidding-dev",
       "channels": [],
-      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/fb6f407e6b8bc669153b5127c38f096cbd9ba1ef16ebf4f5a060db9eaa953c34",
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/089219d98eddaa147209311d25d874c91d55bf29aa5f9a6d9deaf87807434c85",
       "protection": "Public",
       "isProtected": false,
       "downloadable": true,
-      "created": "2026-12-09 07:51:20",
-      "updated": "2026-12-09 07:51:20",
+      "created": "2026-12-14 04:16:45",
+      "updated": "2026-12-14 04:16:45",
       "account": "default",
       "builds": [
+        {
+          "buildKey": "f293416584cd1c5690ac90627e2c34ec",
+          "version": "4.3.0-dev-",
+          "buildVersion": "47",
+          "fileSize": 130442255,
+          "created": "2026-12-14 04:16:45"
+        },
         {
           "buildKey": "26ae0a636ececd8dc58048bedd18466c",
           "version": "4.2.0-dev-",
           "buildVersion": "46",
           "fileSize": 130428143,
           "created": "2026-12-09 07:51:20"
-        },
-        {
-          "buildKey": "3c3f9e0a8f0c7512ef8ee3c84f5c8ca0",
-          "version": "4.2.0-dev-",
-          "buildVersion": "45",
-          "fileSize": 130426987,
-          "created": "2026-12-09 04:58:45"
         }
       ],
       "groupKey": "id.logique.jbabiddingrevamp",
