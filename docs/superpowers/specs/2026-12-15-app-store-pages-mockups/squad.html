@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Squad QA page mockup</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.5 "Helvetica Neue",Helvetica,-apple-system,Arial,sans-serif;padding:0 0 24px}
+  .note{color:var(--muted-foreground,#666);margin:0 0 18px;font-size:14px}
+  h1.t{font-size:20px;margin:0 0 4px;color:var(--foreground,#0d0d0d)}
+  h2.s{font-size:16px;margin:28px 0 4px;color:var(--foreground,#0d0d0d)}
+  .stage{background:#e9e9e9;border-radius:14px;padding:24px 14px;display:flex;justify-content:center}
+  .cap{font-size:12px;color:#444;text-align:center;margin-top:8px;font-family:ui-monospace,Menlo,monospace}
+  img.ic{border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.15);flex:none}
+
+  .hd{background:#0d0d0d;color:#fff;padding:16px 26px 16px;border-bottom:3px solid #F5C518}
+  .brand{display:flex;justify-content:space-between;align-items:center}
+  .logo{font-weight:800;letter-spacing:.06em;color:#F5C518;font-size:15px}
+  .tag{font-size:12px;color:#bdbdbd}
+  .hd h3{margin:10px 0 0;font-size:26px;line-height:1.15}
+  .hd p{margin:2px 0 0;font-size:12.5px;color:#bdbdbd}
+  .tools{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .search{flex:1;min-width:180px;background:#1d1d1d;border:1px solid #333;border-radius:10px;color:#9a9a9a;padding:8px 12px;font-size:13.5px}
+  .seg{display:flex;background:#1d1d1d;border:1px solid #333;border-radius:10px;padding:3px}
+  .seg span{font-size:12.5px;font-weight:700;color:#bdbdbd;padding:5px 12px;border-radius:7px}
+  .seg .on{background:#F5C518;color:#0d0d0d}
+
+  .chip{display:inline-block;font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 7px;vertical-align:1px}
+  .c-prod{background:#0d0d0d;color:#F5C518}
+  .c-stg{background:#FFFBE6;color:#2a2a2a;border:1px solid #e6d58f}
+  .c-dev{background:#F7F7F7;color:#444;border:1px solid #ccc}
+  .get{flex:none;background:#F5C518;color:#0d0d0d;font-weight:800;font-size:12px;border-radius:999px;padding:4px 12px;text-decoration:none}
+
+  /* desktop */
+  .desk{width:100%;max-width:1000px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.14);color:#2a2a2a}
+  .bar{background:#d9d9d9;font:12px ui-monospace,Menlo,monospace;color:#444;padding:7px 14px}
+  .body{padding:20px 26px 26px}
+  .lbl{display:flex;justify-content:space-between;align-items:baseline;margin:4px 0 10px}
+  .lbl b{font-size:17px;color:#0d0d0d}.lbl small{font-size:12px;color:#666}
+  .recent{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .rc{background:#F7F7F7;border-radius:14px;padding:12px;box-shadow:0 2px 6px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:8px}
+  .rc.new{background:#FFFBE6;border-top:4px solid #F5C518}
+  .rc .top{display:flex;gap:10px;align-items:center}
+  .rc b{display:block;font-size:14px;color:#0d0d0d;line-height:1.25}
+  .rc small{font-size:12px;color:#666}
+  .rc .bot{display:flex;justify-content:space-between;align-items:center}
+  .proj{margin-top:26px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#666;font-weight:700;padding:6px 10px 8px 0;border-bottom:1px solid #ccc}
+  td{padding:10px 10px 10px 0;border-bottom:1px solid #eee;vertical-align:middle}
+  .an{display:flex;gap:10px;align-items:center}
+  .an b{display:block;color:#0d0d0d;font-size:14px}
+  .an small{color:#666;font-size:12px;font-family:ui-monospace,Menlo,monospace}
+  .cell{display:flex;gap:8px;align-items:center}
+  .cell .v b{font-family:ui-monospace,Menlo,monospace;color:#0d0d0d;font-size:13.5px}
+  .cell .v small{display:block;color:#666;font-size:11.5px}
+  .cell .v .bn{background:#0d0d0d;color:#fff;border-radius:5px;padding:0 5px;font-size:11px;margin-left:3px}
+  .none{color:#999;font-size:12.5px}
+  .fresh{color:#0d0d0d;font-weight:700}
+  .ft{background:#0d0d0d;border-top:2px solid #F5C518;display:flex;justify-content:space-between;padding:12px 26px;font-size:12px;color:#bdbdbd}
+  .ft b{color:#F5C518;letter-spacing:.06em}
+
+  /* phone */
+  .phone{width:340px;max-width:100%;border:9px solid #0d0d0d;border-radius:36px;overflow:hidden;background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.18)}
+  .scr{height:700px;overflow:hidden;position:relative;color:#2a2a2a}
+  .phone .hd{padding:16px 16px 14px}
+  .phone .hd h3{font-size:22px}
+  .hs{display:flex;gap:10px;overflow:hidden;padding:12px 16px 4px}
+  .hs .rc{min-width:150px}
+  .sec{padding:16px 16px 4px;font-weight:700;font-size:16px;color:#0d0d0d}
+  .pr{display:flex;gap:11px;align-items:center;padding:9px 16px}
+  .pr+.pr{border-top:1px solid #eee}
+  .pr b{display:block;font-size:14.5px;color:#0d0d0d}
+  .pr .envs{display:flex;gap:4px;margin-top:3px;flex-wrap:wrap}
+  .pr .get{margin-left:auto}
+  .fade{position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(transparent,#fff)}
+  @media (max-width:760px){.recent{grid-template-columns:1fr 1fr}.body{padding:16px}.hide-s{display:none}}
+</style>
+</head>
+<body>
+  <h1 class="t">Squad QA: <code>/ai</code></h1>
+  <p class="note">Data app asli. Isi squad cuma contoh (Auction Express, Blue-T) sampai lu kasih daftar yang bener. Filter DEV lagi aktif di HP, ALL di laptop.</p>
+
+  <h2 class="s">Laptop: tempat QA kerja sehari-hari</h2>
+  <p class="note">Atas: build yang baru masuk 14 hari terakhir. Bawah: tiap project jadi tabel, baris = app, kolom = env. Nomor build hitam biar QA gampang nyocokin sama tiket.</p>
+  <div class="stage">
+    <div class="desk">
+      <div class="bar">logique-id.github.io/loadly-terminal/ai</div>
+      <div class="hd">
+        <div class="brand"><span class="logo">LOGIQUE</span><span class="tag">QA · internal</span></div>
+        <h3>Squad AI</h3><p>2 projects · 6 apps · synced 15 Dec 2026, 04:50</p>
+        <div class="tools"><div class="search">Search app, version or bundle ID</div><div class="seg"><span class="on">All</span><span>DEV</span><span>STG</span><span>PROD</span></div></div>
+      </div>
+      <div class="body">
+        <div class="lbl"><b>Recently updated</b><small>Last 14 days</small></div>
+        <div class="recent">
+          <div class="rc new"><div class="top"><img class="ic" width="40" height="40" src="https://loadly.io/image/view/app_icons/eaeb354481e5f9516dff7853875f5aad/120" alt=""><div><b>Blue-T Cambodia</b><small>1 day ago</small></div></div><div class="bot"><span><span class="chip c-dev">DEV</span> 3.3.1 (20)</span><a class="get" href="#">GET</a></div></div>
+          <div class="rc new"><div class="top"><img class="ic" width="40" height="40" src="https://loadly.io/image/view/app_icons/6a955c18c4a7329f19cdbb3ec03ffd64/120" alt=""><div><b>AE Inspection</b><small>6 days ago</small></div></div><div class="bot"><span><span class="chip c-prod">PROD</span> 1.6.7 (4)</span><a class="get" href="#">GET</a></div></div>
+          <div class="rc"><div class="top"><img class="ic" width="40" height="40" src="https://loadly.io/image/view/app_icons/0429f0b6751c3b9d5a3b46101915fb01/120" alt=""><div><b>Blue-T Cambodia</b><small>12 days ago</small></div></div><div class="bot"><span><span class="chip c-prod">PROD</span> 3.3.1 (7)</span><a class="get" href="#">GET</a></div></div>
+          <div class="rc"><div class="top"><img class="ic" width="40" height="40" src="https://loadly.io/image/view/app_icons/4529da726e7adae13e6f964efff43756/120" alt=""><div><b>AE Auction</b><small>14 days ago</small></div></div><div class="bot"><span><span class="chip c-stg">STG</span> 1.0.0 (1)</span><a class="get" href="#">GET</a></div></div>
+        </div>
+
+        <div class="proj">
+          <div class="lbl"><b>Auction Express</b><small>2 apps · 5 builds</small></div>
+          <table>
+            <tr><th>App</th><th><span class="chip c-prod">PROD</span></th><th><span class="chip c-stg">STG</span></th><th><span class="chip c-dev">DEV</span></th></tr>
+            <tr><td><div class="an"><img class="ic" width="36" height="36" src="https://loadly.io/image/view/app_icons/6a955c18c4a7329f19cdbb3ec03ffd64/120" alt=""><div><b>Inspection</b><small class="hide-s">id.logique.auctionexpress</small></div></div></td>
+              <td><div class="cell"><a class="get" href="#">GET</a><div class="v"><b>1.6.7</b><span class="bn">4</span><small class="fresh">9 Dec</small></div></div></td>
+              <td><div class="cell"><a class="get" href="#">GET</a><div class="v"><b>1.6.6</b><span class="bn">7</span><small>23 Nov</small></div></div></td>
+              <td><div class="cell"><a class="get" href="#">GET</a><div class="v"><b>1.6.6</b><span class="bn">3</span><small>23 Nov</small></div></div></td></tr>
+            <tr><td><div class="an"><img class="ic" width="36" height="36" src="https://loadly.io/image/view/app_icons/4529da726e7adae13e6f964efff43756/120" alt=""><div><b>Auction</b><small class="hide-s">th.co.auctionexpress.auction</small></div></div></td>
+              <td><span class="none">No build</span></td>
+              <td><div class="cell"><a class="get" href="#">GET</a><div class="v"><b>1.0.0</b><span class="bn">1</span><small>1 Dec</small></div></div></td>
+              <td><div class="cell"><a class="get" href="#">GET</a><div class="v"><b>1.0.0</b><span class="bn">1</span><small>1 Dec</small></div></div></td></tr>
+          </table>
+        </div>
+
+        <div class="proj">
+          <div class="lbl"><b>Blue-T</b><small>4 apps · 6 builds</small></div>
+          <table>
+            <tr><th>App</th><th><span class="chip c-prod">PROD</span></th><th><span class="chip c-stg">STG</span></th><th><span class="chip c-dev">DEV</span></th></tr>
+            <tr><td><div class="an"><img class="ic" width="36" height="36" src="https://loadly.io/image/view/app_icons/0429f0b6751c3b9d5a3b46101915fb01/120" alt=""><div><b>Cambodia</b><small class="hide-s">…bluetcambodia</small></div></div></td>
+              <td><div class="cell"><a class="get" href="#">GET</a><div class="v"><b>3.3.1</b><span class="bn">7</span><small>3 Dec</small></div></div></td>
+              <td><span class="none">No build</span></td>
+              <td><div class="cell"><a class="get" href="#">GET</a><div class="v"><b>3.3.1</b><span class="bn">20</span><small class="fresh">14 Dec</small></div></div></td></tr>
+            <tr><td><div class="an"><img class="ic" width="36" height="36" src="https://loadly.io/image/view/app_icons/558cfde408569db5d82dfa7e4efc1b41/120" alt=""><div><b>Sri Lanka</b><small class="hide-s">…bluetsrilanka</small></div></div></td>
+              <td><span class="none">No build</span></td><td><span class="none">No build</span></td>
+              <td><div class="cell"><a class="get" href="#">GET</a><div class="v"><b>3.1.0</b><span class="bn">4</span><small>5 Aug</small></div></div></td></tr>
+            <tr><td><div class="an"><img class="ic" width="36" height="36" src="https://loadly.io/image/view/app_icons/a6579517bf9b435eeb2d42e91f447a99/120" alt=""><div><b>Japan</b><small class="hide-s">…bluetjapan</small></div></div></td>
+              <td><span class="none">No build</span></td><td><span class="none">No build</span></td>
+              <td><div class="cell"><a class="get" href="#">GET</a><div class="v"><b>3.4.0</b><span class="bn">3</span><small>1 Oct</small></div></div></td></tr>
+            <tr><td><div class="an"><img class="ic" width="36" height="36" src="https://loadly.io/image/view/app_icons/d9f893db64c5284242a6d8dfe04b07cd/120" alt=""><div><b>Demo</b><small class="hide-s">…automotive.bluet</small></div></div></td>
+              <td><div class="cell"><a class="get" href="#">GET</a><div class="v"><b>3.1.0</b><span class="bn">5</span><small>16 Oct</small></div></div></td>
+              <td><span class="none">No build</span></td><td><span class="none">No build</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="ft"><span>Click an app for changelog and version history.</span><span><b>LOGIQUE</b> · logique.co.id</span></div>
+    </div>
+  </div>
+
+  <h2 class="s">HP: install cepat pas testing</h2>
+  <p class="note">Filter DEV aktif → cuma build DEV yang kelihatan. Tiap baris satu app, chip env bisa ditap langsung buat install. Tap nama app → halaman detail.</p>
+  <div class="stage">
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="hd">
+          <div class="brand"><span class="logo">LOGIQUE</span><span class="tag">QA · internal</span></div>
+          <h3>Squad AI</h3><p>2 projects · 6 apps</p>
+          <div class="tools"><div class="search">Search</div></div>
+          <div class="tools" style="margin-top:8px"><div class="seg" style="width:100%;justify-content:space-between"><span>All</span><span class="on">DEV</span><span>STG</span><span>PROD</span></div></div>
+        </div>
+        <div class="sec" style="padding-bottom:0">Recently updated</div>
+        <div class="hs">
+          <div class="rc new"><div class="top"><img class="ic" width="34" height="34" src="https://loadly.io/image/view/app_icons/eaeb354481e5f9516dff7853875f5aad/120" alt=""><div><b>Blue-T KH</b><small>1 day ago</small></div></div><div class="bot"><span style="font-size:12.5px">3.3.1 (20)</span><a class="get" href="#">GET</a></div></div>
+          <div class="rc"><div class="top"><img class="ic" width="34" height="34" src="https://loadly.io/image/view/app_icons/151f258cbab305407cf43c0297bfbb0e/120" alt=""><div><b>AE Auction</b><small>14 days ago</small></div></div><div class="bot"><span style="font-size:12.5px">1.0.0 (1)</span><a class="get" href="#">GET</a></div></div>
+        </div>
+        <div class="sec">Auction Express</div>
+        <div class="pr"><img class="ic" width="44" height="44" src="https://loadly.io/image/view/app_icons/01127bd94b71afcef73be846fd6bf99a/120" alt=""><div><b>Inspection</b><div class="envs"><span class="chip c-dev">DEV 1.6.6 (3)</span></div></div><a class="get" href="#">GET</a></div>
+        <div class="pr"><img class="ic" width="44" height="44" src="https://loadly.io/image/view/app_icons/151f258cbab305407cf43c0297bfbb0e/120" alt=""><div><b>Auction</b><div class="envs"><span class="chip c-dev">DEV 1.0.0 (1)</span></div></div><a class="get" href="#">GET</a></div>
+        <div class="sec">Blue-T</div>
+        <div class="pr"><img class="ic" width="44" height="44" src="https://loadly.io/image/view/app_icons/eaeb354481e5f9516dff7853875f5aad/120" alt=""><div><b>Cambodia</b><div class="envs"><span class="chip c-dev">DEV 3.3.1 (20)</span></div></div><a class="get" href="#">GET</a></div>
+        <div class="pr"><img class="ic" width="44" height="44" src="https://loadly.io/image/view/app_icons/558cfde408569db5d82dfa7e4efc1b41/120" alt=""><div><b>Sri Lanka</b><div class="envs"><span class="chip c-dev">DEV 3.1.0 (4)</span></div></div><a class="get" href="#">GET</a></div>
+        <div class="fade"></div>
+      </div></div>
+      <div class="cap">/ai on a phone</div>
+    </div>
+  </div>
+</body>
+</html>

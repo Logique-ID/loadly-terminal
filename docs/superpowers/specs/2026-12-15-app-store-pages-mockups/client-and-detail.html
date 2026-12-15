@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOGIQUE app store mockup</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.5 "Helvetica Neue",Helvetica,-apple-system,Arial,sans-serif;padding:0 0 24px}
+  .note{color:var(--muted-foreground,#666);margin:0 0 20px;font-size:14px}
+  h1.t{font-size:20px;margin:0 0 4px;color:var(--foreground,#0d0d0d)}
+  h2.s{font-size:16px;margin:28px 0 4px;color:var(--foreground,#0d0d0d)}
+  .stage{background:#e9e9e9;border-radius:14px;padding:28px 16px;display:flex;gap:28px;justify-content:center;flex-wrap:wrap}
+  .cap{font-size:12px;color:#444;text-align:center;margin-top:8px;font-family:ui-monospace,Menlo,monospace}
+
+  /* phone */
+  .phone{width:340px;max-width:100%;border:9px solid #0d0d0d;border-radius:36px;overflow:hidden;background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.18)}
+  .scr{height:680px;overflow:hidden;position:relative;color:#2a2a2a}
+
+  /* brand header */
+  .hd{background:#0d0d0d;color:#fff;padding:16px 18px 14px;border-bottom:3px solid #F5C518}
+  .brand{display:flex;justify-content:space-between;align-items:center}
+  .logo{font-weight:800;letter-spacing:.06em;color:#F5C518;font-size:15px}
+  .tag{font-size:11px;color:#bdbdbd}
+  .hd h3{margin:10px 0 0;font-size:24px;line-height:1.15;color:#fff}
+  .hd p{margin:2px 0 0;font-size:12.5px;color:#bdbdbd}
+
+  /* list page */
+  .sec{padding:16px 18px 4px;font-weight:700;font-size:17px;color:#0d0d0d;display:flex;justify-content:space-between;align-items:baseline}
+  .sec small{font-weight:400;font-size:12px;color:#666}
+  .row{display:flex;gap:12px;align-items:center;padding:11px 18px}
+  .row+.row{border-top:1px solid #eee}
+  .row img{width:58px;height:58px;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.15);flex:none}
+  .row .mid{flex:1;min-width:0}
+  .row b{display:block;font-size:15px;color:#0d0d0d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row small{display:block;font-size:12px;color:#666}
+  .get{flex:none;background:#F5C518;color:#0d0d0d;font-weight:800;font-size:13px;border-radius:999px;padding:6px 16px;text-decoration:none}
+  .chip{display:inline-block;font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 7px;margin-right:4px;vertical-align:1px}
+  .c-prod{background:#0d0d0d;color:#F5C518}
+  .c-stg{background:#FFFBE6;color:#2a2a2a;border:1px solid #e6d58f}
+  .c-dev{background:#F7F7F7;color:#444;border:1px solid #ccc}
+  .feat{margin:14px 18px 2px;border-radius:16px;background:#FFFBE6;padding:14px;display:flex;gap:12px;align-items:center;box-shadow:0 2px 6px rgba(0,0,0,.08);border-top:4px solid #F5C518}
+  .feat img{width:64px;height:64px;border-radius:15px}
+  .feat .k{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#444}
+  .feat b{display:block;font-size:17px;color:#0d0d0d}
+  .feat small{font-size:12px;color:#444}
+
+  /* detail page */
+  .back{font-size:13px;color:#bdbdbd}
+  .dt{padding:18px 18px 0;display:flex;gap:14px}
+  .dt img{width:96px;height:96px;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  .dt h3{margin:2px 0 0;font-size:21px;line-height:1.2;color:#0d0d0d}
+  .dt .dev{font-size:13px;color:#444;font-weight:700}
+  .dt .sub{font-size:12px;color:#666;margin-top:2px}
+  .stats{display:flex;margin:16px 18px 0;border-top:1px solid #eee;border-bottom:1px solid #eee;padding:10px 0}
+  .stats div{flex:1;text-align:center;font-size:11px;color:#666}
+  .stats div+div{border-left:1px solid #eee}
+  .stats b{display:block;font-size:15px;color:#0d0d0d}
+  .inst{display:block;margin:14px 18px 0;text-align:center;background:#F5C518;color:#0d0d0d;font-weight:800;border-radius:14px;padding:12px;text-decoration:none;font-size:15px}
+  .inst2{display:flex;justify-content:center;gap:18px;font-size:12.5px;color:#444;margin:8px 0 0}
+  .blk{margin:18px 18px 0}
+  .blk h4{margin:0 0 6px;font-size:16px;color:#0d0d0d;display:flex;justify-content:space-between;align-items:baseline}
+  .blk h4 small{font-weight:400;font-size:12px;color:#666}
+  .wn{background:#F7F7F7;border-radius:14px;padding:12px 14px;font-size:13.5px;color:#2a2a2a}
+  .wn ul{margin:4px 0 0;padding-left:18px}
+  .hist{font-size:13px}
+  .hist .h{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid #eee}
+  .hist .h b{color:#0d0d0d}
+  .hist .h span{color:#666}
+  .fade{position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(transparent,#fff)}
+
+  /* desktop */
+  .desk{width:100%;max-width:980px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.14);color:#2a2a2a}
+  .bar{background:#d9d9d9;font:12px ui-monospace,Menlo,monospace;color:#444;padding:7px 14px}
+  .dgrid{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;padding:26px 30px 30px}
+  .dgrid .dt{padding:0}
+  .dgrid .stats,.dgrid .blk{margin-left:0;margin-right:0}
+  .side{background:#F7F7F7;border-radius:16px;padding:18px;text-align:center;border-top:4px solid #F5C518;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+  .side .inst{margin:0 0 14px}
+  .qr{width:150px;height:150px;margin:6px auto 8px;background:
+    conic-gradient(#0d0d0d 25%,#fff 0 50%,#0d0d0d 0 75%,#fff 0) 0 0/18px 18px;border:10px solid #fff;outline:1px solid #ddd}
+  .side p{font-size:12.5px;color:#444;margin:0}
+  .ft{background:#0d0d0d;border-top:2px solid #F5C518;display:flex;justify-content:space-between;padding:12px 30px;font-size:12px;color:#bdbdbd}
+  .ft b{color:#F5C518;letter-spacing:.06em}
+  @media (max-width:700px){.dgrid{grid-template-columns:1fr;padding:18px 16px}}
+</style>
+</head>
+<body>
+  <h1 class="t">LOGIQUE app store: mockup v2</h1>
+  <p class="note">Data app asli Auction Express. Teks changelog di bawah cuma contoh karena gw belum lihat isi aslinya. Warna cuma dari palet LOGIQUE: kuning untuk aksi utama, hitam untuk header, abu untuk teks.</p>
+
+  <h2 class="s">1. Etalase client: <code>/ax</code></h2>
+  <p class="note">Gaya rak App Store. Build production terbaru dipajang di atas, sisanya list dengan tombol GET. Chip env: hitam = PROD, kuning muda = STG, abu = DEV.</p>
+  <div class="stage">
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="hd">
+          <div class="brand"><span class="logo">LOGIQUE</span><span class="tag">App builds</span></div>
+          <h3>Auction Express</h3><p>2 apps · updated 9 Dec 2026</p>
+        </div>
+        <div class="feat">
+          <img src="https://loadly.io/image/view/app_icons/6a955c18c4a7329f19cdbb3ec03ffd64/120" alt="">
+          <div style="flex:1;min-width:0"><div class="k">Latest production</div><b>Inspection 1.6.7</b><small>New this week</small></div>
+          <a class="get" href="#">GET</a>
+        </div>
+        <div class="sec">Inspection <small>3 builds</small></div>
+        <div class="row"><img src="https://loadly.io/image/view/app_icons/6a955c18c4a7329f19cdbb3ec03ffd64/120" alt=""><div class="mid"><b>Inspection</b><small><span class="chip c-prod">PROD</span>1.6.7 · 20.9 MB</small></div><a class="get" href="#">GET</a></div>
+        <div class="row"><img src="https://loadly.io/image/view/app_icons/e4e1465db15a8346ac1b996f5dd0533a/120" alt=""><div class="mid"><b>Inspection</b><small><span class="chip c-stg">STG</span>1.6.6 · 19.6 MB</small></div><a class="get" href="#">GET</a></div>
+        <div class="row"><img src="https://loadly.io/image/view/app_icons/01127bd94b71afcef73be846fd6bf99a/120" alt=""><div class="mid"><b>Inspection</b><small><span class="chip c-dev">DEV</span>1.6.6 · 19.7 MB</small></div><a class="get" href="#">GET</a></div>
+        <div class="sec">Auction <small>2 builds</small></div>
+        <div class="row"><img src="https://loadly.io/image/view/app_icons/4529da726e7adae13e6f964efff43756/120" alt=""><div class="mid"><b>Auction</b><small><span class="chip c-stg">STG</span>1.0.0 · 190.5 MB</small></div><a class="get" href="#">GET</a></div>
+        <div class="fade"></div>
+      </div></div>
+      <div class="cap">/ax</div>
+    </div>
+
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="hd" style="padding-bottom:10px">
+          <div class="brand"><span class="back">‹ Auction Express</span><span class="logo">LOGIQUE</span></div>
+        </div>
+        <div class="dt">
+          <img src="https://loadly.io/image/view/app_icons/6a955c18c4a7329f19cdbb3ec03ffd64/120" alt="">
+          <div><h3>Auction Express Inspection</h3><div class="dev">LOGIQUE</div><div class="sub"><span class="chip c-prod">PROD</span>Android</div></div>
+        </div>
+        <div class="stats">
+          <div><b>1.6.7</b>Version</div><div><b>20.9 MB</b>Size</div><div><b>9 Dec</b>Updated</div>
+        </div>
+        <a class="inst" href="#">Install</a>
+        <div class="inst2"><span>Copy link</span><span>Share</span></div>
+        <div class="blk">
+          <h4>What's new <small>Version 1.6.7</small></h4>
+          <div class="wn">Contoh changelog:<ul><li>Faster photo upload on inspection form</li><li>Fixed crash when opening an empty report</li></ul></div>
+        </div>
+        <div class="blk hist">
+          <h4>Version history <small>4 versions</small></h4>
+          <div class="h"><b>1.6.7 (4)</b><span>9 Dec 2026 · +1.3 MB</span></div>
+          <div class="h"><b>1.6.7 (3)</b><span>7 Dec 2026</span></div>
+        </div>
+        <div class="fade"></div>
+      </div></div>
+      <div class="cap">/ax/prod</div>
+    </div>
+  </div>
+
+  <h2 class="s">2. Halaman detail di laptop: <code>/ax/prod</code></h2>
+  <p class="note">Konten sama, QR pindah ke panel samping biar langsung scan pakai HP. Riwayat versi bisa di-expand per versi buat lihat changelog-nya.</p>
+  <div class="stage">
+    <div class="desk">
+      <div class="bar">logique-id.github.io/loadly-terminal/ax/prod</div>
+      <div class="hd" style="padding:14px 30px"><div class="brand"><span class="logo">LOGIQUE</span><span class="tag">Auction Express · App builds</span></div></div>
+      <div class="dgrid">
+        <div>
+          <div class="dt">
+            <img src="https://loadly.io/image/view/app_icons/6a955c18c4a7329f19cdbb3ec03ffd64/120" alt="">
+            <div><h3 style="font-size:28px">Auction Express Inspection</h3><div class="dev">LOGIQUE</div><div class="sub"><span class="chip c-prod">PROD</span>Android · id.logique.auctionexpress</div></div>
+          </div>
+          <div class="stats">
+            <div><b>1.6.7</b>Version</div><div><b>20.9 MB</b>Size</div><div><b>9 Dec 2026</b>Updated</div><div><b>4</b>Versions</div>
+          </div>
+          <div class="blk">
+            <h4>What's new <small>Version 1.6.7 · 9 Dec 2026</small></h4>
+            <div class="wn">Contoh changelog:<ul><li>Faster photo upload on inspection form</li><li>Fixed crash when opening an empty report</li></ul></div>
+          </div>
+          <div class="blk hist">
+            <h4>Version history</h4>
+            <div class="h"><b>1.6.7 (4)</b><span>9 Dec 2026 · 20.9 MB · +1.3 MB ›</span></div>
+            <div class="h"><b>1.6.7 (3)</b><span>7 Dec 2026 · 19.6 MB ›</span></div>
+            <div class="h"><b>1.6.6 (2)</b><span>10 Nov 2026 · 19.6 MB ›</span></div>
+            <div class="h"><b>1.6.5 (1)</b><span>6 Nov 2026 · 19.6 MB ›</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="side">
+            <a class="inst" href="#">Install</a>
+            <div class="qr"></div>
+            <p>Scan with your Android phone to install.</p>
+          </div>
+        </div>
+      </div>
+      <div class="ft"><span>Builds refresh automatically.</span><span><b>LOGIQUE</b> · logique.co.id</span></div>
+    </div>
+  </div>
+</body>
+</html>
