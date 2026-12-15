@@ -13,7 +13,10 @@ import test from 'node:test';
 import { HIDDEN, PAGES, SQUADS } from './loadly.config.mjs';
 import { envOf, resolvePages, slugify } from './pages.mjs';
 
-const realApps = JSON.parse(readFileSync(new URL('../data/apps.json', import.meta.url))).apps;
+// A frozen copy of data/apps.json. Never read the live file here: CI runs the
+// tests before each sync, so a shortcut renamed or deleted on Loadly would fail
+// every later run and stop the site from updating.
+const realApps = JSON.parse(readFileSync(new URL('./fixtures/apps.json', import.meta.url))).apps;
 
 let seq = 0;
 const app = (shortcut, extra = {}) => ({
@@ -131,6 +134,20 @@ test('an unmapped app lands in other with a warning', () => {
   assert.equal(result.other.length, 1);
   assert.equal(result.other[0].name, 'Stray App');
   assert.ok(result.warnings.some((w) => w.includes('stray')));
+});
+
+test('unmapped apps from different sections never merge in other', () => {
+  // Two clients each ship an app called "Portal": neither may vanish.
+  const result = resolvePages(
+    [
+      app('one'),
+      app('portal-a', { groupLabel: 'Portal', groupKey: 'id.a.portal' }),
+      app('portal-b', { groupLabel: 'Portal', groupKey: 'id.b.portal' }),
+    ],
+    { SQUADS: squads, HIDDEN: [], PAGES: { p: { title: 'P', squad: 'ai', apps: ['one'] } } }
+  );
+  assert.equal(result.other.length, 2);
+  assert.ok(result.other.every((row) => row.builds.prod));
 });
 
 test('two builds in one row and env keep the newer one, with a warning', () => {

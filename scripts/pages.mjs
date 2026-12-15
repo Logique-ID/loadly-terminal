@@ -72,12 +72,12 @@ function slugify(text) {
 }
 
 /** Row builder shared by client pages and the "Other" list. */
-function rowCollector(warn) {
+function rowCollector(warn, scopeOf = () => '') {
   const rows = new Map();
   const updatedOf = new Map();
   return {
     add(app, name, env, where) {
-      const key = `${name}\u0000${app.platform}`;
+      const key = `${scopeOf(app)}\u0000${name}\u0000${app.platform}`;
       let row = rows.get(key);
       if (!row) {
         row = { slug: slugify(name), name, platform: app.platform, builds: {} };
@@ -170,7 +170,9 @@ function resolvePages(apps, { PAGES = {}, SQUADS = {}, HIDDEN = [] }) {
     pages.push({ slug, title: page.title, squad: page.squad, rows });
   }
 
-  const others = rowCollector(warn);
+  // Nobody chose these names, so two unrelated apps can clean to the same one.
+  // Scope rows by section so neither disappears behind the other.
+  const others = rowCollector(warn, (app) => app.groupKey ?? app.shortcut ?? '');
   for (const app of apps) {
     if (mapped.has(app.buildKey) || hidden.has(app.buildKey)) continue;
     const name = cleanName(app.groupLabel) || app.name;

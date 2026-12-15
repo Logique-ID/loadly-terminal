@@ -36,6 +36,7 @@ browser ──> worker/index.js ──(checks published apps.json)──> Loadly
 | `scripts/changelog.test.mjs` | Tests for `cleanChangelog`. |
 | `scripts/pages.test.mjs` | Tests for `envOf`, `slugify`, `resolvePages`, including the real config. |
 | `scripts/build-site.test.mjs` | Tests for `buildSite`: paths, root prefixes, versioned assets, 404, config errors. |
+| `scripts/fixtures/apps.json` | Frozen `apps.json` for `pages.test.mjs` and `build-site.test.mjs`. Tests never read the live `data/apps.json`. |
 | `worker/index.js` | Cloudflare Worker: `GET /<buildKey>` → 302 to a fresh signed APK URL. |
 | `worker/wrangler.toml` | Worker config. `APPS_URL` points at the published `data/apps.json`. |
 | `.github/workflows/sync.yml` | Test, sync, commit, `build-site.mjs` and Pages deploy of `_site/`. Every 30 min, on push to `main`, manual. |
@@ -86,7 +87,7 @@ browser ──> worker/index.js ──(checks published apps.json)──> Loadly
 | --- | --- |
 | `envOf` | `prod` / `stg` / `dev` from name brackets, identifier suffix (dotted or glued) or shortcut; default `prod`. Exported. |
 | `slugify` | Row name → URL slug (`Opportunity Management` → `opportunity-management`). Exported. |
-| `rowCollector` | Merges builds with the same row name and platform into one row; the newer build wins a duplicate env. |
+| `rowCollector` | Merges builds with the same row name and platform (and, for "Other", the same `groupKey`) into one row; the newer build wins a duplicate env. |
 | `resolvePages` | `apps` + `{ PAGES, SQUADS, HIDDEN }` → `{ pages, squads, other, warnings, errors }`. Exported. |
 
 ## scripts/build-site.mjs

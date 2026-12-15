@@ -102,7 +102,9 @@ changelog cleaning (`scripts/changelog.test.mjs`), page resolution
 (`scripts/build-site.test.mjs`). When you change `groupKeyFor`, `cleanName`,
 `assignGroups`, `compareApps`, `parseSignedUrl`, `parseAccounts`,
 `cleanChangelog`, `envOf`, `slugify`, `resolvePages` or `buildSite`, add a
-case (`groupKeyOf` too). `worker/index.js` has no tests. UI changes have no tests; check them with `npm run serve` against a
+case (`groupKeyOf` too). Tests read the frozen `scripts/fixtures/apps.json`,
+never the live `data/apps.json`: CI tests before it syncs, so a test tied to
+live data would fail forever after a Loadly rename and freeze the site. `worker/index.js` has no tests. UI changes have no tests; check them with `npm run serve` against a
 real `data/apps.json`.
 
 ## Deploy

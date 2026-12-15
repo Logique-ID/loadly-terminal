@@ -7,7 +7,7 @@
  */
 
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,14 +15,25 @@ import test, { after, before } from 'node:test';
 
 import { buildSite } from './build-site.mjs';
 
-const root = resolve(fileURLToPath(import.meta.url), '../..');
+const repo = resolve(fileURLToPath(import.meta.url), '../..');
+let root;
 let out;
 
+// The build reads <root>/data/apps.json. Point it at the frozen fixture, not
+// the live file CI rewrites, so a Loadly rename cannot fail the tests.
 before(async () => {
+  root = mkdtempSync(join(tmpdir(), 'loadly-root-'));
+  cpSync(join(repo, 'index.html'), join(root, 'index.html'));
+  cpSync(join(repo, 'assets'), join(root, 'assets'), { recursive: true });
+  mkdirSync(join(root, 'data'));
+  cpSync(join(repo, 'scripts/fixtures/apps.json'), join(root, 'data/apps.json'));
   out = mkdtempSync(join(tmpdir(), 'loadly-site-'));
   await buildSite({ root, out, version: 'abc' });
 });
-after(() => rmSync(out, { recursive: true, force: true }));
+after(() => {
+  rmSync(out, { recursive: true, force: true });
+  rmSync(root, { recursive: true, force: true });
+});
 
 const page = (path) => readFileSync(join(out, path, 'index.html'), 'utf8');
 

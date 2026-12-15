@@ -72,6 +72,7 @@ The site is live at <https://logique-id.github.io/loadly-terminal/>.
 | `scripts/changelog.test.mjs` | `npm test`: how changelogs are cleaned and capped. |
 | `scripts/pages.test.mjs` | `npm test`: how apps map to page rows and environments. |
 | `scripts/build-site.test.mjs` | `npm test`: the generated `_site/` tree. |
+| `scripts/fixtures/apps.json` | Frozen copy of `data/apps.json` the tests use, so a Loadly rename cannot fail CI. |
 | `worker/` | Cloudflare Worker that turns a click into a fresh signed download link. |
 | `docs/INDEX.md` | File and function map. |
 | `.env.example` | Template for `.env`. |
@@ -138,8 +139,8 @@ from any account.
 
 ## Channels
 
-If an app is distributed through channels, the card shows the channel links
-instead of the app's direct link.
+Channel links are a way to hand out one app under several Loadly shortcuts
+(for example a QA and a client channel).
 
 The Loadly API has no endpoint that lists channels — `buildChannelShortcut` is
 only an upload parameter, and no read endpoint returns channel data. So
