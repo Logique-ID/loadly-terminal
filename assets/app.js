@@ -549,8 +549,7 @@
         getButton(app, false),
         el('div', { className: 'cell-v' }, [
           el('b', {}, app.version || '?'),
-          app.buildVersion ? el('span', { className: 'bn', title: 'Build number' }, app.buildVersion) : null,
-          el('span', { className: 'muted' }, formatDate(app.updated)),
+          el('span', { className: 'muted' }, [app.buildVersion ? `Build ${app.buildVersion}` : null, formatDate(app.updated)].filter(Boolean).join(' · ')),
         ]),
       ]);
 
@@ -588,7 +587,7 @@
             el('div', {}, [
               href(row) ? el('a', { className: 'an-name', href: href(row) }, row.name) : el('span', { className: 'an-name' }, row.name),
               lockBadge(app),
-              el('span', { className: 'mono muted' }, [app.platform === 'iOS' ? 'iOS · ' : '', app.identifier || '']),
+              el('span', { className: 'mono muted', title: app.identifier || '' }, [app.platform === 'iOS' ? 'iOS · ' : '', app.identifier || '']),
             ]),
           ]);
         };

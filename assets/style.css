@@ -224,7 +224,9 @@ div.changelog p { margin: 0 0 4px; }
 .card-bot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; }
 
 .table-wrap { overflow-x: auto; }
-.grid { width: 100%; border-collapse: collapse; font-size: 14px; }
+.grid { width: 100%; border-collapse: collapse; font-size: 14px; table-layout: fixed; }
+/* Same App column width in every section, so PROD/STG/DEV line up down the page. */
+.grid th:first-child { width: 34%; }
 .grid th { text-align: left; padding: 6px 12px 8px 0; border-bottom: 1px solid var(--line); }
 .grid th:first-child { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .grid td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
@@ -233,9 +235,13 @@ div.changelog p { margin: 0 0 4px; }
 .an-name { font-weight: 700; color: var(--black); text-decoration: none; }
 a.an-name:hover { text-decoration: underline; }
 .cell { display: flex; gap: 8px; align-items: center; }
-.cell-v { display: flex; flex-direction: column; line-height: 1.25; }
-.cell-v b { font-family: var(--mono); color: var(--black); font-size: 13px; }
-.bn { align-self: flex-start; background: var(--black); color: var(--white); border-radius: 5px; padding: 0 5px; font-size: 11px; font-weight: 700; margin: 2px 0; }
+.cell-v { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
+.cell-v b { color: var(--black); font-size: 14px; overflow-wrap: anywhere; }
+.cell-v .muted { font-size: 12px; }
+.grid td:first-child { padding-right: 20px; }
+.an { min-width: 0; }
+.an-name { overflow-wrap: anywhere; }
+.an .mono { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .none { color: var(--muted); font-size: 13px; }
 
 /* ---------- breakpoints */
