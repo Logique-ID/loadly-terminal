@@ -42,6 +42,7 @@ browser ──> worker/index.js ──(checks published apps.json)──> Loadly
 | `.github/workflows/sync.yml` | Test, sync, commit, `build-site.mjs` and Pages deploy of `_site/`. Every 30 min, on push to `main`, manual. |
 | `.env.example` | Template for `.env` (`LOADLY_API_KEY`, optional `LOADLY_API_KEYS`). |
 | `package.json` | `test`, `sync`, `build`, `serve` scripts. No dependencies. |
+| `docs/screenshots/app-store-pages/` | Screenshots of the app store pages for the PR that added them. Not deployed. |
 | `.nojekyll` | Stops GitHub Pages from running Jekyll on the site. |
 
 ## scripts/loadly.config.mjs
