@@ -192,6 +192,12 @@
     return el('span', { className: `chip chip-${env}` }, text || ENV_LABEL[env]);
   }
 
+  // Password, invitation or question apps on Loadly. Nothing about the
+  // protection itself is published, only that it exists.
+  function lockBadge(app) {
+    return app && app.isProtected ? el('span', { className: 'lock', title: 'Protected on Loadly', 'aria-label': 'Protected' }, '🔒') : null;
+  }
+
   function appIcon(app, size) {
     if (!app || !app.icon) return el('span', { className: 'icon icon-empty', style: `width:${size}px;height:${size}px` });
     return el('img', {
@@ -274,7 +280,7 @@
         href
           ? el('a', { className: 'row-name stretch', href }, name)
           : el('span', { className: 'row-name' }, name),
-        el('span', { className: 'row-meta' }, [envChip(env), ' ', meta]),
+        el('span', { className: 'row-meta' }, [envChip(env), ' ', meta, lockBadge(app)]),
       ]),
       getButton(app, false),
     ]);
@@ -444,7 +450,7 @@
       el('div', {}, [
         el('h1', {}, row.name),
         el('div', { className: 'by' }, 'LOGIQUE'),
-        el('div', { className: 'sub' }, [envChip(env), ' ', app.platform, app.identifier ? el('span', { className: 'wide-only' }, ` · ${app.identifier}`) : null]),
+        el('div', { className: 'sub' }, [envChip(env), ' ', app.platform, app.identifier ? el('span', { className: 'wide-only' }, ` · ${app.identifier}`) : null, lockBadge(app)]),
       ]),
     ]);
 
@@ -581,6 +587,7 @@
             appIcon(app, 36),
             el('div', {}, [
               href(row) ? el('a', { className: 'an-name', href: href(row) }, row.name) : el('span', { className: 'an-name' }, row.name),
+              lockBadge(app),
               el('span', { className: 'mono muted' }, [app.platform === 'iOS' ? 'iOS · ' : '', app.identifier || '']),
             ]),
           ]);

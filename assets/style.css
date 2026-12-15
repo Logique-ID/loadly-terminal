@@ -271,3 +271,4 @@ a.an-name:hover { text-decoration: underline; }
     box-shadow: var(--shadow);
   }
 }
+.lock { margin-left: 6px; font-size: 0.85em; }
