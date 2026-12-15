@@ -12,7 +12,7 @@ apps.json + PAGES/SQUADS/HIDDEN ──(scripts/build-site.mjs via pages.mjs)─�
     _site/data/pages.json             (rows per page, build only)
 _site/data/*.json ──(fetch)──> assets/app.js ──> route() by <body data-view>
 
-Click "GET" / "Install" with DOWNLOAD_BASE set:
+Click the download icon / "Install" with DOWNLOAD_BASE set:
 browser ──> worker/index.js ──(checks published apps.json)──> Loadly /app/install ──302──> signed APK URL
 ```
 
@@ -113,8 +113,9 @@ data-page data-app>`.
 | `pageHref`, `findPage`, `buildOf`, `envsOf`, `appsOfRows` | Links and lookups over `pages.json` rows. |
 | `wordmark`, `header`, `footer` | Page chrome. |
 | `envChip`, `lockBadge`, `appIcon` | PROD/STG/DEV chip, lock for `isProtected` apps, app icon. |
-| `openLink` | "Open" / "Open in Loadly" link to the app's loadly.io page. |
-| `getButton` | GET/Install: worker link for downloadable Android builds, else a valid `downloads.json` link, else `openLink`. iOS always gets `openLink`. |
+| `ICONS`, `icon`, `buttonContent` | Inline SVG line icons (download, external) built with `createElementNS`. Small buttons are icon-only with `aria-label` and `title`; big ones add text. |
+| `openLink` | Open-in-new-tab icon / "Open in Loadly" link to the app's loadly.io page. |
+| `getButton` | Download icon / "Install": worker link for downloadable Android builds, else a valid `downloads.json` link, else `openLink`. iOS always gets `openLink`. |
 | `changelogBlock` | Changelog as text; bullet lines become a list. |
 | `buildRow`, `notFound` | One build row; the "not found" state. |
 | `renderClient` | `/<client>`: featured newest PROD build, then a section per app row. |

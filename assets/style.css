@@ -130,8 +130,12 @@ h1, h2 { margin: 0; color: var(--black); }
   border-radius: 999px;
 }
 .btn:hover { background: #e5b609; }
-.btn-pill { font-size: 13px; padding: 6px 16px; }
-.btn-big { display: block; font-size: 16px; padding: 13px; border-radius: 14px; }
+.btn-pill { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 32px; padding: 0; }
+.btn-big { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; padding: 13px; border-radius: 14px; }
+.btn-big .ic { width: 18px; height: 18px; }
+.ic { display: block; flex: none; }
+/* One line, cut with an ellipsis (recent cards). */
+.one-line, .card-name { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .btn-quiet { background: var(--card); border: 1px solid var(--line); color: var(--black); }
 .btn-quiet:hover { background: #ececec; }
 
@@ -218,7 +222,7 @@ div.changelog p { margin: 0 0 4px; }
 .recent { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 .card { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 12px; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); }
 .card-new { background: var(--tint); border-top: 4px solid var(--yellow); }
-.card-top { display: flex; gap: 10px; align-items: center; }
+.card-top { display: flex; gap: 10px; align-items: center; min-width: 0; }
 .card-top > div { min-width: 0; display: flex; flex-direction: column; }
 .card-name { font-weight: 700; color: var(--black); }
 .card-bot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; }

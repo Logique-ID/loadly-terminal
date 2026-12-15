@@ -211,6 +211,36 @@
     });
   }
 
+  // Line icons (24px grid, Feather style), built node by node: no innerHTML.
+  const ICONS = {
+    download: [
+      ['path', { d: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4' }],
+      ['polyline', { points: '7 10 12 15 17 10' }],
+      ['line', { x1: 12, y1: 15, x2: 12, y2: 3 }],
+    ],
+    external: [
+      ['path', { d: 'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6' }],
+      ['polyline', { points: '15 3 21 3 21 9' }],
+      ['line', { x1: 10, y1: 14, x2: 21, y2: 3 }],
+    ],
+  };
+
+  function icon(name) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    const attrs = { viewBox: '0 0 24 24', width: 16, height: 16, fill: 'none', stroke: 'currentColor', 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', class: 'ic' };
+    for (const [key, value] of Object.entries(attrs)) svg.setAttribute(key, value);
+    for (const [tag, shapeAttrs] of ICONS[name]) {
+      const shape = document.createElementNS(NS, tag);
+      for (const [key, value] of Object.entries(shapeAttrs)) shape.setAttribute(key, value);
+      svg.append(shape);
+    }
+    return svg;
+  }
+
+  // Small buttons are icon-only (label in aria-label and tooltip); big ones keep their text.
+  const buttonContent = (name, text, big) => (big ? [icon(name), el('span', {}, text)] : [icon(name)]);
+
   function openLink(app, big) {
     if (!app.installUrl) return null;
     return el(
@@ -221,8 +251,9 @@
         target: '_blank',
         rel: 'noreferrer',
         'aria-label': `Open ${app.name} on Loadly`,
+        title: 'Open in Loadly',
       },
-      big ? 'Open in Loadly' : 'Open'
+      buttonContent('external', 'Open in Loadly', big)
     );
   }
 
@@ -233,22 +264,22 @@
    */
   function getButton(app, big) {
     const className = big ? 'btn btn-big' : 'btn btn-pill';
-    const label = big ? 'Install' : 'GET';
+    const label = () => buttonContent('download', 'Install', big);
     const aria = `Download ${app.name} ${app.version || ''}`.trim();
     if (app.platform !== 'Android' || !app.downloadable) return openLink(app, big);
 
     if (DOWNLOAD_BASE && app.buildKey) {
       return el(
         'a',
-        { className, href: `${DOWNLOAD_BASE}/${encodeURIComponent(app.buildKey)}`, rel: 'noreferrer', 'aria-label': aria },
-        label
+        { className, href: `${DOWNLOAD_BASE}/${encodeURIComponent(app.buildKey)}`, rel: 'noreferrer', 'aria-label': aria, title: 'Download APK' },
+        label()
       );
     }
 
     const download = state.downloads[app.buildKey];
     const expired = () => !download || !download.url || (download.expiresAt && Date.parse(download.expiresAt) - 60000 < Date.now());
     if (expired()) return openLink(app, big);
-    const link = el('a', { className, href: download.url, 'aria-label': aria }, label);
+    const link = el('a', { className, href: download.url, 'aria-label': aria, title: 'Download APK' }, label());
     link.addEventListener('click', (event) => {
       if (!expired()) return;
       event.preventDefault();
@@ -652,11 +683,11 @@
                       section.page
                         ? el('a', { className: 'card-name stretch', href: pageHref(section.page.slug, row.slug, env) }, row.name)
                         : el('span', { className: 'card-name' }, row.name),
-                      el('span', { className: 'muted' }, [section.page ? section.page.title : 'Other', ' · ', formatRelative(app.updated)]),
+                      el('span', { className: 'muted one-line' }, [section.page ? section.page.title : 'Other', ' · ', formatRelative(app.updated)]),
                     ]),
                   ]),
                   el('div', { className: 'card-bot' }, [
-                    el('span', {}, [envChip(env), ` ${app.version || '?'}${app.buildVersion ? ` (${app.buildVersion})` : ''}`]),
+                    el('span', { className: 'one-line' }, [envChip(env), ` ${app.version || '?'}${app.buildVersion ? ` (${app.buildVersion})` : ''}`]),
                     getButton(app, false),
                   ]),
                 ])

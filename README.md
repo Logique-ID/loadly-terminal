@@ -199,8 +199,8 @@ identifier in Loadly (`id.logique.jbainventory.dev`) and the warning goes away.
 
 ## Download buttons
 
-Each downloadable Android build gets a **GET** button (**Install** on its app
-page) that fetches the build
+Each downloadable Android build gets a download-icon button (**Install** on
+its app page) that fetches the build
 straight from Loadly storage, so the user skips the loadly.io install page.
 
 The browser cannot call `/app/install` itself because that endpoint needs the
@@ -208,8 +208,9 @@ API key. `npm run sync` calls it once per app, keeps the 302 target (a signed
 URL that expires about an hour later) and writes it to `data/downloads.json`.
 That file changes on every sync, so it is gitignored and only deployed. CI runs
 every 30 minutes to keep a valid link live, but GitHub often runs scheduled
-workflows hours late. Once a link has expired the button becomes **Open in
-Loadly**, which opens the app's loadly.io page in a new tab.
+workflows hours late. Once a link has expired the button becomes an
+open-in-new-tab icon (**Open in Loadly** on the app page), which opens the
+app's loadly.io page in a new tab.
 
 ### Download worker (links that never expire)
 
