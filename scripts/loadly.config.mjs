@@ -110,6 +110,114 @@ export const DEDUPE_PAGES = true;
 export const CHANNELS = {};
 
 /**
+ * QA squads, each with its own page (/ai, /ad, /jw). A squad page shows the
+ * client pages in PAGES whose `squad` names it. Exactly one squad is the
+ * default: its page also lists every app that is on no client page, so a new
+ * app nobody mapped yet is never invisible.
+ */
+export const SQUADS = {
+  ai: { title: 'Squad AI', default: true },
+  ad: { title: 'Squad AD' },
+  jw: { title: 'Squad JW' },
+};
+
+/**
+ * Shortcuts left off every page on purpose, including / and the default
+ * squad's "Other" section. The sync still publishes them in apps.json, so the
+ * worker can serve them, and `npm run build` warns if one matches no app.
+ */
+export const HIDDEN = [
+  'OywxN4aa', // HINO-CONNECT 1.8 (default account), superseded by WoAHh4y9 (1.9)
+];
+
+/** Entries for several builds of one app row: same name, different env. */
+const named = (app, ...shortcuts) => shortcuts.map((shortcut) => ({ shortcut, app }));
+
+/**
+ * Client pages, keyed by URL slug: /ax, and one detail page per app row at
+ * /ax/<row slug>. Key order is page order on /.
+ *
+ * `apps` lists Loadly shortcuts. A plain string uses the app's section label
+ * as the row name and reads the environment (prod/stg/dev) from its bundle
+ * identifier, name and shortcut. An object overrides either:
+ *
+ *   { shortcut: 'blue-t-cam-dev', app: 'Blue-T', env: 'dev' }
+ *
+ * Builds with the same row name and platform share one row; the row slug is
+ * the name in lowercase with dashes (Inspection -> /ax/inspection). Run
+ * `npm run build` after editing: it fails on a bad or duplicate slug and warns
+ * on a shortcut that matches no app.
+ */
+export const PAGES = {
+  ax: {
+    title: 'Auction Express',
+    squad: 'ai',
+    apps: [
+      ...named('Inspection', 'ae-inspection', 'ae-inspect-stg', 'ax-inspect-dev'),
+      ...named('Auction', 'ae-auction-stg', 'ae-auction-dev'),
+    ],
+  },
+  'blue-t-cambodia': {
+    title: 'Blue-T Cambodia',
+    squad: 'ai',
+    apps: [
+      // blue-t-cam-dev carries the Sri Lanka bundle identifier but is the
+      // Cambodia DEV build.
+      ...named('Blue-T', 'blue-t-cambodia', 'blue-t-cam-dev'),
+      ...named('Opportunity Management', 'opp-mgmt-kh'),
+      ...named('Posting Tool', 'posting-tool-kh'),
+    ],
+  },
+  'blue-t-srilanka': {
+    title: 'Blue-T Sri Lanka',
+    squad: 'ai',
+    apps: [
+      ...named('Blue-T', 'bluet-lk-dev'),
+      ...named('Blue-T Demo', 'blue-t-demo'),
+      // The STG/DEV builds embed srilanka.blue-t.tech (checked 2026-12-15).
+      ...named('Opportunity Management', 'opp-mgmt-lk', 'opp-mgmt-stg', 'ZQ81vzcv'),
+      ...named('Posting Tool', 'posting-tool-lk', 'posting-tool-stg', 'B6L7MgiO'),
+    ],
+  },
+  'blue-t-japan': {
+    title: 'Blue-T Japan',
+    squad: 'ai',
+    apps: [...named('Blue-T', 'blue-t-japan-dev')],
+  },
+  'assist-forward': {
+    title: 'Assist Forward',
+    squad: 'ai',
+    apps: [
+      ...named('Assist Forward', 'apple-af', 'apple-af-stg', 'apple-af-dev'),
+      ...named('AF Inspect', 'af-inspect'),
+    ],
+  },
+  jba: {
+    title: 'JBA',
+    squad: 'ad',
+    apps: [
+      ...named('JBA Indonesia', 'jba-bidding', 'jba-bidding-stg', 'jba-bidding-dev'),
+      ...named('JBA Indonesia iOS', 'jba-bidding-ios'),
+      ...named('BASTK', 'jba-ebastk-stg', 'jba-ebastk-dev'),
+      ...named('Inventory Flow Control', 'jba-inv-live', 'jba-inv-stg', 'jba-inv-dev'),
+      ...named('Car Inspection', 'jba-car-inspect'),
+      ...named('Bike Inspection', 'jba-bike-inspect'),
+      ...named('Inspire', 'inspection_', 'inspection-dev_'),
+    ],
+  },
+  guzzila: {
+    title: 'Guzzilla',
+    squad: 'ad',
+    apps: [...named('Guzzilla', 'guzilla-prd', 'guzilla-stg', 'guzilla-dev')],
+  },
+  hino: {
+    title: 'HINO',
+    squad: 'jw',
+    apps: [...named('HINO-CONNECT', 'WoAHh4y9')],
+  },
+};
+
+/**
  * Environment suffixes that mark a variant of the same product. Stripped from
  * a bundle identifier — both as a whole dot segment (id.foo.dev) and as a glued
  * tail on the last segment (com.foo.barstaging) — to derive its group key.
