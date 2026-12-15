@@ -51,6 +51,7 @@ export const FIELDS = {
   installType: ['buildInstallType', 'appInstallType'],
   created: ['buildCreated'],
   updated: ['buildUpdated'],
+  changelog: ['buildUpdateDescription'],
 };
 
 /** buildType -> platform label. */
