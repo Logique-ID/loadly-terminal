@@ -1,9 +1,10 @@
 # CLAUDE.md
 
-Static page listing every Loadly app distribution link. A Node script pulls the
-Loadly API into `data/apps.json`; plain HTML/CSS/JS renders it. No build step,
-no npm dependencies. A Cloudflare Worker in `worker/` optionally serves fresh
-signed APK links.
+LOGIQUE-branded "app store" for every Loadly app build. A Node script pulls the
+Loadly API into `data/apps.json`; `scripts/build-site.mjs` copies the site into
+`_site/` with one `index.html` per client, app and squad page; plain
+HTML/CSS/JS renders them. No npm dependencies. A Cloudflare Worker in
+`worker/` optionally serves fresh signed APK links.
 
 File and function map: [docs/INDEX.md](docs/INDEX.md). User-facing setup and
 the reasoning behind most rules below: [README.md](README.md).
@@ -24,7 +25,8 @@ caveman" or "normal mode".
 ```bash
 npm test          # node --test scripts/**/*.test.mjs, no network
 npm run sync      # needs LOADLY_API_KEY in .env, hits the live Loadly API
-npm run serve     # python3 http.server on :8080 (file:// can't fetch the JSON)
+npm run build     # writes _site/ (pages from PAGES/SQUADS), no network, no key
+npm run serve     # build, then python3 http.server on :8080 serving _site/
 ```
 
 Sync needs Node 18+; `npm test` needs Node 21+ (glob in `node --test`). CI
@@ -55,16 +57,31 @@ uses 22. Nothing to install. Real environment variables win over `.env`;
   code 1050 without it. Never put passwords in `.env`, `data/`, `assets/` or
   the repo. A password app with no password falls back to its loadly.io
   install page.
-- **Grouping logic lives only in `scripts/sync.mjs`.** The page reads
-  `groupKey` / `groupLabel` from the JSON. Don't reimplement it in
-  `assets/app.js`. Sorting is the same: `compareApps` orders `apps.json` and
-  the page keeps that order.
+- **Grouping and page logic live in `scripts/`, never in `assets/app.js`.**
+  `sync.mjs` writes `groupKey` / `groupLabel` and sorts with `compareApps`;
+  `pages.mjs` turns `PAGES` / `SQUADS` / `HIDDEN` into rows with prod/stg/dev
+  builds, written by `build-site.mjs` to `data/pages.json`. The page reads both
+  JSON files and keeps their order.
+- **Pages are config, not code.** Client pages (`/ax`), squad pages (`/ai`,
+  `/ad`, `/jw`) and hidden apps live in `PAGES`, `SQUADS` and `HIDDEN` in
+  `scripts/loadly.config.mjs`. Every page is public; it is a filter, not
+  access control. Apps on no client page appear under "Other" on the default
+  squad page. `npm run build` fails on bad or duplicate slugs and warns on
+  shortcuts that match no app. A config change deploys without an API call.
+- **`index.html` is a template.** `{{ROOT}}`, `{{VERSION}}`, `{{VIEW}}`,
+  `{{PAGE}}`, `{{APP}}` and `{{TITLE}}` are filled by `build-site.mjs`; open
+  the site through `npm run serve`, not the repo copy.
+- **iOS builds get "Open in Loadly"** (their loadly.io page), never a direct
+  install link, until the plist URL stops returning 404.
+- **Changelogs are shown as written.** `changelog` comes from
+  `buildUpdateDescription`, capped at 2000 chars by `cleanChangelog`, and is
+  rendered as text only (no `innerHTML` anywhere in `assets/app.js`).
 - **API shape changes go in `scripts/loadly.config.mjs`** (`FIELDS`,
   `ENDPOINTS`, `PLATFORMS`, `INSTALL_TYPES`, `REQUEST_DELAY_MS`). Adding a new
   card field = map it in `FIELDS` + `normalize()`, then render it in
   `assets/app.js`.
-- **Keep `data/apps.json` small and public-safe.** `description` and
-  `updateDescription` are skipped on purpose. Add only fields the page renders.
+- **Keep `data/apps.json` small and public-safe.** `description` is
+  skipped on purpose. Add only fields the page renders.
 - `data/apps.json` is committed (CI commits it as `chore: sync Loadly links`).
   `data/downloads.json` is gitignored but deployed. Don't hand-edit either;
   rerun the sync.
@@ -77,10 +94,14 @@ uses 22. Nothing to install. Real environment variables win over `.env`;
 
 ## Testing
 
-Tests cover the pure functions only: grouping (`scripts/grouping.test.mjs`),
-signed-URL parsing (`scripts/downloads.test.mjs`) and account parsing
-(`scripts/accounts.test.mjs`). When you change `groupKeyFor`, `cleanName`,
-`assignGroups`, `compareApps`, `parseSignedUrl` or `parseAccounts`, add a
+Tests cover the pure functions and the site build: grouping
+(`scripts/grouping.test.mjs`), signed-URL parsing
+(`scripts/downloads.test.mjs`), account parsing (`scripts/accounts.test.mjs`),
+changelog cleaning (`scripts/changelog.test.mjs`), page resolution
+(`scripts/pages.test.mjs`) and the generated `_site` tree
+(`scripts/build-site.test.mjs`). When you change `groupKeyFor`, `cleanName`,
+`assignGroups`, `compareApps`, `parseSignedUrl`, `parseAccounts`,
+`cleanChangelog`, `envOf`, `slugify`, `resolvePages` or `buildSite`, add a
 case (`groupKeyOf` too). `worker/index.js` has no tests. UI changes have no tests; check them with `npm run serve` against a
 real `data/apps.json`.
 
@@ -88,10 +109,10 @@ real `data/apps.json`.
 
 `.github/workflows/sync.yml` runs every 30 min, on push to `main`, and on
 demand: `npm test` → `npm run sync` → commit `data/apps.json` (3 push retries
-with rebase) → publish `index.html`, `assets/`, `data/`, `.nojekyll` to GitHub
-Pages. A failing test blocks the deploy. The published `index.html` gets
-`?v=<short sha>` on its CSS/JS URLs for cache busting; the repo copy stays
-unversioned. A newer run cancels one in progress (`concurrency: pages`). The
+with rebase) → `SITE_VERSION=<short sha> node scripts/build-site.mjs` → publish
+`_site/` to GitHub Pages. A failing test or a `PAGES` config error blocks the
+deploy. Every generated page gets `?v=<short sha>` on its CSS/JS URLs for
+cache busting; the repo template stays unversioned. A newer run cancels one in progress (`concurrency: pages`). The
 repo is public and the site is live at
 `https://logique-id.github.io/loadly-terminal/`, so everything in
 `data/apps.json` is public.
