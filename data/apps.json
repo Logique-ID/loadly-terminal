@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T15:52:52.857Z",
+  "generatedAt": "2026-12-16T07:35:43.778Z",
   "apps": [
     {
       "appKey": "cbfb03b9f6f6df89afd977a68ecce85b",
@@ -1528,38 +1528,31 @@
     },
     {
       "appKey": "168f71265ff50e97ae9ed249293ceb1f",
-      "buildKey": "f293416584cd1c5690ac90627e2c34ec",
+      "buildKey": "b9597005487ac82a22e277cc646c440a",
       "name": "[DEV] JBA Indonesia",
-      "icon": "https://loadly.io/image/view/app_icons/a858b23cdd704a2ffb8cd5549d400374/120",
+      "icon": "https://loadly.io/image/view/app_icons/865c36e4e5440e0bb933859dd000ac5a/120",
       "platform": "Android",
       "version": "4.3.0-dev-",
-      "buildVersion": "47",
+      "buildVersion": "48",
       "identifier": "id.logique.jbabiddingrevamp.dev",
-      "fileSize": 130442255,
+      "fileSize": 193062910,
       "shortcut": "jba-bidding-dev",
       "installUrl": "https://loadly.io/jba-bidding-dev",
       "channels": [],
-      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/089219d98eddaa147209311d25d874c91d55bf29aa5f9a6d9deaf87807434c85",
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/a42b74af5a95f3e134955922813d4aa5bb9aeb60e42d950b13cebcf9b495346f",
       "protection": "Public",
       "isProtected": false,
       "downloadable": true,
-      "created": "2026-12-14 04:16:45",
-      "updated": "2026-12-14 04:16:45",
+      "created": "2026-12-16 04:10:16",
+      "updated": "2026-12-16 04:10:16",
       "account": "default",
       "builds": [
         {
-          "buildKey": "f293416584cd1c5690ac90627e2c34ec",
+          "buildKey": "b9597005487ac82a22e277cc646c440a",
           "version": "4.3.0-dev-",
-          "buildVersion": "47",
-          "fileSize": 130442255,
-          "created": "2026-12-14 04:16:45"
-        },
-        {
-          "buildKey": "26ae0a636ececd8dc58048bedd18466c",
-          "version": "4.2.0-dev-",
-          "buildVersion": "46",
-          "fileSize": 130428143,
-          "created": "2026-12-09 07:51:20"
+          "buildVersion": "48",
+          "fileSize": 193062910,
+          "created": "2026-12-16 04:10:16"
         }
       ],
       "groupKey": "id.logique.jbabiddingrevamp",
