@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T18:32:08.912Z",
+  "generatedAt": "2026-12-17T00:32:26.160Z",
   "apps": [
     {
       "appKey": "cbfb03b9f6f6df89afd977a68ecce85b",
@@ -563,25 +563,32 @@
     },
     {
       "appKey": "6f052b7d67a3bd79401ddb9546c61c24",
-      "buildKey": "eb0bfbdc4e535b92e35417ecc758bc82",
+      "buildKey": "08520cf3d377a1bf2a7850611008b1f1",
       "name": "[DEV] Auction Express Inspection",
-      "icon": "https://loadly.io/image/view/app_icons/01127bd94b71afcef73be846fd6bf99a/120",
+      "icon": "https://loadly.io/image/view/app_icons/7c248957bce3ff9b02a2b85219590db3/120",
       "platform": "Android",
-      "version": "1.6.6",
-      "buildVersion": "3",
+      "version": "1.6.7",
+      "buildVersion": "4",
       "identifier": "id.logique.auctionexpress.dev",
-      "fileSize": 19718606,
+      "fileSize": 19652502,
       "shortcut": "ax-inspect-dev",
       "installUrl": "https://loadly.io/ax-inspect-dev",
       "channels": [],
-      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/5a33f95503bfe3c4bcdcb27072b243e3e10ab94b3c1904526b56a3468609f652",
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/7b1580cf6814cd6826acaa1cc2a1ad4580a2d2bde3952be918709f3c840d8a29",
       "protection": "Public",
       "isProtected": false,
       "downloadable": true,
-      "created": "2026-11-23 08:19:03",
-      "updated": "2026-11-23 08:19:03",
+      "created": "2026-12-16 23:33:15",
+      "updated": "2026-12-16 23:33:15",
       "account": "account2",
       "builds": [
+        {
+          "buildKey": "08520cf3d377a1bf2a7850611008b1f1",
+          "version": "1.6.7",
+          "buildVersion": "4",
+          "fileSize": 19652502,
+          "created": "2026-12-16 23:33:15"
+        },
         {
           "buildKey": "eb0bfbdc4e535b92e35417ecc758bc82",
           "version": "1.6.6",
