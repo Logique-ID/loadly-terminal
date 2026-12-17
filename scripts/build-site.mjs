@@ -24,7 +24,7 @@ const escapeHtml = (text) =>
 /** Minimal not-found page. The script finds the site root on GitHub Pages without hardcoding the repo name. */
 const NOT_FOUND = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found · LOGIQUE</title>
+<title>Page not found | LOGIQUE</title>
 <style>body{margin:0;font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;background:#fff;color:#2a2a2a}
 header{background:#0D0D0D;border-bottom:3px solid #F5C518;padding:16px}b{color:#F5C518;letter-spacing:.06em}
 main{padding:32px 16px;max-width:640px;margin:0 auto}a{color:#0D0D0D;font-weight:700}</style></head>
@@ -60,7 +60,7 @@ async function buildSite({ root, out, version = '', config = defaultConfig }) {
       VIEW: view,
       PAGE: page,
       APP: app,
-      TITLE: escapeHtml(`${title} · LOGIQUE`),
+      TITLE: escapeHtml(`${title} | LOGIQUE`),
     };
     const html = template.replace(/\{\{(\w+)\}\}/g, (slot, name) => (name in slots ? slots[name] : slot));
     mkdirSync(join(out, path), { recursive: true });
@@ -75,7 +75,7 @@ async function buildSite({ root, out, version = '', config = defaultConfig }) {
         view: 'detail',
         page: page.slug,
         app: row.slug,
-        title: `${row.name} · ${page.title}`,
+        title: `${row.name} (${page.title})`,
       });
     }
   }

@@ -51,7 +51,7 @@ test('a client page reaches assets one level up', () => {
   assert.match(html, /data-view="client"/);
   assert.match(html, /data-page="ax"/);
   assert.match(html, /src="\.\.\/assets\/app\.js\?v=abc"/);
-  assert.match(html, /<title>Auction Express · LOGIQUE<\/title>/);
+  assert.match(html, /<title>Auction Express \| LOGIQUE<\/title>/);
 });
 
 test('a detail page reaches assets two levels up', () => {
@@ -60,6 +60,7 @@ test('a detail page reaches assets two levels up', () => {
   assert.match(html, /data-view="detail"/);
   assert.match(html, /data-page="ax"/);
   assert.match(html, /data-app="inspection"/);
+  assert.match(html, /<title>Inspection \(Auction Express\) \| LOGIQUE<\/title>/);
   assert.match(html, /href="\.\.\/\.\.\/assets\/style\.css\?v=abc"/);
 });
 

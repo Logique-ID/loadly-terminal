@@ -116,9 +116,9 @@ export const CHANNELS = {};
  * app nobody mapped yet is never invisible.
  */
 export const SQUADS = {
-  ai: { title: 'Squad AI', default: true },
-  ad: { title: 'Squad AD' },
-  jw: { title: 'Squad JW' },
+  ai: { title: 'Automotive International', default: true },
+  ad: { title: 'Automotive Domestic' },
+  jw: { title: 'Jaga Web' },
 };
 
 /**

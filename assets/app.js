@@ -102,6 +102,17 @@
     return formatDate(value);
   };
 
+  // Finer than formatRelative: the sync runs every 30 minutes.
+  const formatAgo = (value) => {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return '';
+    const minutes = Math.max(0, Math.round((Date.now() - date.getTime()) / 60000));
+    if (minutes < 1) return 'Just now';
+    if (minutes < 60) return `${minutes} min ago`;
+    if (minutes < 24 * 60) return `${Math.round(minutes / 60)} h ago`;
+    return formatRelative(value);
+  };
+
   const formatDelta = (bytes) => {
     if (!bytes) return '';
     return `${bytes > 0 ? '+' : '-'}${formatSize(bytes)}`;
@@ -159,16 +170,50 @@
     return el('a', { className: 'logo', href: root || './', 'aria-label': 'LOGIQUE, all apps' }, 'LOGIQUE');
   }
 
-  function header({ title, subtitle, tag, back, tools }) {
-    const brand = el('div', { className: 'brand' }, [
-      back ? el('a', { className: 'back', href: back.href }, `‹ ${back.label}`) : wordmark(),
-      back ? wordmark() : tag ? el('span', { className: 'tag' }, tag) : null,
-    ]);
-    return el('header', { className: 'hd' }, [
-      el('div', { className: 'wrap' }, [
-        brand,
-        title ? el('h1', {}, title) : null,
-        subtitle ? el('p', { className: 'sub' }, subtitle) : null,
+  // Squad links in the top bar: All apps first, then every squad page.
+  function squadNav() {
+    const links = [{ href: root || './', label: 'All', current: view === 'all' }].concat(
+      state.squads.map((squad) => ({
+        href: pageHref(squad.slug),
+        label: squad.slug.toUpperCase(),
+        title: squad.title,
+        current: view === 'squad' && pageSlug === squad.slug,
+      }))
+    );
+    if (links.length < 2) return null;
+    return el(
+      'nav',
+      { className: 'squads', 'aria-label': 'Squads' },
+      links.map((link) => el('a', { href: link.href, title: link.title || null, 'aria-label': link.title || null, 'aria-current': link.current ? 'page' : null }, link.label))
+    );
+  }
+
+  // stats: [[value, label], ...] shown as quiet figures beside the title.
+  function header({ title, eyebrow, subtitle, stats, back, tools }) {
+    const figures = (stats || []).filter((item) => item && item[0] !== null && item[0] !== undefined && item[0] !== '');
+    return el('header', { className: title ? 'hd' : 'hd hd-compact' }, [
+      el('div', { className: 'wrap hd-bar' }, [
+        el('div', { className: 'hd-brand' }, [wordmark(), el('span', { className: 'hd-product' }, 'App builds')]),
+        squadNav(),
+      ]),
+      el('div', { className: 'wrap hd-body' }, [
+        back ? el('a', { className: 'back', href: back.href }, [icon('back'), back.label]) : null,
+        title
+          ? el('div', { className: 'hd-hero' }, [
+              el('div', { className: 'hd-title' }, [
+                eyebrow ? el('p', { className: 'eyebrow-dark' }, eyebrow) : null,
+                el('h1', {}, title),
+                subtitle ? el('p', { className: 'sub' }, subtitle) : null,
+              ]),
+              figures.length
+                ? el(
+                    'dl',
+                    { className: 'hd-stats' },
+                    figures.map(([value, label]) => el('div', {}, [el('dt', {}, label), el('dd', {}, String(value))]))
+                  )
+                : null,
+            ])
+          : null,
         tools || null,
       ]),
     ]);
@@ -179,14 +224,13 @@
     return el('footer', { className: 'ft' }, [
       el('div', { className: 'wrap' }, [
         el('span', {}, synced),
-        el('span', {}, [
-          el('b', {}, 'LOGIQUE'),
-          ' · ',
-          el('a', { href: 'https://logique.co.id', target: '_blank', rel: 'noreferrer' }, 'logique.co.id'),
-        ]),
+        el('a', { href: 'https://logique.co.id', target: '_blank', rel: 'noreferrer' }, 'logique.co.id'),
       ]),
     ]);
   }
+
+  /** Short facts next to each other, separated by spacing only (no dots or bars). */
+  const meta = (className, items) => el('span', { className: `meta ${className || ''}`.trim() }, items.filter(Boolean).map((item) => (typeof item === 'string' ? el('span', {}, item) : item)));
 
   function envChip(env, text) {
     return el('span', { className: `chip chip-${env}` }, text || ENV_LABEL[env]);
@@ -195,7 +239,7 @@
   // Password, invitation or question apps on Loadly. Nothing about the
   // protection itself is published, only that it exists.
   function lockBadge(app) {
-    return app && app.isProtected ? el('span', { className: 'lock', title: 'Protected on Loadly', 'aria-label': 'Protected' }, '🔒') : null;
+    return app && app.isProtected ? el('span', { className: 'lock', title: 'Protected on Loadly', 'aria-label': 'Protected' }, icon('lock')) : null;
   }
 
   function appIcon(app, size) {
@@ -218,6 +262,15 @@
       ['polyline', { points: '7 10 12 15 17 10' }],
       ['line', { x1: 12, y1: 15, x2: 12, y2: 3 }],
     ],
+    lock: [
+      ['rect', { x: 4, y: 11, width: 16, height: 10, rx: 2 }],
+      ['path', { d: 'M8 11V7a4 4 0 0 1 8 0v4' }],
+    ],
+    search: [
+      ['circle', { cx: 11, cy: 11, r: 7 }],
+      ['line', { x1: 21, y1: 21, x2: 16.65, y2: 16.65 }],
+    ],
+    back: [['polyline', { points: '15 18 9 12 15 6' }]],
     external: [
       ['path', { d: 'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6' }],
       ['polyline', { points: '15 3 21 3 21 9' }],
@@ -304,23 +357,22 @@
 
   /** One build as a store list row. Name links to the detail page when there is one. */
   function buildRow(app, { name, env, href }) {
-    const meta = [app.version, formatSize(app.fileSize)].filter(Boolean).join(' · ');
     return el('div', { className: 'row' }, [
       appIcon(app, 56),
       el('div', { className: 'row-mid' }, [
         href
           ? el('a', { className: 'row-name stretch', href }, name)
           : el('span', { className: 'row-name' }, name),
-        el('span', { className: 'row-meta' }, [envChip(env), ' ', meta, lockBadge(app)]),
+        meta('row-meta', [envChip(env), app.version, formatSize(app.fileSize), lockBadge(app)]),
       ]),
       getButton(app, false),
     ]);
   }
 
   function notFound(message) {
-    document.title = 'Page not found · LOGIQUE';
+    document.title = 'Page not found | LOGIQUE';
     mount.replaceChildren(
-      header({ title: 'Page not found', tag: 'App builds' }),
+      header({ title: 'Page not found' }),
       el('main', { className: 'wrap main' }, [
         el('p', { className: 'status' }, [message, ' ', el('a', { href: root || './' }, 'See all apps')]),
       ]),
@@ -342,7 +394,7 @@
         el('section', { className: 'feature' }, [
           appIcon(featured, 64),
           el('div', { className: 'feature-mid' }, [
-            el('span', { className: 'eyebrow' }, 'Latest production'),
+            el('span', { className: 'eyebrow' }, 'Latest production build'),
             el('a', { className: 'feature-name stretch', href: pageHref(page.slug, featuredRow.slug) }, `${featuredRow.name} ${featured.version || ''}`),
             el('span', { className: 'muted' }, formatRelative(featured.updated)),
           ]),
@@ -372,11 +424,12 @@
 
     mount.replaceChildren(
       header({
+        eyebrow: 'Client',
         title: page.title,
-        subtitle: [plural(page.rows.length, 'app'), latest ? `updated ${formatLongDate(latest.updated)}` : '']
-          .filter(Boolean)
-          .join(' · '),
-        tag: 'App builds',
+        stats: [
+          [page.rows.length, page.rows.length === 1 ? 'App' : 'Apps'],
+          [latest ? formatLongDate(latest.updated) : null, 'Last update'],
+        ],
       }),
       main,
       footer()
@@ -403,14 +456,15 @@
     const items = builds.map((build, index) => {
       const older = builds[index + 1];
       const delta = older && build.fileSize && older.fileSize ? formatDelta(build.fileSize - older.fileSize) : '';
-      const meta = [formatLongDate(build.created), formatSize(build.fileSize), delta].filter(Boolean).join(' · ');
-      return el('details', { className: 'version' }, [
-        el('summary', {}, [
-          el('b', {}, `${build.version || '?'}${build.buildVersion ? ` (${build.buildVersion})` : ''}`),
-          el('span', { className: 'muted' }, meta),
-        ]),
-        changelogBlock(build.changelog) || el('p', { className: 'muted' }, 'No changelog for this build.'),
-      ]);
+      const head = [
+        el('b', {}, `${build.version || '?'}${build.buildVersion ? ` (${build.buildVersion})` : ''}`),
+        meta('muted', [formatLongDate(build.created), formatSize(build.fileSize), delta]),
+      ];
+      // Only builds with notes expand; the rest are plain rows.
+      const notes = changelogBlock(build.changelog);
+      return notes
+        ? el('details', { className: 'version' }, [el('summary', {}, head), notes])
+        : el('div', { className: 'version version-plain' }, el('div', { className: 'summary' }, head));
     });
     return el('section', { className: 'block history' }, [
       el('div', { className: 'block-head' }, [el('h2', {}, 'Version history'), el('span', { className: 'muted' }, plural(builds.length, 'version'))]),
@@ -459,7 +513,7 @@
     if (navigator.share) {
       const share = el('button', { className: 'link-btn', type: 'button' }, 'Share');
       share.addEventListener('click', () => {
-        navigator.share({ title: `${row.name} · ${page.title}`, url: window.location.href }).catch(() => {});
+        navigator.share({ title: `${row.name} (${page.title})`, url: window.location.href }).catch(() => {});
       });
       actions.push(share);
     }
@@ -470,7 +524,6 @@
       app.qrCodeUrl
         ? el('div', { className: 'qr-wrap wide-only' }, [
             el('img', { className: 'qr', src: app.qrCodeUrl, alt: `QR code for ${row.name}`, width: 160, height: 160, loading: 'lazy' }),
-            el('p', { className: 'muted' }, app.platform === 'iOS' ? 'Scan with your iPhone to open.' : 'Scan with your Android phone to install.'),
           ])
         : null,
     ]);
@@ -480,8 +533,7 @@
       appIcon(app, 96),
       el('div', {}, [
         el('h1', {}, row.name),
-        el('div', { className: 'by' }, 'LOGIQUE'),
-        el('div', { className: 'sub' }, [envChip(env), ' ', app.platform, app.identifier ? el('span', { className: 'wide-only' }, ` · ${app.identifier}`) : null, lockBadge(app)]),
+        meta('sub', [envChip(env), app.platform, app.identifier ? el('span', { className: 'wide-only mono' }, app.identifier) : null, lockBadge(app)]),
       ]),
     ]);
 
@@ -494,7 +546,7 @@
         ? el('section', { className: 'block whats-new' }, [
             el('div', { className: 'block-head' }, [
               el('h2', {}, "What's new"),
-              el('span', { className: 'muted' }, `Version ${app.version || '?'} · ${formatLongDate(app.updated)}`),
+              el('span', { className: 'muted' }, formatLongDate(app.updated)),
             ]),
             el('div', { className: 'note' }, whatsNew),
           ])
@@ -516,7 +568,7 @@
    * unmapped apps ("Other") where they belong. Search and env filter re-render
    * only the results, so the search box keeps focus.
    */
-  function renderBoard({ title, tag, pages, includeOther }) {
+  function renderBoard({ title, pages, includeOther }) {
     const sections = pages.map((page) => ({ page, rows: page.rows }));
     if (includeOther && state.other.length) sections.push({ page: null, title: 'Other', rows: state.other });
 
@@ -579,8 +631,8 @@
       el('div', { className: 'cell' }, [
         getButton(app, false),
         el('div', { className: 'cell-v' }, [
-          el('b', {}, app.version || '?'),
-          el('span', { className: 'muted' }, [app.buildVersion ? `Build ${app.buildVersion}` : null, formatDate(app.updated)].filter(Boolean).join(' · ')),
+          el('b', {}, `${app.version || '?'}${app.buildVersion ? ` (${app.buildVersion})` : ''}`),
+          el('span', { className: 'muted' }, formatDate(app.updated)),
         ]),
       ]);
 
@@ -618,13 +670,22 @@
             el('div', {}, [
               href(row) ? el('a', { className: 'an-name', href: href(row) }, row.name) : el('span', { className: 'an-name' }, row.name),
               lockBadge(app),
-              el('span', { className: 'mono muted', title: app.identifier || '' }, [app.platform === 'iOS' ? 'iOS · ' : '', app.identifier || '']),
+              meta('mono muted id-line', [app.platform === 'iOS' ? 'iOS' : null, el('span', { className: 'id', title: app.identifier || '' }, app.identifier || '')]),
             ]),
           ]);
         };
 
+        const titleNode = () =>
+          section.page ? el('a', { href: pageHref(section.page.slug) }, section.page.title) : section.title;
+        // Wide screens: the section title sits in the header row, beside PROD/STG/DEV.
         const table = el('table', { className: 'grid' }, [
-          el('thead', {}, el('tr', {}, [el('th', { scope: 'col' }, 'App'), ...columns.map((env) => el('th', { scope: 'col' }, envChip(env)))])),
+          el('thead', {}, el('tr', {}, [
+            el('th', { scope: 'col', className: 'grid-title' }, [
+              el('h2', {}, titleNode()),
+              el('span', { className: 'muted' }, plural(visible.length, 'app')),
+            ]),
+            ...columns.map((env) => el('th', { scope: 'col' }, envChip(env))),
+          ])),
           el(
             'tbody',
             {},
@@ -650,13 +711,10 @@
           )
         );
 
-        const titleNode = section.page
-          ? el('a', { href: pageHref(section.page.slug) }, section.page.title)
-          : section.title;
         nodes.push(
           el('section', { className: 'section' }, [
-            el('div', { className: 'section-head' }, [
-              el('h2', {}, titleNode),
+            el('div', { className: 'section-head narrow-only' }, [
+              el('h2', {}, titleNode()),
               el('span', { className: 'muted' }, plural(visible.length, 'app')),
             ]),
             el('div', { className: 'table-wrap wide-only' }, table),
@@ -683,7 +741,8 @@
                       section.page
                         ? el('a', { className: 'card-name stretch', href: pageHref(section.page.slug, row.slug, env) }, row.name)
                         : el('span', { className: 'card-name' }, row.name),
-                      el('span', { className: 'muted one-line' }, [section.page ? section.page.title : 'Other', ' · ', formatRelative(app.updated)]),
+                      el('span', { className: 'muted one-line' }, section.page ? section.page.title : 'Other'),
+                      el('span', { className: 'muted one-line' }, `Updated ${formatRelative(app.updated)}`),
                     ]),
                   ]),
                   el('div', { className: 'card-bot' }, [
@@ -710,12 +769,28 @@
       session.write(filter);
     }
 
-    const tools = el('div', { className: 'tools' }, [search, seg]);
+    const searchBox = el('label', { className: 'search-box' }, [
+      icon('search'),
+      search,
+      el('kbd', { className: 'wide-only', 'aria-hidden': 'true' }, '/'),
+    ]);
+    const tools = el('div', { className: 'tools' }, [searchBox, seg]);
+    document.addEventListener('keydown', (event) => {
+      const typing = event.target.closest && event.target.closest('input, textarea, select, [contenteditable]');
+      if (event.key === '/' && !typing && !event.metaKey && !event.ctrlKey && !event.altKey) {
+        event.preventDefault();
+        search.focus();
+      }
+    });
     mount.replaceChildren(
       header({
+        eyebrow: view === 'squad' ? `Squad ${pageSlug.toUpperCase()}` : 'LOGIQUE',
         title,
-        subtitle: [plural(sections.length, 'project'), plural(allApps.length, 'build')].join(' · '),
-        tag,
+        stats: [
+          [allApps.length, allApps.length === 1 ? 'Build' : 'Builds'],
+          [sections.length, sections.length === 1 ? 'Project' : 'Projects'],
+          [state.generatedAt ? formatAgo(state.generatedAt) : null, 'Synced'],
+        ],
         tools,
       }),
       main,
@@ -751,12 +826,11 @@
       if (!squad) return notFound('This squad page does not exist.');
       return renderBoard({
         title: squad.title,
-        tag: 'QA · internal',
         pages: squad.pages.map(findPage).filter(Boolean),
         includeOther: squad.default,
       });
     }
-    return renderBoard({ title: 'All apps', tag: 'Internal', pages: state.pages, includeOther: true });
+    return renderBoard({ title: 'All apps', pages: state.pages, includeOther: true });
   }
 
   async function start() {

@@ -58,7 +58,7 @@ browser ──> worker/index.js ──(checks published apps.json)──> Loadly
 | `ENV_SUFFIXES` | Environment markers stripped from identifiers and names (`dev`, `staging`, `qa`, ...). |
 | `GROUP_MIN_SEGMENTS` | Minimum identifier segments for an identifier-based group; shorter ones group by name. |
 | `GROUP_LABELS` | Section title overrides keyed by `groupKey`. |
-| `SQUADS` | Squad pages (`/ai`, `/ad`, `/jw`). Exactly one has `default: true` and also lists unmapped apps. |
+| `SQUADS` | Squad pages (`/ai` Automotive International, `/ad` Automotive Domestic, `/jw` Jaga Web). `title` is the full name; the slug in capitals is the short code in the top bar. Exactly one has `default: true` and also lists unmapped apps. |
 | `HIDDEN` | Shortcuts left off every page. Still synced, so the worker can serve them. |
 | `PAGES` | Client pages keyed by slug: `title`, `squad`, `apps` (shortcuts or `{ shortcut, app, env }`). |
 
@@ -108,12 +108,12 @@ data-page data-app>`.
 | Function | Purpose |
 | --- | --- |
 | `el` | Tiny DOM builder. Hyphenated props (`aria-*`, `data-*`) become attributes. Strings become text nodes. |
-| `parseDate`, `formatSize`, `formatDate`, `formatLongDate`, `formatRelative`, `formatDelta`, `plural`, `newest` | Formatting and small helpers. |
+| `parseDate`, `formatSize`, `formatDate`, `formatLongDate`, `formatRelative`, `formatAgo`, `formatDelta`, `plural`, `newest` | Formatting and small helpers. |
 | `session` | Search and env filter in `localStorage`, keyed per page (`loadly.session.v2:<view>:<page>`), inside try/catch. |
 | `pageHref`, `findPage`, `buildOf`, `envsOf`, `appsOfRows` | Links and lookups over `pages.json` rows. |
-| `wordmark`, `header`, `footer` | Page chrome. |
+| `wordmark`, `squadNav`, `header`, `footer`, `meta` | Page chrome. `header` draws the top bar (wordmark plus `squadNav` links to All and each squad), then an optional back link, eyebrow, title and `stats` figures. `meta` lays short facts side by side with spacing only, no separator dots. |
 | `envChip`, `lockBadge`, `appIcon` | PROD/STG/DEV chip, lock for `isProtected` apps, app icon. |
-| `ICONS`, `icon`, `buttonContent` | Inline SVG line icons (download, external) built with `createElementNS`. Small buttons are icon-only with `aria-label` and `title`; big ones add text. |
+| `ICONS`, `icon`, `buttonContent` | Inline SVG line icons (download, external, lock, search, back) built with `createElementNS`. Small buttons are icon-only with `aria-label` and `title`; big ones add text. |
 | `openLink` | Open-in-new-tab icon / "Open in Loadly" link to the app's loadly.io page. |
 | `getButton` | Download icon / "Install": worker link for downloadable Android builds, else a valid `downloads.json` link, else `openLink`. iOS always gets `openLink`. |
 | `changelogBlock` | Changelog as text; bullet lines become a list. |
