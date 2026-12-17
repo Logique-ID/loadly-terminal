@@ -784,7 +784,7 @@
     });
     mount.replaceChildren(
       header({
-        eyebrow: view === 'squad' ? `Squad ${pageSlug.toUpperCase()}` : 'LOGIQUE',
+        eyebrow: view === 'squad' ? `Squad ${pageSlug.toUpperCase()}` : null,
         title,
         stats: [
           [allApps.length, allApps.length === 1 ? 'Build' : 'Builds'],
