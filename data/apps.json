@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T00:32:26.160Z",
+  "generatedAt": "2026-12-17T03:20:47.552Z",
   "apps": [
     {
       "appKey": "cbfb03b9f6f6df89afd977a68ecce85b",
@@ -20,6 +20,7 @@
       "downloadable": true,
       "created": "2026-08-11 07:16:01",
       "updated": "2026-08-11 07:16:01",
+      "changelog": "",
       "account": "default",
       "builds": [
         {
@@ -27,70 +28,80 @@
           "version": "1.2.0",
           "buildVersion": "10",
           "fileSize": 63805921,
-          "created": "2026-08-11 07:16:01"
+          "created": "2026-08-11 07:16:01",
+          "changelog": ""
         },
         {
           "buildKey": "d9632ed0b54b8733d7b9ce2a0ef6dec0",
           "version": "1.0.0",
           "buildVersion": "9",
           "fileSize": 63806097,
-          "created": "2026-06-13 10:31:53"
+          "created": "2026-06-13 10:31:53",
+          "changelog": ""
         },
         {
           "buildKey": "d7f8b33c6ecc25bcd952297a0e82f7c8",
           "version": "1.0.0",
           "buildVersion": "8",
           "fileSize": 205822394,
-          "created": "2026-06-08 01:51:53"
+          "created": "2026-06-08 01:51:53",
+          "changelog": ""
         },
         {
           "buildKey": "6c7c5d2288a6046737c875506e33cf6e",
           "version": "1.0.0",
           "buildVersion": "7",
           "fileSize": 167877993,
-          "created": "2026-06-05 09:49:09"
+          "created": "2026-06-05 09:49:09",
+          "changelog": ""
         },
         {
           "buildKey": "1f8ad257536b0b06db0916c1a2122c72",
           "version": "1.0.0",
           "buildVersion": "6",
           "fileSize": 63812285,
-          "created": "2026-05-06 03:00:22"
+          "created": "2026-05-06 03:00:22",
+          "changelog": "Better visibility into sync problems— when a photo can't reach the server, the app now records why (file missing, file corrupt, etc.) so your team can see the actual cause instead of just \"stuck\"\nPhoto upload is more reliable— instead of giving up after one network hiccup, the app now retries 3 times automatically before flagging a problem\niOS photos no longer get lost after backup/restore— fixed an Apple-specific issue where photos could become unreachable after the inspector restored their phone\niPhone now syncs in the background— previously only Android did this; now iPhone inspectors also have data flowing to the server while the app is closed (Apple-imposed limits apply)\nHome screen tells the truth— inspections with failed AI checks no longer falsely show as \"Complete\"; inspectors now see the real status and know to wait or retry\nInspections heal themselves— if the AI fails on a photo (network blip, etc.), the phone keeps retrying every 15 minutes in the background until it succeeds, without the inspector needing to do anything"
         },
         {
           "buildKey": "720fc1bae7ac1b048ed5676805a2736b",
           "version": "1.0.0",
           "buildVersion": "5",
           "fileSize": 63812285,
-          "created": "2026-05-06 02:22:07"
+          "created": "2026-05-06 02:22:07",
+          "changelog": "Better visibility into sync problems— when a photo can't reach the server, the app now records why (file missing, file corrupt, etc.) so your team can see the actual cause instead of just \"stuck\"\nPhoto upload is more reliable— instead of giving up after one network hiccup, the app now retries 3 times automatically before flagging a problem\niOS photos no longer get lost after backup/restore— fixed an Apple-specific issue where photos could become unreachable after the inspector restored their phone\niPhone now syncs in the background— previously only Android did this; now iPhone inspectors also have data flowing to the server while the app is closed (Apple-imposed limits apply)\nHome screen tells the truth— inspections with failed AI checks no longer falsely show as \"Complete\"; inspectors now see the real status and know to wait or retry\nInspections heal themselves— if the AI fails on a photo (network blip, etc.), the phone keeps retrying every 15 minutes in the background until it succeeds, without the inspector needing to do anything"
         },
         {
           "buildKey": "7c83c7b5791efb5b9e432bf926109714",
           "version": "1.0.0",
           "buildVersion": "4",
           "fileSize": 63812281,
-          "created": "2026-05-05 15:02:12"
+          "created": "2026-05-05 15:02:12",
+          "changelog": "Better visibility into sync problems— when a photo can't reach the server, the app now records why (file missing, file corrupt, etc.) so your team can see the actual cause instead of just \"stuck\"\nPhoto upload is more reliable— instead of giving up after one network hiccup, the app now retries 3 times automatically before flagging a problem\niOS photos no longer get lost after backup/restore— fixed an Apple-specific issue where photos could become unreachable after the inspector restored their phone\niPhone now syncs in the background— previously only Android did this; now iPhone inspectors also have data flowing to the server while the app is closed (Apple-imposed limits apply)\nHome screen tells the truth— inspections with failed AI checks no longer falsely show as \"Complete\"; inspectors now see the real status and know to wait or retry\nInspections heal themselves— if the AI fails on a photo (network blip, etc.), the phone keeps retrying every 15 minutes in the background until it succeeds, without the inspector needing to do anything"
         },
         {
           "buildKey": "e76a78a64fd82e728cd880b0f55b3169",
           "version": "1.0.0",
           "buildVersion": "3",
           "fileSize": 63779357,
-          "created": "2026-05-04 13:18:44"
+          "created": "2026-05-04 13:18:44",
+          "changelog": "- 40 inspection points reordered to match a physical walk-around (front → right → rear → left), interleaving bolts and welds per area.\n- New Indeterminable(判別不能) status for blurry, dark, occluded, or wrong-subject photos; also auto-applied when AI confidence is below 70%.\n- Every AI judgment is tagged with the model + prompt version (e.g.gemini-2.5-flash@v2) for before/after accuracy comparison.\n- 3D markers gain a white outline ring on inspector-judged points; side panel adds AI判定 / 検査員判定 source chips.\n- Vehicle year input accepts both Western (2017) and Japanese era (H29, R7, S60).\n- Backend sync added: anonymous device JWT, atomic inspection + 40-point upload after analysis, S3 presigned image upload, idempotent retries via server-assigned IDs.\n- Sync triggers on analysis completion, app boot, app foreground, and a 15-minute Android background task over Wi-Fi.\n- AI repair-detection prompt rewritten (v2) using real inspector feedback: explicit \"do not flag on this alone\" list (bolt surface rust, dirt, environmental wear, reflections), 3-way rust taxonomy (aging / repair-indicating / environmental), softened decision rule (one strong OR two moderate co-located indicators), AI - reasons must now name the specific indicator observed."
         },
         {
           "buildKey": "de7a03c87b0eb294ede55d67e426350a",
           "version": "1.0.0",
           "buildVersion": "2",
           "fileSize": 63291507,
-          "created": "2026-04-29 10:40:30"
+          "created": "2026-04-29 10:40:30",
+          "changelog": ""
         },
         {
           "buildKey": "e2c29673cf61e162886cde17ebcb2f58",
           "version": "1.0.0",
           "buildVersion": "1",
           "fileSize": 63290695,
-          "created": "2026-04-29 07:46:12"
+          "created": "2026-04-29 07:46:12",
+          "changelog": ""
         }
       ],
       "groupKey": "com.logique.assistforward.repairhistory",
@@ -115,6 +126,7 @@
       "downloadable": true,
       "created": "2026-07-14 04:40:19",
       "updated": "2026-07-14 04:40:19",
+      "changelog": "1.0.7",
       "account": "default",
       "builds": [
         {
@@ -122,98 +134,112 @@
           "version": "1.0.7",
           "buildVersion": "15",
           "fileSize": 39786642,
-          "created": "2026-07-14 04:40:19"
+          "created": "2026-07-14 04:40:19",
+          "changelog": "1.0.7"
         },
         {
           "buildKey": "cc2d96b60000951ca1892931fde03b9d",
           "version": "1.0.6",
           "buildVersion": "14",
           "fileSize": 39721106,
-          "created": "2026-05-08 02:59:44"
+          "created": "2026-05-08 02:59:44",
+          "changelog": "add thousand separator"
         },
         {
           "buildKey": "154e0ee41d8dce4ffb1b735139d0a4e4",
           "version": "1.0.7",
           "buildVersion": "13",
           "fileSize": 39721106,
-          "created": "2026-05-08 01:18:50"
+          "created": "2026-05-08 01:18:50",
+          "changelog": "Bug Fix & Adjustment"
         },
         {
           "buildKey": "ba1e032a5352ff26589bce3d54123a5b",
           "version": "1.0.7",
           "buildVersion": "12",
           "fileSize": 39721106,
-          "created": "2026-05-07 15:56:59"
+          "created": "2026-05-07 15:56:59",
+          "changelog": "Adjustment step 4"
         },
         {
           "buildKey": "a18303f11862b70a0f754953c7c91913",
           "version": "1.0.7",
           "buildVersion": "11",
           "fileSize": 39721106,
-          "created": "2026-05-06 06:02:11"
+          "created": "2026-05-06 06:02:11",
+          "changelog": "Bug Fix & Improvement"
         },
         {
           "buildKey": "2e43b399485252f9e6f46b2d3f4bb406",
           "version": "1.0.6",
           "buildVersion": "10",
           "fileSize": 39589726,
-          "created": "2026-05-01 14:03:37"
+          "created": "2026-05-01 14:03:37",
+          "changelog": "Prod 1.0.6"
         },
         {
           "buildKey": "d6fdb88f615ded5c561fcd2868671d49",
           "version": "1.0.5",
           "buildVersion": "9",
           "fileSize": 39589726,
-          "created": "2026-04-23 00:55:37"
+          "created": "2026-04-23 00:55:37",
+          "changelog": "Make new endpoint nonblocking"
         },
         {
           "buildKey": "531a8adbf234402203006d923e47e6a2",
           "version": "1.0.5",
           "buildVersion": "8",
           "fileSize": 39589726,
-          "created": "2026-04-22 14:39:36"
+          "created": "2026-04-22 14:39:36",
+          "changelog": "v1.0.5 - Custom Camera & Adjustment Step 4"
         },
         {
           "buildKey": "080ba63b50c487063e1295f3a0e3a67a",
           "version": "1.0.4",
           "buildVersion": "7",
           "fileSize": 38606950,
-          "created": "2026-04-17 08:54:46"
+          "created": "2026-04-17 08:54:46",
+          "changelog": "Ver 1.0.4"
         },
         {
           "buildKey": "0892c9598d338fd54f25940a5fca883a",
           "version": "1.0.4",
           "buildVersion": "6",
           "fileSize": 38606934,
-          "created": "2026-04-13 08:15:32"
+          "created": "2026-04-13 08:15:32",
+          "changelog": "Fix issue step 4 and add new general error msg"
         },
         {
           "buildKey": "1edfcf6008c8955a9aa5e62a9de8ab56",
           "version": "1.0.4",
           "buildVersion": "5",
           "fileSize": 38606934,
-          "created": "2026-04-10 11:05:28"
+          "created": "2026-04-10 11:05:28",
+          "changelog": "Fix stuck issue"
         },
         {
           "buildKey": "d6d11bf397b6e8e07f57e04b2214620b",
           "version": "1.0.3",
           "buildVersion": "3",
           "fileSize": 38606934,
-          "created": "2026-04-07 10:53:05"
+          "created": "2026-04-07 10:53:05",
+          "changelog": "Set changes AI back"
         },
         {
           "buildKey": "b14b0bc9f17d478b66a1a17cc5c545a1",
           "version": "1.0.1",
           "buildVersion": "2",
           "fileSize": 38606930,
-          "created": "2026-03-30 14:04:48"
+          "created": "2026-03-30 14:04:48",
+          "changelog": "Improve step 3 overlay time"
         },
         {
           "buildKey": "ab050db7539fa95163c6dedfdcab9a8c",
           "version": "1.0.0",
           "buildVersion": "1",
           "fileSize": 38521175,
-          "created": "2026-03-27 03:20:15"
+          "created": "2026-03-27 03:20:15",
+          "changelog": "Production build for release"
         }
       ],
       "groupKey": "id.logique.assistforward",
@@ -238,6 +264,7 @@
       "downloadable": true,
       "created": "2026-08-11 02:08:44",
       "updated": "2026-08-11 02:08:44",
+      "changelog": "",
       "account": "default",
       "builds": [
         {
@@ -245,77 +272,88 @@
           "version": "1.0.7",
           "buildVersion": "25",
           "fileSize": 96046954,
-          "created": "2026-08-11 02:08:44"
+          "created": "2026-08-11 02:08:44",
+          "changelog": ""
         },
         {
           "buildKey": "f85942a95ba36a9cf70c80c99528d1bc",
           "version": "1.0.7",
           "buildVersion": "24",
           "fileSize": 53334740,
-          "created": "2026-07-09 08:59:59"
+          "created": "2026-07-09 08:59:59",
+          "changelog": "Adjustment CR Feedback from user"
         },
         {
           "buildKey": "69ef33c4cbd1513e256ad3a4a8aa4359",
           "version": "1.0.7",
           "buildVersion": "23",
           "fileSize": 53334740,
-          "created": "2026-07-09 03:25:05"
+          "created": "2026-07-09 03:25:05",
+          "changelog": "CR Feedback"
         },
         {
           "buildKey": "4e3ee09c0784d2692a60a3d589b467a7",
           "version": "1.0.6",
           "buildVersion": "22",
           "fileSize": 53334740,
-          "created": "2026-07-08 04:05:34"
+          "created": "2026-07-08 04:05:34",
+          "changelog": "Color, Zoom, Text Title, Overlay"
         },
         {
           "buildKey": "d3c472c964069cd7e109e31d0a24a969",
           "version": "1.0.5",
           "buildVersion": "21",
           "fileSize": 132298025,
-          "created": "2026-07-01 03:34:48"
+          "created": "2026-07-01 03:34:48",
+          "changelog": ""
         },
         {
           "buildKey": "153b1942b62f9b9e6ed54f0987000c0c",
           "version": "1.0.5",
           "buildVersion": "20",
           "fileSize": 53334740,
-          "created": "2026-05-06 08:40:45"
+          "created": "2026-05-06 08:40:45",
+          "changelog": "Bug Fix & Adjustment"
         },
         {
           "buildKey": "bbce70a74bf6dc56f736ff54cc0d0060",
           "version": "1.0.5",
           "buildVersion": "19",
           "fileSize": 53203488,
-          "created": "2026-04-28 08:50:10"
+          "created": "2026-04-28 08:50:10",
+          "changelog": "force update feasture"
         },
         {
           "buildKey": "8c501bbf7836833c2516838af853c2af",
           "version": "1.0.5",
           "buildVersion": "18",
           "fileSize": 53203488,
-          "created": "2026-04-27 08:07:34"
+          "created": "2026-04-27 08:07:34",
+          "changelog": "- Adjustment Step 2 - Fix Japanese input login"
         },
         {
           "buildKey": "5461b9619c7353a4896587fd520bab89",
           "version": "1.0.5",
           "buildVersion": "17",
           "fileSize": 53072276,
-          "created": "2026-04-22 08:18:45"
+          "created": "2026-04-22 08:18:45",
+          "changelog": "Adjustment Step 4"
         },
         {
           "buildKey": "31bd51a3353a4349037257e98c4ab164",
           "version": "1.0.4",
           "buildVersion": "16",
           "fileSize": 50429260,
-          "created": "2026-04-13 08:10:18"
+          "created": "2026-04-13 08:10:18",
+          "changelog": "Fix issue step 4 and add new general error msg"
         },
         {
           "buildKey": "4614b7d7ceb99bea6724670748560a6c",
           "version": "1.0.4",
           "buildVersion": "15",
           "fileSize": 50429264,
-          "created": "2026-04-10 10:51:48"
+          "created": "2026-04-10 10:51:48",
+          "changelog": "fix stuck issue"
         }
       ],
       "groupKey": "id.logique.assistforward",
@@ -340,6 +378,7 @@
       "downloadable": true,
       "created": "2026-05-06 01:28:59",
       "updated": "2026-05-06 01:28:59",
+      "changelog": "Adjustment step 2",
       "account": "default",
       "builds": [
         {
@@ -347,98 +386,112 @@
           "version": "1.0.5",
           "buildVersion": "26",
           "fileSize": 39721114,
-          "created": "2026-05-06 01:28:59"
+          "created": "2026-05-06 01:28:59",
+          "changelog": "Adjustment step 2"
         },
         {
           "buildKey": "fa526d5cd1cb21095c47fb867e57745e",
           "version": "1.0.5",
           "buildVersion": "25",
           "fileSize": 39655646,
-          "created": "2026-05-05 03:26:32"
+          "created": "2026-05-05 03:26:32",
+          "changelog": "- Fix japanese input"
         },
         {
           "buildKey": "c6b7d634bcb3b3420deb86d8f6cd9634",
           "version": "1.0.5",
           "buildVersion": "24",
           "fileSize": 39655646,
-          "created": "2026-04-30 09:42:47"
+          "created": "2026-04-30 09:42:47",
+          "changelog": "New Step 2 & Reorder step 4"
         },
         {
           "buildKey": "af33655279728836d3b312a61937f6a7",
           "version": "1.0.5",
           "buildVersion": "23",
           "fileSize": 39655406,
-          "created": "2026-04-29 07:32:13"
+          "created": "2026-04-29 07:32:13",
+          "changelog": "- force update"
         },
         {
           "buildKey": "06ff334f8f352084f28c7d5680a053d7",
           "version": "1.0.5",
           "buildVersion": "22",
           "fileSize": 39589870,
-          "created": "2026-04-28 03:18:20"
+          "created": "2026-04-28 03:18:20",
+          "changelog": "- Fix blocker step 2"
         },
         {
           "buildKey": "15ca5ac03868218f2436a95d69707bcb",
           "version": "1.0.5",
           "buildVersion": "21",
           "fileSize": 39589870,
-          "created": "2026-04-27 08:56:51"
+          "created": "2026-04-27 08:56:51",
+          "changelog": "- Adjustment step 2 - fix japanese input login"
         },
         {
           "buildKey": "68d1ddda2d2396fc97194824a0253ca9",
           "version": "1.0.5",
           "buildVersion": "20",
           "fileSize": 39589734,
-          "created": "2026-04-22 13:53:38"
+          "created": "2026-04-22 13:53:38",
+          "changelog": "Adjustment Step 4"
         },
         {
           "buildKey": "5b4ecfe75a5b3a362cef5bdbb63550ac",
           "version": "1.0.4",
           "buildVersion": "19",
           "fileSize": 39524198,
-          "created": "2026-04-20 11:08:08"
+          "created": "2026-04-20 11:08:08",
+          "changelog": "Adjust taking picutre step 5"
         },
         {
           "buildKey": "0768716c0c674d3d6559c49c2fbf420e",
           "version": "1.0.4",
           "buildVersion": "18",
           "fileSize": 39524198,
-          "created": "2026-04-20 04:43:10"
+          "created": "2026-04-20 04:43:10",
+          "changelog": "Auto rotate captured photo"
         },
         {
           "buildKey": "df8a74804bf8a0795ccf7c7b409dd955",
           "version": "1.0.4",
           "buildVersion": "17",
           "fileSize": 39524178,
-          "created": "2026-04-16 03:36:08"
+          "created": "2026-04-16 03:36:08",
+          "changelog": "New Camera Pages"
         },
         {
           "buildKey": "0b254ffe3eeacc72d90af8d419ec87e5",
           "version": "1.0.5",
           "buildVersion": "16",
           "fileSize": 38606962,
-          "created": "2026-04-15 07:46:49"
+          "created": "2026-04-15 07:46:49",
+          "changelog": "Fix Unknown Error"
         },
         {
           "buildKey": "ebe03eeea07ee09d0abe9332bbbf095e",
           "version": "1.0.4",
           "buildVersion": "15",
           "fileSize": 38606946,
-          "created": "2026-04-14 02:29:24"
+          "created": "2026-04-14 02:29:24",
+          "changelog": "Add new general error message"
         },
         {
           "buildKey": "786a264e876a2e6e45dbf676764cabc9",
           "version": "1.0.4",
           "buildVersion": "14",
           "fileSize": 50429264,
-          "created": "2026-04-13 08:04:49"
+          "created": "2026-04-13 08:04:49",
+          "changelog": "Fix issue step 4 and add general error msg"
         },
         {
           "buildKey": "6706db83e8dfa21ae70dfb2f71c513eb",
           "version": "1.0.4",
           "buildVersion": "13",
           "fileSize": 50429264,
-          "created": "2026-04-10 11:29:09"
+          "created": "2026-04-10 11:29:09",
+          "changelog": "Change release to profile"
         }
       ],
       "groupKey": "id.logique.assistforward",
@@ -463,6 +516,7 @@
       "downloadable": true,
       "created": "2026-12-01 03:10:32",
       "updated": "2026-12-01 03:10:32",
+      "changelog": "Auction Express mobile, dev debug, main 7669c26 (1 Dec 2026)",
       "account": "account2",
       "builds": [
         {
@@ -470,7 +524,8 @@
           "version": "1.0.0",
           "buildVersion": "1",
           "fileSize": 190545775,
-          "created": "2026-12-01 03:10:32"
+          "created": "2026-12-01 03:10:32",
+          "changelog": "Auction Express mobile, dev debug, main 7669c26 (1 Dec 2026)"
         }
       ],
       "groupKey": "th.co.auctionexpress.auction",
@@ -495,6 +550,7 @@
       "downloadable": true,
       "created": "2026-12-01 03:06:30",
       "updated": "2026-12-01 03:06:30",
+      "changelog": "Auction Express mobile, staging debug, main 7669c26 (1 Dec 2026)",
       "account": "default",
       "builds": [
         {
@@ -502,7 +558,8 @@
           "version": "1.0.0",
           "buildVersion": "1",
           "fileSize": 190549231,
-          "created": "2026-12-01 03:06:30"
+          "created": "2026-12-01 03:06:30",
+          "changelog": "Auction Express mobile, staging debug, main 7669c26 (1 Dec 2026)"
         }
       ],
       "groupKey": "th.co.auctionexpress.auction",
@@ -527,6 +584,7 @@
       "downloadable": true,
       "created": "2026-12-09 02:13:07",
       "updated": "2026-12-09 02:13:07",
+      "changelog": "1.6.7 (167) rebuild: upgrade button opens Google Drive folder instead of Loadly",
       "account": "default",
       "builds": [
         {
@@ -534,28 +592,32 @@
           "version": "1.6.7",
           "buildVersion": "4",
           "fileSize": 20939849,
-          "created": "2026-12-09 02:13:07"
+          "created": "2026-12-09 02:13:07",
+          "changelog": "1.6.7 (167) rebuild: upgrade button opens Google Drive folder instead of Loadly"
         },
         {
           "buildKey": "3800ed83ffbbb763c97a32e4e1bf5861",
           "version": "1.6.7",
           "buildVersion": "3",
           "fileSize": 19599090,
-          "created": "2026-12-07 13:41:14"
+          "created": "2026-12-07 13:41:14",
+          "changelog": "1.6.7 (167) - AE-537 offline upload retry + re-send on app open; AE-541 offline re-inspection keeps pre-filled answers. Deploy AE-551, 7 Dec 2026."
         },
         {
           "buildKey": "c9e60f5615cb6d0e63480643145f7320",
           "version": "1.6.6",
           "buildVersion": "2",
           "fileSize": 19590919,
-          "created": "2026-11-10 13:30:18"
+          "created": "2026-11-10 13:30:18",
+          "changelog": "1.6.6 (166) - AE-476 hide trailer body types + form load error message, AE-524 location filter fix, new prod app token, force-update link to Loadly"
         },
         {
           "buildKey": "b7077943242dd67dab54f6a3d0149175",
           "version": "1.6.5",
           "buildVersion": "1",
           "fileSize": 19586853,
-          "created": "2026-11-06 06:42:48"
+          "created": "2026-11-06 06:42:48",
+          "changelog": ""
         }
       ],
       "groupKey": "id.logique.auctionexpress",
@@ -580,6 +642,7 @@
       "downloadable": true,
       "created": "2026-12-16 23:33:15",
       "updated": "2026-12-16 23:33:15",
+      "changelog": "DEV 1.6.7 (167) from dev 73b8b8d. AE-580: upgrade dialog download link now comes from Firebase Remote Config (apk_download_url).",
       "account": "account2",
       "builds": [
         {
@@ -587,28 +650,32 @@
           "version": "1.6.7",
           "buildVersion": "4",
           "fileSize": 19652502,
-          "created": "2026-12-16 23:33:15"
+          "created": "2026-12-16 23:33:15",
+          "changelog": "DEV 1.6.7 (167) from dev 73b8b8d. AE-580: upgrade dialog download link now comes from Firebase Remote Config (apk_download_url)."
         },
         {
           "buildKey": "eb0bfbdc4e535b92e35417ecc758bc82",
           "version": "1.6.6",
           "buildVersion": "3",
           "fileSize": 19718606,
-          "created": "2026-11-23 08:19:03"
+          "created": "2026-11-23 08:19:03",
+          "changelog": "DEV 1.6.6 (166) from fix/AE-537-offline-upload-retry @ 051d22a. AE-541: offline Complete of a re-inspection keeps pre-filled answers (no more 'must contain: frame'), truck items 71/76-78 and crash evaluation details are uploaded like online. Includes AE-537 (offline upload retry + re-send on app open)."
         },
         {
           "buildKey": "57a4f00db0491a2df35df55c6b396006",
           "version": "1.6.6",
           "buildVersion": "2",
           "fileSize": 19718306,
-          "created": "2026-11-19 04:37:42"
+          "created": "2026-11-19 04:37:42",
+          "changelog": "AE-537: offline upload retries on network/5xx errors instead of reporting uploaded; failed offline inspections re-sent on app open (max 1x/day for 7 days). Branch fix/AE-537-offline-upload-retry @ 63f9165"
         },
         {
           "buildKey": "22f05b0214511de456720feae27a29b3",
           "version": "1.6.4",
           "buildVersion": "1",
           "fileSize": 19586588,
-          "created": "2026-10-14 08:31:02"
+          "created": "2026-10-14 08:31:02",
+          "changelog": ""
         }
       ],
       "groupKey": "id.logique.auctionexpress",
@@ -633,6 +700,7 @@
       "downloadable": true,
       "created": "2026-11-23 08:19:21",
       "updated": "2026-11-23 08:19:21",
+      "changelog": "STAGING 1.6.6 (166) from staging @ c49c7f7. AE-541: offline Complete of a re-inspection keeps pre-filled answers (no more 'must contain: frame'), truck items 71/76-78 and crash evaluation details are uploaded like online. AE-537: offline upload retries instead of reporting uploaded after an error; failed offline inspections re-sent on app open.",
       "account": "default",
       "builds": [
         {
@@ -640,49 +708,56 @@
           "version": "1.6.6",
           "buildVersion": "7",
           "fileSize": 19599095,
-          "created": "2026-11-23 08:19:21"
+          "created": "2026-11-23 08:19:21",
+          "changelog": "STAGING 1.6.6 (166) from staging @ c49c7f7. AE-541: offline Complete of a re-inspection keeps pre-filled answers (no more 'must contain: frame'), truck items 71/76-78 and crash evaluation details are uploaded like online. AE-537: offline upload retries instead of reporting uploaded after an error; failed offline inspections re-sent on app open."
         },
         {
           "buildKey": "64a587b818cf26ab6852de8a4e2bb9f5",
           "version": "1.6.6",
           "buildVersion": "6",
           "fileSize": 19742175,
-          "created": "2026-11-09 07:01:42"
+          "created": "2026-11-09 07:01:42",
+          "changelog": "STAGING 1.6.6 (166) from staging @ 5eac4ec. AE-476: friendly message when the inspection form can't load, and Trailer / 6 wheel trailer / Morethan 6 wheel trailer hidden from the Body Type dropdown. Also includes AE-501 pickup type."
         },
         {
           "buildKey": "fb6c218dcfe1bff7682438643f5e0f37",
           "version": "1.6.6",
           "buildVersion": "5",
           "fileSize": 19590963,
-          "created": "2026-11-04 04:17:38"
+          "created": "2026-11-04 04:17:38",
+          "changelog": "staging 1.6.6 (166): AE-476 form-load error message, AE-524 location filter, AE-501 pickup type"
         },
         {
           "buildKey": "4564e034caefdd8e5aea5c92c8fbaeda",
           "version": "1.6.6",
           "buildVersion": "4",
           "fileSize": 19590963,
-          "created": "2026-10-30 09:14:57"
+          "created": "2026-10-30 09:14:57",
+          "changelog": ""
         },
         {
           "buildKey": "82c1643a56f5b4498b05a942b4578a58",
           "version": "1.6.6",
           "buildVersion": "3",
           "fileSize": 19590954,
-          "created": "2026-10-15 08:05:55"
+          "created": "2026-10-15 08:05:55",
+          "changelog": ""
         },
         {
           "buildKey": "3be46521b71240535a1964b729618c1c",
           "version": "1.6.4",
           "buildVersion": "2",
           "fileSize": 19582497,
-          "created": "2026-07-08 07:18:30"
+          "created": "2026-07-08 07:18:30",
+          "changelog": ""
         },
         {
           "buildKey": "d494947fc019344b45bc6a872b49c0c3",
           "version": "1.6.4",
           "buildVersion": "1",
           "fileSize": 19582496,
-          "created": "2026-07-08 06:51:36"
+          "created": "2026-07-08 06:51:36",
+          "changelog": ""
         }
       ],
       "groupKey": "id.logique.auctionexpress",
@@ -707,6 +782,7 @@
       "downloadable": true,
       "created": "2026-10-27 08:31:01",
       "updated": "2026-10-27 08:31:01",
+      "changelog": "",
       "account": "default",
       "builds": [
         {
@@ -714,7 +790,8 @@
           "version": "1.9.0-prod",
           "buildVersion": "1",
           "fileSize": 10487484,
-          "created": "2026-10-27 08:31:01"
+          "created": "2026-10-27 08:31:01",
+          "changelog": ""
         }
       ],
       "groupKey": "id.jba.bike.inspection",
@@ -739,6 +816,7 @@
       "downloadable": true,
       "created": "2026-12-03 12:09:17",
       "updated": "2026-12-03 12:09:17",
+      "changelog": "BLUET-1463: accept next-year YOM (up to current year + 1) and clearer year error messages. v3.3.1 (60)",
       "account": "account2",
       "builds": [
         {
@@ -746,49 +824,56 @@
           "version": "3.3.1",
           "buildVersion": "7",
           "fileSize": 89631266,
-          "created": "2026-12-03 12:09:17"
+          "created": "2026-12-03 12:09:17",
+          "changelog": "BLUET-1463: accept next-year YOM (up to current year + 1) and clearer year error messages. v3.3.1 (60)"
         },
         {
           "buildKey": "e72d50e8f7a921c6375dddca62f6969b",
           "version": "3.3.0",
           "buildVersion": "6",
           "fileSize": 89631704,
-          "created": "2026-09-01 09:37:44"
+          "created": "2026-09-01 09:37:44",
+          "changelog": "BLUET-1421: foto Odometer wajib, tepat setelah Registered Document (total 16 foto)"
         },
         {
           "buildKey": "7d4e229a7050241ce72d442cceadebf5",
           "version": "3.2.0",
           "buildVersion": "5",
           "fileSize": 89630468,
-          "created": "2026-08-13 10:08:58"
+          "created": "2026-08-13 10:08:58",
+          "changelog": ""
         },
         {
           "buildKey": "ebdbe44c867103084281dbc178665f64",
           "version": "3.1.0",
           "buildVersion": "4",
           "fileSize": 90417302,
-          "created": "2026-07-21 15:37:07"
+          "created": "2026-07-21 15:37:07",
+          "changelog": ""
         },
         {
           "buildKey": "2e430dde2c30778d723587ab22872bfb",
           "version": "3.1.0",
           "buildVersion": "3",
           "fileSize": 90417302,
-          "created": "2026-07-21 15:08:37"
+          "created": "2026-07-21 15:08:37",
+          "changelog": ""
         },
         {
           "buildKey": "04a1344b46000d706a86667adacaca7f",
           "version": "3.1.0",
           "buildVersion": "2",
           "fileSize": 90417302,
-          "created": "2026-07-21 11:42:59"
+          "created": "2026-07-21 11:42:59",
+          "changelog": ""
         },
         {
           "buildKey": "379c40d96ad7b17a17ed10b5d3ed9859",
           "version": "3.0.10",
           "buildVersion": "1",
           "fileSize": 87799217,
-          "created": "2026-05-25 09:12:57"
+          "created": "2026-05-25 09:12:57",
+          "changelog": ""
         }
       ],
       "groupKey": "com.toyotatsusho.automotive.bluetcambodia",
@@ -813,6 +898,7 @@
       "downloadable": true,
       "created": "2026-10-16 08:16:26",
       "updated": "2026-10-16 08:16:26",
+      "changelog": "",
       "account": "default",
       "builds": [
         {
@@ -820,35 +906,40 @@
           "version": "3.1.0",
           "buildVersion": "5",
           "fileSize": 89240763,
-          "created": "2026-10-16 08:16:26"
+          "created": "2026-10-16 08:16:26",
+          "changelog": ""
         },
         {
           "buildKey": "2a88c93c14f2a5bce0b1a5e6a48b3dbe",
           "version": "3.0.23",
           "buildVersion": "4",
           "fileSize": 89776529,
-          "created": "2026-08-04 07:10:08"
+          "created": "2026-08-04 07:10:08",
+          "changelog": ""
         },
         {
           "buildKey": "0319f8cc2283aee4a67d37878e9cf18d",
           "version": "3.0.23",
           "buildVersion": "3",
           "fileSize": 89776115,
-          "created": "2026-07-23 09:13:57"
+          "created": "2026-07-23 09:13:57",
+          "changelog": ""
         },
         {
           "buildKey": "22bd1a8f5bd1abafec6ff1e20062f240",
           "version": "3.0.23",
           "buildVersion": "2",
           "fileSize": 89229195,
-          "created": "2026-07-23 03:49:22"
+          "created": "2026-07-23 03:49:22",
+          "changelog": ""
         },
         {
           "buildKey": "15fca9c566b9f45fede4fd00ba9dfc68",
           "version": "3.0.23",
           "buildVersion": "1",
           "fileSize": 89217711,
-          "created": "2026-06-08 06:03:54"
+          "created": "2026-06-08 06:03:54",
+          "changelog": ""
         }
       ],
       "groupKey": "com.toyotatsusho.automotive.bluet",
@@ -873,6 +964,7 @@
       "downloadable": true,
       "created": "2026-10-01 13:08:25",
       "updated": "2026-10-01 13:08:25",
+      "changelog": "DEF-016 fix verified on Android 16 + DEF-022, commit a874c9c",
       "account": "account2",
       "builds": [
         {
@@ -880,21 +972,24 @@
           "version": "3.4.0",
           "buildVersion": "3",
           "fileSize": 93644706,
-          "created": "2026-10-01 13:08:25"
+          "created": "2026-10-01 13:08:25",
+          "changelog": "DEF-016 fix verified on Android 16 + DEF-022, commit a874c9c"
         },
         {
           "buildKey": "f6749958e19135a25e2e636a466e8410",
           "version": "3.4.0",
           "buildVersion": "2",
           "fileSize": 92160826,
-          "created": "2026-10-01 08:37:07"
+          "created": "2026-10-01 08:37:07",
+          "changelog": "QA fixes DEF-016 to DEF-021 (BLUET-1427), commit 6d39d4c"
         },
         {
           "buildKey": "18d568eb0a63f23ca3a14eb30951c19f",
           "version": "3.4.0",
           "buildVersion": "1",
           "fileSize": 91580810,
-          "created": "2026-09-23 03:36:00"
+          "created": "2026-09-23 03:36:00",
+          "changelog": ""
         }
       ],
       "groupKey": "com.toyotatsusho.automotive.bluetjapan",
@@ -919,6 +1014,7 @@
       "downloadable": true,
       "created": "2026-08-05 02:17:32",
       "updated": "2026-08-05 02:17:32",
+      "changelog": "",
       "account": "default",
       "builds": [
         {
@@ -926,28 +1022,32 @@
           "version": "3.1.0",
           "buildVersion": "4",
           "fileSize": 91505268,
-          "created": "2026-08-05 02:17:32"
+          "created": "2026-08-05 02:17:32",
+          "changelog": ""
         },
         {
           "buildKey": "56ba9ddc66c3a932db309c17f12e3845",
           "version": "3.1.0",
           "buildVersion": "3",
           "fileSize": 91869758,
-          "created": "2026-07-28 01:50:43"
+          "created": "2026-07-28 01:50:43",
+          "changelog": ""
         },
         {
           "buildKey": "974772a44c45aa9473ca461ecb16f4e6",
           "version": "3.1.0",
           "buildVersion": "2",
           "fileSize": 90952654,
-          "created": "2026-07-27 02:30:18"
+          "created": "2026-07-27 02:30:18",
+          "changelog": ""
         },
         {
           "buildKey": "2f45103f3c529fa28287d2f372165208",
           "version": "3.0.23",
           "buildVersion": "1",
           "fileSize": 89229187,
-          "created": "2026-07-23 02:08:06"
+          "created": "2026-07-23 02:08:06",
+          "changelog": ""
         }
       ],
       "groupKey": "com.toyotatsusho.automotive.bluetsrilanka",
@@ -972,6 +1072,7 @@
       "downloadable": true,
       "created": "2026-12-14 02:55:19",
       "updated": "2026-12-14 02:55:19",
+      "changelog": "dev-cambodia 9a7f0ec3 (14 Dec 2026): BLUET-1465 left-side start (coating + Frame) + exterior alias fix + BLUET-1466 coating 9 points. Dev server. QA NEXT button = simulated meter (90-170).",
       "account": "account2",
       "builds": [
         {
@@ -979,140 +1080,160 @@
           "version": "3.3.1",
           "buildVersion": "20",
           "fileSize": 91142246,
-          "created": "2026-12-14 02:55:19"
+          "created": "2026-12-14 02:55:19",
+          "changelog": "dev-cambodia 9a7f0ec3 (14 Dec 2026): BLUET-1465 left-side start (coating + Frame) + exterior alias fix + BLUET-1466 coating 9 points. Dev server. QA NEXT button = simulated meter (90-170)."
         },
         {
           "buildKey": "a724a42c428447e3f80ea7ff56e5f26b",
           "version": "3.3.1",
           "buildVersion": "19",
           "fileSize": 91003990,
-          "created": "2026-12-01 10:11:26"
+          "created": "2026-12-01 10:11:26",
+          "changelog": "BLUET-1463: accept next-year YOM (up to current year + 1) and clear YOM error messages. 3.3.1 (60), dev-cambodia dc0f511"
         },
         {
           "buildKey": "439aa440a596c8b5bc14352adf200b48",
           "version": "3.3.0",
           "buildVersion": "18",
           "fileSize": 90987050,
-          "created": "2026-10-16 06:05:55"
+          "created": "2026-10-16 06:05:55",
+          "changelog": ""
         },
         {
           "buildKey": "835f4999818d23e68ee3582823e0f55b",
           "version": "3.2.0",
           "buildVersion": "17",
           "fileSize": 90971272,
-          "created": "2026-09-01 08:37:54"
+          "created": "2026-09-01 08:37:54",
+          "changelog": "BLUET-1421: foto Odometer wajib, tepat setelah Registered Document (total 16 foto)"
         },
         {
           "buildKey": "a12616bf262589188ab7039b11b81a11",
           "version": "3.1.0",
           "buildVersion": "16",
           "fileSize": 92665588,
-          "created": "2026-08-13 06:40:51"
+          "created": "2026-08-13 06:40:51",
+          "changelog": ""
         },
         {
           "buildKey": "91cd53e7b79ad5a3e755c953104da710",
           "version": "3.1.0",
           "buildVersion": "15",
           "fileSize": 91505092,
-          "created": "2026-08-06 10:29:17"
+          "created": "2026-08-06 10:29:17",
+          "changelog": ""
         },
         {
           "buildKey": "5edc5d3ce8a7ef0e67002c88c917f3d9",
           "version": "3.1.0",
           "buildVersion": "14",
           "fileSize": 91505268,
-          "created": "2026-08-06 03:51:07"
+          "created": "2026-08-06 03:51:07",
+          "changelog": ""
         },
         {
           "buildKey": "dbf40a6ec4004b475f0c602221f51ac3",
           "version": "3.1.0",
           "buildVersion": "13",
           "fileSize": 93704966,
-          "created": "2026-07-20 10:34:49"
+          "created": "2026-07-20 10:34:49",
+          "changelog": ""
         },
         {
           "buildKey": "6462bd09470057906f1c61bec099dbaf",
           "version": "3.1.0",
           "buildVersion": "12",
           "fileSize": 94071554,
-          "created": "2026-07-20 07:01:14"
+          "created": "2026-07-20 07:01:14",
+          "changelog": ""
         },
         {
           "buildKey": "bc9dc3c47c2d650c6c60d94764ac977a",
           "version": "3.1.0",
           "buildVersion": "11",
           "fileSize": 94071542,
-          "created": "2026-07-13 03:58:03"
+          "created": "2026-07-13 03:58:03",
+          "changelog": ""
         },
         {
           "buildKey": "bde3908ef1f0f9cd0d35eb5d649a0753",
           "version": "3.1.0",
           "buildVersion": "10",
           "fileSize": 93698898,
-          "created": "2026-07-12 23:57:53"
+          "created": "2026-07-12 23:57:53",
+          "changelog": ""
         },
         {
           "buildKey": "2a14a5887901475aeb17d71fa921fb66",
           "version": "3.1.0",
           "buildVersion": "9",
           "fileSize": 93698898,
-          "created": "2026-07-07 07:30:52"
+          "created": "2026-07-07 07:30:52",
+          "changelog": ""
         },
         {
           "buildKey": "2f3fc37f1a5200fc07fc4d47993fc17d",
           "version": "3.1.0",
           "buildVersion": "8",
           "fileSize": 93697898,
-          "created": "2026-07-07 02:30:06"
+          "created": "2026-07-07 02:30:06",
+          "changelog": ""
         },
         {
           "buildKey": "dd6bbbda8791d0c524cc3027b25dfaa3",
           "version": "3.1.0",
           "buildVersion": "7",
           "fileSize": 93697898,
-          "created": "2026-07-06 08:05:28"
+          "created": "2026-07-06 08:05:28",
+          "changelog": ""
         },
         {
           "buildKey": "069d3f1941739aeface6ee0413b451c8",
           "version": "3.1.0",
           "buildVersion": "6",
           "fileSize": 94757493,
-          "created": "2026-07-06 03:51:31"
+          "created": "2026-07-06 03:51:31",
+          "changelog": ""
         },
         {
           "buildKey": "5abcfbca438793118ad3b754f2d30db0",
           "version": "3.1.0",
           "buildVersion": "5",
           "fileSize": 94757493,
-          "created": "2026-07-03 04:20:09"
+          "created": "2026-07-03 04:20:09",
+          "changelog": ""
         },
         {
           "buildKey": "384f39fedfeadb409848f25221e0ecf7",
           "version": "3.1.0",
           "buildVersion": "4",
           "fileSize": 94757493,
-          "created": "2026-07-02 07:23:40"
+          "created": "2026-07-02 07:23:40",
+          "changelog": ""
         },
         {
           "buildKey": "b09907ebd1a4e2e5a2f28f08bd2f8b92",
           "version": "3.1.0",
           "buildVersion": "3",
           "fileSize": 91993074,
-          "created": "2026-07-01 07:10:19"
+          "created": "2026-07-01 07:10:19",
+          "changelog": ""
         },
         {
           "buildKey": "d0ebdb0049d8508a21bfa89dcb99cef7",
           "version": "3.0.10",
           "buildVersion": "2",
           "fileSize": 89004789,
-          "created": "2026-06-15 04:28:01"
+          "created": "2026-06-15 04:28:01",
+          "changelog": ""
         },
         {
           "buildKey": "ee48e4a846213d87cb3cb953b27f1b04",
           "version": "3.0.10",
           "buildVersion": "1",
           "fileSize": 88998389,
-          "created": "2026-06-12 03:43:27"
+          "created": "2026-06-12 03:43:27",
+          "changelog": ""
         }
       ],
       "groupKey": "com.toyotatsusho.automotive.bluetsrilanka",
@@ -1137,6 +1258,7 @@
       "downloadable": true,
       "created": "2026-09-24 03:58:35",
       "updated": "2026-09-24 03:58:35",
+      "changelog": "",
       "account": "default",
       "builds": [
         {
@@ -1144,7 +1266,8 @@
           "version": "0.11.1",
           "buildVersion": "1",
           "fileSize": 15364513,
-          "created": "2026-09-24 03:58:35"
+          "created": "2026-09-24 03:58:35",
+          "changelog": ""
         }
       ],
       "groupKey": "id.logique.guzilla",
@@ -1169,6 +1292,7 @@
       "downloadable": true,
       "created": "2026-08-04 08:44:23",
       "updated": "2026-08-04 08:44:23",
+      "changelog": "",
       "account": "default",
       "builds": [
         {
@@ -1176,7 +1300,8 @@
           "version": "0.10.1",
           "buildVersion": "1",
           "fileSize": 23434171,
-          "created": "2026-08-04 08:44:23"
+          "created": "2026-08-04 08:44:23",
+          "changelog": ""
         }
       ],
       "groupKey": "id.logique.guzilla",
@@ -1201,6 +1326,7 @@
       "downloadable": true,
       "created": "2026-08-18 05:36:38",
       "updated": "2026-08-18 05:36:38",
+      "changelog": "",
       "account": "default",
       "builds": [
         {
@@ -1208,7 +1334,8 @@
           "version": "0.11.0",
           "buildVersion": "1",
           "fileSize": 23691649,
-          "created": "2026-08-18 05:36:38"
+          "created": "2026-08-18 05:36:38",
+          "changelog": ""
         }
       ],
       "groupKey": "id.logique.guzilla",
@@ -1233,6 +1360,7 @@
       "downloadable": true,
       "created": "2026-07-27 03:41:24",
       "updated": "2026-07-27 03:41:24",
+      "changelog": "",
       "account": "default",
       "builds": [
         {
@@ -1240,7 +1368,8 @@
           "version": "1.8",
           "buildVersion": "1",
           "fileSize": 23783548,
-          "created": "2026-07-27 03:41:24"
+          "created": "2026-07-27 03:41:24",
+          "changelog": ""
         }
       ],
       "groupKey": "id.hino.connect",
@@ -1265,6 +1394,7 @@
       "downloadable": true,
       "created": "2026-09-09 15:23:34",
       "updated": "2026-09-09 15:23:34",
+      "changelog": "",
       "account": "account2",
       "builds": [
         {
@@ -1272,14 +1402,16 @@
           "version": "1.9",
           "buildVersion": "2",
           "fileSize": 17462491,
-          "created": "2026-09-09 15:23:34"
+          "created": "2026-09-09 15:23:34",
+          "changelog": ""
         },
         {
           "buildKey": "993bd315bf82b0085fa649847b6d3930",
           "version": "1.9",
           "buildVersion": "1",
           "fileSize": 18887726,
-          "created": "2026-09-07 05:24:52"
+          "created": "2026-09-07 05:24:52",
+          "changelog": ""
         }
       ],
       "groupKey": "id.hino.connect",
@@ -1304,6 +1436,7 @@
       "downloadable": true,
       "created": "2026-05-15 10:55:55",
       "updated": "2026-05-15 10:55:55",
+      "changelog": "Minor update on inspection page and UI/UX",
       "account": "default",
       "builds": [
         {
@@ -1311,21 +1444,24 @@
           "version": "1.1.0",
           "buildVersion": "4",
           "fileSize": 37292797,
-          "created": "2026-05-15 10:55:55"
+          "created": "2026-05-15 10:55:55",
+          "changelog": "Minor update on inspection page and UI/UX"
         },
         {
           "buildKey": "c8390eb616b22c176705bb5e3cd986e4",
           "version": "1.0.1",
           "buildVersion": "3",
           "fileSize": 37162817,
-          "created": "2026-05-06 08:05:18"
+          "created": "2026-05-06 08:05:18",
+          "changelog": "Update & improve GC behavior"
         },
         {
           "buildKey": "58039b38d43afdaf7eeb2fee188d0977",
           "version": "1.0.0",
           "buildVersion": "1",
           "fileSize": 37162813,
-          "created": "2026-05-06 02:16:19"
+          "created": "2026-05-06 02:16:19",
+          "changelog": "Initial env prod build distribute"
         }
       ],
       "groupKey": "id.co.jba.inspire",
@@ -1350,6 +1486,7 @@
       "downloadable": true,
       "created": "2026-05-15 07:44:50",
       "updated": "2026-05-15 07:44:50",
+      "changelog": "Add error label on inspection for required field",
       "account": "default",
       "builds": [
         {
@@ -1357,28 +1494,32 @@
           "version": "1.0.1-10",
           "buildVersion": "37",
           "fileSize": 50487506,
-          "created": "2026-05-15 07:44:50"
+          "created": "2026-05-15 07:44:50",
+          "changelog": "Add error label on inspection for required field"
         },
         {
           "buildKey": "46f9832b007f27f16c292ec37e7df9a8",
           "version": "1.0.1-9",
           "buildVersion": "36",
           "fileSize": 50356430,
-          "created": "2026-05-15 03:25:38"
+          "created": "2026-05-15 03:25:38",
+          "changelog": "Add immersive scroll UX"
         },
         {
           "buildKey": "e2187a3ed22b75deef2c88a199aa1881",
           "version": "1.0.1-8",
           "buildVersion": "35",
           "fileSize": 50356430,
-          "created": "2026-05-13 11:11:16"
+          "created": "2026-05-13 11:11:16",
+          "changelog": "Update clear filter button and progress bar logic"
         },
         {
           "buildKey": "ca876b09e9b4b651f555303e02f1dcc1",
           "version": "1.0.1-7",
           "buildVersion": "34",
           "fileSize": 50356430,
-          "created": "2026-05-13 04:52:24"
+          "created": "2026-05-13 04:52:24",
+          "changelog": "Add camera only and option, fix feedback and issue"
         }
       ],
       "groupKey": "id.co.jba.inspire",
@@ -1403,6 +1544,7 @@
       "downloadable": true,
       "created": "2026-10-06 04:50:37",
       "updated": "2026-10-06 04:50:37",
+      "changelog": "",
       "account": "default",
       "builds": [
         {
@@ -1410,14 +1552,16 @@
           "version": "2.11.0-jbadev",
           "buildVersion": "2",
           "fileSize": 18852084,
-          "created": "2026-10-06 04:50:37"
+          "created": "2026-10-06 04:50:37",
+          "changelog": ""
         },
         {
           "buildKey": "ae37b333a3fecee55f48e91110ecf6bd",
           "version": "2.11.0-jbadev",
           "buildVersion": "1",
           "fileSize": 18847432,
-          "created": "2026-10-05 08:31:34"
+          "created": "2026-10-05 08:31:34",
+          "changelog": ""
         }
       ],
       "groupKey": "id.logique.jbabastkjba",
@@ -1442,6 +1586,7 @@
       "downloadable": true,
       "created": "2026-10-21 03:24:54",
       "updated": "2026-10-21 03:24:54",
+      "changelog": "",
       "account": "default",
       "builds": [
         {
@@ -1449,7 +1594,8 @@
           "version": "2.11.0-jbastg",
           "buildVersion": "1",
           "fileSize": 18852129,
-          "created": "2026-10-21 03:24:54"
+          "created": "2026-10-21 03:24:54",
+          "changelog": ""
         }
       ],
       "groupKey": "id.logique.jbabastkjba",
@@ -1474,6 +1620,7 @@
       "downloadable": true,
       "created": "2026-11-20 07:29:49",
       "updated": "2026-11-20 07:29:49",
+      "changelog": "Migration cocoapods",
       "account": "default",
       "builds": [
         {
@@ -1481,21 +1628,24 @@
           "version": "3.5.0",
           "buildVersion": "4",
           "fileSize": 107051265,
-          "created": "2026-11-20 07:29:49"
+          "created": "2026-11-20 07:29:49",
+          "changelog": "Migration cocoapods"
         },
         {
           "buildKey": "46f087cfb77b04c8232d0116bb1ad1e7",
           "version": "2.27.0",
           "buildVersion": "3",
           "fileSize": 168742752,
-          "created": "2026-08-18 03:12:45"
+          "created": "2026-08-18 03:12:45",
+          "changelog": ""
         },
         {
           "buildKey": "009042f786ab6ffa98ff48d74cf0b64c",
           "version": "2.26.0",
           "buildVersion": "2",
           "fileSize": 168736729,
-          "created": "2026-08-13 03:59:00"
+          "created": "2026-08-13 03:59:00",
+          "changelog": ""
         }
       ],
       "groupKey": "id.logique.jbabiddingrevamp",
@@ -1520,6 +1670,7 @@
       "downloadable": true,
       "created": "2026-11-20 08:18:07",
       "updated": "2026-11-20 08:18:07",
+      "changelog": "Migration cocoapods",
       "account": "default",
       "builds": [
         {
@@ -1527,7 +1678,8 @@
           "version": "3.5.2",
           "buildVersion": "1",
           "fileSize": 76255768,
-          "created": "2026-11-20 08:18:07"
+          "created": "2026-11-20 08:18:07",
+          "changelog": "Migration cocoapods"
         }
       ],
       "groupKey": "id.logique.jbabiddingrevamp",
@@ -1552,6 +1704,7 @@
       "downloadable": true,
       "created": "2026-12-16 04:10:16",
       "updated": "2026-12-16 04:10:16",
+      "changelog": "- fix(JBACR-1788): keep picked upload files until submit",
       "account": "default",
       "builds": [
         {
@@ -1559,7 +1712,8 @@
           "version": "4.3.0-dev-",
           "buildVersion": "48",
           "fileSize": 193062910,
-          "created": "2026-12-16 04:10:16"
+          "created": "2026-12-16 04:10:16",
+          "changelog": "- fix(JBACR-1788): keep picked upload files until submit"
         }
       ],
       "groupKey": "id.logique.jbabiddingrevamp",
@@ -1584,6 +1738,7 @@
       "downloadable": true,
       "created": "2026-12-01 09:16:58",
       "updated": "2026-12-01 09:16:58",
+      "changelog": "- feat(JBACR-1697): splash shows the full logo, then the circles hop\n- feat(JBACR-1697): return to the regular jBA logo after 15 Tahun\n- fix(live-bid): reset Harga when the lot changes without bidding start (JBACR-1671)\n- fix: update status color for \"wanprestasi\" to red in membership unit detail\n- fix(android): mark android.hardware.wifi as not required\n- feat(JBACR-1657): new timed auction card on Home\n- fix(android): mark android.hardware.wifi as not required\n- feat: update Mandiri Fair link keywords to use lists for better flexibility\n- feat: refactor live chat feature and remove feature flag for Barantum livechat\n- fix(JBACR-1542): drop separate timed_bike schedule request on Home\n- fix: route push notification taps, including the payment push after paying\n- JBACR-1613: guard live bids against lot changes and show server rejections\n- JBACR-1498: update Tentang JBA copy to Nov 5 markom version\n- fix: replace Get.back() with goBack() so a snackbar cannot block navigation\n- fix: close loading dialogs even while a snackbar is showing\n- fix: close OCR recognizers on failure and set camera flash after init\n- fix(ios): ship the ML Kit Latin OCR model so KTP/NPWP OCR stops crashing\n- fix: update Firebase upload-symbols script to handle per-flavor app IDs\n- fix: give each flavor its own jba:// link scheme\n- chore(ios): add Flutter prepare pre-action to the live scheme\n- fix(ios): claim www.jba.co.id for universal links\n- fix: update back navigation to use maybePop for improved search history handling\n- fix: share the real news link instead of \"co\"\n- fix: make contact links open WhatsApp, phone and email\n- fix: update opacity handling and improve non-member status logic in BottomSheetNiplWidget\n- feat(JBACR-1542): beli NIPL Timed Auction Motor dari Apps\n- chore: remove obsolete Flutter build name and number from project configuration",
       "account": "default",
       "builds": [
         {
@@ -1591,7 +1746,8 @@
           "version": "4.0.0",
           "buildVersion": "13",
           "fileSize": 122534079,
-          "created": "2026-12-01 09:16:58"
+          "created": "2026-12-01 09:16:58",
+          "changelog": "- feat(JBACR-1697): splash shows the full logo, then the circles hop\n- feat(JBACR-1697): return to the regular jBA logo after 15 Tahun\n- fix(live-bid): reset Harga when the lot changes without bidding start (JBACR-1671)\n- fix: update status color for \"wanprestasi\" to red in membership unit detail\n- fix(android): mark android.hardware.wifi as not required\n- feat(JBACR-1657): new timed auction card on Home\n- fix(android): mark android.hardware.wifi as not required\n- feat: update Mandiri Fair link keywords to use lists for better flexibility\n- feat: refactor live chat feature and remove feature flag for Barantum livechat\n- fix(JBACR-1542): drop separate timed_bike schedule request on Home\n- fix: route push notification taps, including the payment push after paying\n- JBACR-1613: guard live bids against lot changes and show server rejections\n- JBACR-1498: update Tentang JBA copy to Nov 5 markom version\n- fix: replace Get.back() with goBack() so a snackbar cannot block navigation\n- fix: close loading dialogs even while a snackbar is showing\n- fix: close OCR recognizers on failure and set camera flash after init\n- fix(ios): ship the ML Kit Latin OCR model so KTP/NPWP OCR stops crashing\n- fix: update Firebase upload-symbols script to handle per-flavor app IDs\n- fix: give each flavor its own jba:// link scheme\n- chore(ios): add Flutter prepare pre-action to the live scheme\n- fix(ios): claim www.jba.co.id for universal links\n- fix: update back navigation to use maybePop for improved search history handling\n- fix: share the real news link instead of \"co\"\n- fix: make contact links open WhatsApp, phone and email\n- fix: update opacity handling and improve non-member status logic in BottomSheetNiplWidget\n- feat(JBACR-1542): beli NIPL Timed Auction Motor dari Apps\n- chore: remove obsolete Flutter build name and number from project configuration"
         }
       ],
       "groupKey": "id.logique.jbabiddingrevamp",
@@ -1616,6 +1772,7 @@
       "downloadable": true,
       "created": "2026-10-27 13:57:01",
       "updated": "2026-10-27 13:57:01",
+      "changelog": "",
       "account": "default",
       "builds": [
         {
@@ -1623,7 +1780,8 @@
           "version": "1.8.0",
           "buildVersion": "1",
           "fileSize": 20850303,
-          "created": "2026-10-27 13:57:01"
+          "created": "2026-10-27 13:57:01",
+          "changelog": ""
         }
       ],
       "groupKey": "id.jba.car.inspection",
@@ -1648,6 +1806,7 @@
       "downloadable": true,
       "created": "2026-09-23 07:03:05",
       "updated": "2026-09-23 07:03:05",
+      "changelog": "",
       "account": "default",
       "builds": [
         {
@@ -1655,14 +1814,16 @@
           "version": "1.6.2-dev",
           "buildVersion": "2",
           "fileSize": 17172632,
-          "created": "2026-09-23 07:03:05"
+          "created": "2026-09-23 07:03:05",
+          "changelog": ""
         },
         {
           "buildKey": "d09d48ca07cc72c555becf3ecfcdfa14",
           "version": "1.6.1-dev",
           "buildVersion": "1",
           "fileSize": 17172990,
-          "created": "2026-09-23 06:17:20"
+          "created": "2026-09-23 06:17:20",
+          "changelog": ""
         }
       ],
       "groupKey": "id.jba.inventory.flow",
@@ -1687,6 +1848,7 @@
       "downloadable": true,
       "created": "2026-10-12 08:42:38",
       "updated": "2026-10-12 08:42:38",
+      "changelog": "Fix crash camera issue on spesific device",
       "account": "default",
       "builds": [
         {
@@ -1694,14 +1856,16 @@
           "version": "1.7.1-live",
           "buildVersion": "2",
           "fileSize": 14068024,
-          "created": "2026-10-12 08:42:38"
+          "created": "2026-10-12 08:42:38",
+          "changelog": "Fix crash camera issue on spesific device"
         },
         {
           "buildKey": "40a9d7cc179cd3ce374c05ab8af88c90",
           "version": "1.7.0-live",
           "buildVersion": "1",
           "fileSize": 14068010,
-          "created": "2026-10-09 08:22:20"
+          "created": "2026-10-09 08:22:20",
+          "changelog": ""
         }
       ],
       "groupKey": "id.jba.inventory.flow",
@@ -1726,6 +1890,7 @@
       "downloadable": true,
       "created": "2026-10-01 07:17:03",
       "updated": "2026-10-01 07:17:03",
+      "changelog": "Register play console",
       "account": "default",
       "builds": [
         {
@@ -1733,14 +1898,16 @@
           "version": "1.6.2-staging",
           "buildVersion": "2",
           "fileSize": 17172709,
-          "created": "2026-10-01 07:17:03"
+          "created": "2026-10-01 07:17:03",
+          "changelog": "Register play console"
         },
         {
           "buildKey": "93be5e684cb889c01f99825843436c51",
           "version": "1.6.1-staging",
           "buildVersion": "1",
           "fileSize": 17172705,
-          "created": "2026-09-23 06:25:07"
+          "created": "2026-09-23 06:25:07",
+          "changelog": ""
         }
       ],
       "groupKey": "id.jba.inventory.flow",
@@ -1765,6 +1932,7 @@
       "downloadable": true,
       "created": "2026-08-11 08:39:08",
       "updated": "2026-08-11 08:39:08",
+      "changelog": "",
       "account": "default",
       "builds": [
         {
@@ -1772,7 +1940,8 @@
           "version": "1.0.0",
           "buildVersion": "1",
           "fileSize": 80768650,
-          "created": "2026-08-11 08:39:08"
+          "created": "2026-08-11 08:39:08",
+          "changelog": ""
         }
       ],
       "groupKey": "com.bluet.opportunitymanagement",
@@ -1797,6 +1966,7 @@
       "downloadable": true,
       "created": "2026-06-25 03:29:46",
       "updated": "2026-06-25 03:29:46",
+      "changelog": "[prod] Build from commit a50dbac1b21d91826a42d989c0afee5a4cc658d4",
       "account": "account2",
       "builds": [
         {
@@ -1804,28 +1974,32 @@
           "version": "1.0.0",
           "buildVersion": "4",
           "fileSize": 82658425,
-          "created": "2026-06-25 03:29:46"
+          "created": "2026-06-25 03:29:46",
+          "changelog": "[prod] Build from commit a50dbac1b21d91826a42d989c0afee5a4cc658d4"
         },
         {
           "buildKey": "a1c47b8de2b78d18e7444b094c553b76",
           "version": "1.0.0",
           "buildVersion": "3",
           "fileSize": 80768650,
-          "created": "2026-06-23 16:02:06"
+          "created": "2026-06-23 16:02:06",
+          "changelog": ""
         },
         {
           "buildKey": "f4a3aa6c5f014987cc5a19f47e6c7486",
           "version": "1.0.0",
           "buildVersion": "2",
           "fileSize": 80768650,
-          "created": "2026-06-23 12:38:33"
+          "created": "2026-06-23 12:38:33",
+          "changelog": ""
         },
         {
           "buildKey": "46375e2d5c94dc53152da0c3b5cb3d9e",
           "version": "1.0.1",
           "buildVersion": "1",
           "fileSize": 81201041,
-          "created": "2026-03-26 08:49:12"
+          "created": "2026-03-26 08:49:12",
+          "changelog": "[prod] Build from commit 675320acd3eac8229a0104e6ad5593799cae9eb5"
         }
       ],
       "groupKey": "com.bluet.opportunitymanagement",
@@ -1850,6 +2024,7 @@
       "downloadable": true,
       "created": "2026-03-27 08:20:44",
       "updated": "2026-03-27 08:20:44",
+      "changelog": "[dev] Build from commit 21a59f25badef0a1c834650ef2c301cf054c9241",
       "account": "account2",
       "builds": [
         {
@@ -1857,35 +2032,40 @@
           "version": "1.0.5",
           "buildVersion": "5",
           "fileSize": 112577637,
-          "created": "2026-03-27 08:20:44"
+          "created": "2026-03-27 08:20:44",
+          "changelog": "[dev] Build from commit 21a59f25badef0a1c834650ef2c301cf054c9241"
         },
         {
           "buildKey": "549f95c094cdc7e47c83ad50514cb04b",
           "version": "1.0.4",
           "buildVersion": "4",
           "fileSize": 112572105,
-          "created": "2026-03-26 13:27:48"
+          "created": "2026-03-26 13:27:48",
+          "changelog": "[dev] Build from commit 8d1103749bc8a970ebc022e2f4a0a295061ac89e"
         },
         {
           "buildKey": "6a29d0ca4470b236dde5ca5bb51c0f14",
           "version": "1.0.3",
           "buildVersion": "3",
           "fileSize": 107035004,
-          "created": "2026-03-26 10:59:52"
+          "created": "2026-03-26 10:59:52",
+          "changelog": "[dev] Build from commit 60e17929ffc0c6d7494681dc25ae2cae1ea13412"
         },
         {
           "buildKey": "156d036448d10d43ea50c211d9140af7",
           "version": "1.0.1",
           "buildVersion": "2",
           "fileSize": 105678125,
-          "created": "2026-03-25 12:29:13"
+          "created": "2026-03-25 12:29:13",
+          "changelog": "- Fix home screen re-fetch Get list lead when visible after back other screen.\n- Fix the select_vehicle_screen so that when it is opened from the select_opportunity_screen and a vehicle item is clicked, it opens the registration_screen directly \n- Update response Lead detail change type data notes from list to be string\n- Add state for tracking field change. this for submit lead, when state not changes it's can't submit.\n- Change validation in registration screen. for field email is optional, and inventory to, can submit without inventory but must register wishlist.\n- Handle field notes set visibility gone when inventory not selected.\n- Handle Button Create a Quote set disable when inventory not selected.\n- Add icon button for delete inventory and confirmation dialog .\n- Adjust button Generate PDF. must submit lead before open the pdf."
         },
         {
           "buildKey": "c2e427a6fdd49b1951971a5239c220ee",
           "version": "1.0.0",
           "buildVersion": "1",
           "fileSize": 105672938,
-          "created": "2026-03-20 13:33:31"
+          "created": "2026-03-20 13:33:31",
+          "changelog": "fisrt upload"
         }
       ],
       "groupKey": "com.bluet.opportunitymanagement",
@@ -1910,6 +2090,7 @@
       "downloadable": true,
       "created": "2026-06-22 03:49:35",
       "updated": "2026-06-22 03:49:35",
+      "changelog": "",
       "account": "account2",
       "builds": [
         {
@@ -1917,14 +2098,16 @@
           "version": "1.0.1",
           "buildVersion": "2",
           "fileSize": 195570533,
-          "created": "2026-06-22 03:49:35"
+          "created": "2026-06-22 03:49:35",
+          "changelog": ""
         },
         {
           "buildKey": "832fa61786ea4f5892613d1b789b30c1",
           "version": "1.0.1",
           "buildVersion": "1",
           "fileSize": 81201053,
-          "created": "2026-03-26 08:39:02"
+          "created": "2026-03-26 08:39:02",
+          "changelog": "[stg] Build from commit df4ab81dd6bd8528da04f43a07e8c9a028f2c608"
         }
       ],
       "groupKey": "com.bluet.opportunitymanagement",
@@ -1949,6 +2132,7 @@
       "downloadable": true,
       "created": "2026-08-11 09:25:09",
       "updated": "2026-08-11 09:25:09",
+      "changelog": "",
       "account": "default",
       "builds": [
         {
@@ -1956,7 +2140,8 @@
           "version": "1.0.0",
           "buildVersion": "1",
           "fileSize": 87249392,
-          "created": "2026-08-11 09:25:09"
+          "created": "2026-08-11 09:25:09",
+          "changelog": ""
         }
       ],
       "groupKey": "com.bluet.postingtool",
@@ -1981,6 +2166,7 @@
       "downloadable": true,
       "created": "2026-06-25 03:32:11",
       "updated": "2026-06-25 03:32:11",
+      "changelog": "[prod] Build from commit 3c62f25db48a022bb29098d65fa3fbfa09995626",
       "account": "account2",
       "builds": [
         {
@@ -1988,42 +2174,48 @@
           "version": "1.0.0",
           "buildVersion": "6",
           "fileSize": 88843696,
-          "created": "2026-06-25 03:32:11"
+          "created": "2026-06-25 03:32:11",
+          "changelog": "[prod] Build from commit 3c62f25db48a022bb29098d65fa3fbfa09995626"
         },
         {
           "buildKey": "ab66c4394cbf69dbd5a6095effc58819",
           "version": "1.0.0",
           "buildVersion": "5",
           "fileSize": 87249392,
-          "created": "2026-06-23 17:01:05"
+          "created": "2026-06-23 17:01:05",
+          "changelog": ""
         },
         {
           "buildKey": "d04af9ade7b8c2a6f72c14832e519a9c",
           "version": "1.0.0",
           "buildVersion": "4",
           "fileSize": 87167472,
-          "created": "2026-06-23 11:09:37"
+          "created": "2026-06-23 11:09:37",
+          "changelog": ""
         },
         {
           "buildKey": "c54c3b796e1d9a89d5c20d56caee191c",
           "version": "1.0.4",
           "buildVersion": "3",
           "fileSize": 82597924,
-          "created": "2026-06-22 03:40:42"
+          "created": "2026-06-22 03:40:42",
+          "changelog": "[prod] Build from commit e95868fc4c82770fa25fe942179da2e0e49286cd"
         },
         {
           "buildKey": "e1c387785938517641d1996e85e22b40",
           "version": "1.0.4",
           "buildVersion": "2",
           "fileSize": 81185216,
-          "created": "2026-03-26 11:02:37"
+          "created": "2026-03-26 11:02:37",
+          "changelog": "[prod] Build from commit 164839a0191c7d84b25d3207bc4cf7425092bfa5"
         },
         {
           "buildKey": "fee748c7968a1ea326e96023334bfe1d",
           "version": "1.0.4",
           "buildVersion": "1",
           "fileSize": 80955384,
-          "created": "2026-03-26 03:33:59"
+          "created": "2026-03-26 03:33:59",
+          "changelog": "[prod] Build from commit 14a414d1af523bd20b2beb1111dd0e335358ddf6"
         }
       ],
       "groupKey": "com.bluet.postingtool",
@@ -2048,6 +2240,7 @@
       "downloadable": true,
       "created": "2026-03-31 11:17:52",
       "updated": "2026-03-31 11:17:52",
+      "changelog": "[dev] Build from commit eed874cbed5fd3087c276459ff3e8d404f199ca7",
       "account": "account2",
       "builds": [
         {
@@ -2055,70 +2248,80 @@
           "version": "1.0.8",
           "buildVersion": "10",
           "fileSize": 114100161,
-          "created": "2026-03-31 11:17:52"
+          "created": "2026-03-31 11:17:52",
+          "changelog": "[dev] Build from commit eed874cbed5fd3087c276459ff3e8d404f199ca7"
         },
         {
           "buildKey": "86c031a5a05279313e3cf93a56f881ec",
           "version": "1.0.7",
           "buildVersion": "9",
           "fileSize": 114100165,
-          "created": "2026-03-31 10:57:30"
+          "created": "2026-03-31 10:57:30",
+          "changelog": "[dev] Build from commit a74122399ef33094f1047c1c0cf60e62c3321711"
         },
         {
           "buildKey": "a7b9a53388ffb4f9283d6ba3739468ab",
           "version": "1.0.6",
           "buildVersion": "8",
           "fileSize": 114088213,
-          "created": "2026-03-27 08:24:57"
+          "created": "2026-03-27 08:24:57",
+          "changelog": "[dev] Build from commit 689563bc6f2317dd50d21d088cb822635e3f7bc1"
         },
         {
           "buildKey": "7f39339eab723e6d7305d80322c3b3eb",
           "version": "1.0.5",
           "buildVersion": "7",
           "fileSize": 114087561,
-          "created": "2026-03-26 13:57:22"
+          "created": "2026-03-26 13:57:22",
+          "changelog": "[dev] Build from commit bfaff4654ae91a20c923d1263ff5e85b29a5e16d"
         },
         {
           "buildKey": "8b88e79c7baf82658b47345032184d53",
           "version": "1.0.4",
           "buildVersion": "6",
           "fileSize": 107244355,
-          "created": "2026-03-26 10:29:34"
+          "created": "2026-03-26 10:29:34",
+          "changelog": "[dev] Build from commit 69e2aeaec5ed16a81adfb41eaba7fb6369dff607"
         },
         {
           "buildKey": "f96457a853d752dec03c9b3a2c35c6aa",
           "version": "1.0.4",
           "buildVersion": "5",
           "fileSize": 105948311,
-          "created": "2026-03-18 07:53:02"
+          "created": "2026-03-18 07:53:02",
+          "changelog": "- fix cover image draft\n- fix position new upload draft"
         },
         {
           "buildKey": "a23db3246f6f061f0974bbf97e4d7134",
           "version": "1.0.3",
           "buildVersion": "4",
           "fileSize": 105944875,
-          "created": "2026-03-18 04:30:02"
+          "created": "2026-03-18 04:30:02",
+          "changelog": "- create custom searchable dropdown field"
         },
         {
           "buildKey": "5e4f2beb0785e682ccef6af3bea1553b",
           "version": "1.0.2",
           "buildVersion": "3",
           "fileSize": 105941727,
-          "created": "2026-03-18 02:38:01"
+          "created": "2026-03-18 02:38:01",
+          "changelog": "- fix upload image from gallery"
         },
         {
           "buildKey": "97807981d2bdb5f345927c98510300ef",
           "version": "1.0.1",
           "buildVersion": "2",
           "fileSize": 105940455,
-          "created": "2026-03-16 10:04:46"
+          "created": "2026-03-16 10:04:46",
+          "changelog": "- fix delete photos"
         },
         {
           "buildKey": "7a3176df9f14926c0d283c50ec9c1f21",
           "version": "1.0.0",
           "buildVersion": "1",
           "fileSize": 83328061,
-          "created": "2026-03-16 08:00:28"
+          "created": "2026-03-16 08:00:28",
+          "changelog": "First release"
         }
       ],
       "groupKey": "com.bluet.postingtool",
@@ -2143,6 +2346,7 @@
       "downloadable": true,
       "created": "2026-06-23 23:20:09",
       "updated": "2026-06-23 23:20:09",
+      "changelog": "",
       "account": "account2",
       "builds": [
         {
@@ -2150,56 +2354,64 @@
           "version": "1.0.0",
           "buildVersion": "8",
           "fileSize": 87249396,
-          "created": "2026-06-23 23:20:09"
+          "created": "2026-06-23 23:20:09",
+          "changelog": ""
         },
         {
           "buildKey": "861b834875e1d65dfe5fa5f60f0c76da",
           "version": "1.0.4",
           "buildVersion": "7",
           "fileSize": 126293886,
-          "created": "2026-06-23 04:43:01"
+          "created": "2026-06-23 04:43:01",
+          "changelog": ""
         },
         {
           "buildKey": "c14abb06ce776a18c65f3089d3925551",
           "version": "1.0.4",
           "buildVersion": "6",
           "fileSize": 119241938,
-          "created": "2026-06-23 04:13:28"
+          "created": "2026-06-23 04:13:28",
+          "changelog": ""
         },
         {
           "buildKey": "139ac872c7c211773a258b053af381e7",
           "version": "1.0.4",
           "buildVersion": "5",
           "fileSize": 195963999,
-          "created": "2026-06-22 02:39:20"
+          "created": "2026-06-22 02:39:20",
+          "changelog": ""
         },
         {
           "buildKey": "8dcd322cf894415e91316616cb10f6d0",
           "version": "1.0.4",
           "buildVersion": "4",
           "fileSize": 187957526,
-          "created": "2026-06-19 10:38:33"
+          "created": "2026-06-19 10:38:33",
+          "changelog": ""
         },
         {
           "buildKey": "b952ac03706b2f0b6454bceccb7dc9fc",
           "version": "1.0.4",
           "buildVersion": "3",
           "fileSize": 81185220,
-          "created": "2026-03-26 10:44:02"
+          "created": "2026-03-26 10:44:02",
+          "changelog": "[stg] Build from commit 459c3ca051a5a83a6584cdec0c6e59a4b9bbb7e3"
         },
         {
           "buildKey": "c9715f24026dbad7e739f44abac0a037",
           "version": "1.0.4",
           "buildVersion": "2",
           "fileSize": 80955388,
-          "created": "2026-03-26 03:38:05"
+          "created": "2026-03-26 03:38:05",
+          "changelog": "[stg] Build from commit 14a414d1af523bd20b2beb1111dd0e335358ddf6"
         },
         {
           "buildKey": "2a371dc57642e33583d20507235af6c6",
           "version": "1.0.4",
           "buildVersion": "1",
           "fileSize": 80161792,
-          "created": "2026-03-20 12:06:26"
+          "created": "2026-03-20 12:06:26",
+          "changelog": "build first release demo"
         }
       ],
       "groupKey": "com.bluet.postingtool",
