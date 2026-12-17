@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T06:26:04.145Z",
+  "generatedAt": "2026-12-17T13:36:37.275Z",
   "apps": [
     {
       "appKey": "cbfb03b9f6f6df89afd977a68ecce85b",
@@ -108,27 +108,69 @@
       "groupLabel": "AF Inspect"
     },
     {
+      "appKey": "eb06a739c6d090606e41f82ab2eac7e2",
+      "buildKey": "1130511826088597ffed5c061fd20bb9",
+      "name": "Ajinomoto HTS Test",
+      "icon": "https://loadly.io/image/view/app_icons/e5e0dda8d14895592280ac6a40096946/120",
+      "platform": "Android",
+      "version": "1.12.14",
+      "buildVersion": "1",
+      "identifier": "id.logique.ajinomotohts.staging",
+      "fileSize": 59384229,
+      "shortcut": "B4OeAquc",
+      "installUrl": "https://loadly.io/B4OeAquc",
+      "channels": [],
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/81f2879b536c48771a22ab39155493e86e3fa63a1593bb1afa8e8b80a4995594",
+      "protection": "Public",
+      "isProtected": false,
+      "downloadable": true,
+      "created": "2026-12-17 10:32:30",
+      "updated": "2026-12-17 10:32:30",
+      "changelog": "Perbaikan & peningkatan stabilitas\n • Sinkronisasi Sales Order lebih andal. Nomor SO dan invoice yang bentrok dengan data di server kini dibuatkan nomor baru secara otomatis.\n • Muncul indikator proses saat mengirim data outstanding, agar pengiriman tidak terputus.\n • Perbaikan peta yang tidak tampil.\n • Pembaruan sistem untuk Android terbaru.",
+      "account": "default",
+      "builds": [
+        {
+          "buildKey": "1130511826088597ffed5c061fd20bb9",
+          "version": "1.12.14",
+          "buildVersion": "1",
+          "fileSize": 59384229,
+          "created": "2026-12-17 10:32:30",
+          "changelog": "Perbaikan & peningkatan stabilitas\n • Sinkronisasi Sales Order lebih andal. Nomor SO dan invoice yang bentrok dengan data di server kini dibuatkan nomor baru secara otomatis.\n • Muncul indikator proses saat mengirim data outstanding, agar pengiriman tidak terputus.\n • Perbaikan peta yang tidak tampil.\n • Pembaruan sistem untuk Android terbaru."
+        }
+      ],
+      "groupKey": "id.logique.ajinomotohts",
+      "groupLabel": "Ajinomoto HTS"
+    },
+    {
       "appKey": "e4c33cd001ed46f50cbc01c467bde7e7",
-      "buildKey": "3b1329cc380124520be530526833585a",
+      "buildKey": "b69c02571a9c55e685009bd455fda366",
       "name": "Assist Forward",
-      "icon": "https://loadly.io/image/view/app_icons/be160ee711520c465b22d1a6d5067d26/120",
+      "icon": "https://loadly.io/image/view/app_icons/b2d7b76b368876205061b441fc8aeb1d/120",
       "platform": "Android",
       "version": "1.0.7",
-      "buildVersion": "15",
+      "buildVersion": "16",
       "identifier": "id.logique.assistforward",
       "fileSize": 39786642,
       "shortcut": "apple-af",
       "installUrl": "https://loadly.io/apple-af",
       "channels": [],
-      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/ac2e2f9272768846c99eeb1db13f91d269967e4b9df853a43a32671d00cabbdf",
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/99c133176050b93bdfcfccbff0f591389b07ba672a7306f325b4efe93b8e7ae0",
       "protection": "Public",
       "isProtected": false,
       "downloadable": true,
-      "created": "2026-07-14 04:40:19",
-      "updated": "2026-07-14 04:40:19",
-      "changelog": "1.0.7",
+      "created": "2026-12-17 09:51:03",
+      "updated": "2026-12-17 09:51:03",
+      "changelog": "Reupload 1.0.7 (uji logiops CLI)",
       "account": "default",
       "builds": [
+        {
+          "buildKey": "b69c02571a9c55e685009bd455fda366",
+          "version": "1.0.7",
+          "buildVersion": "16",
+          "fileSize": 39786642,
+          "created": "2026-12-17 09:51:03",
+          "changelog": "Reupload 1.0.7 (uji logiops CLI)"
+        },
         {
           "buildKey": "3b1329cc380124520be530526833585a",
           "version": "1.0.7",
@@ -1240,6 +1282,40 @@
       "groupLabel": "Blue-T Dev"
     },
     {
+      "appKey": "ec56ae1d32bfcf4c110c1fee050cf0b6",
+      "buildKey": "12f5adcee6d8e952f989cd408217ad5f",
+      "name": "[STAGING] Gadai ValueMax",
+      "icon": "https://loadly.io/image/view/app_icons/8b68cbc4892986205994a2cde0769fac/120",
+      "platform": "Android",
+      "version": "2.33.4-staging-",
+      "buildVersion": "1",
+      "identifier": "id.valuemax.customer.staging",
+      "fileSize": 90101484,
+      "shortcut": "EGBbFjyx",
+      "installUrl": "https://loadly.io/EGBbFjyx",
+      "channels": [],
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/41baa8b30171b3f2fc3ab0bd69008aa0736861fd1ba3d9585cb00596a26a590b",
+      "protection": "Public",
+      "isProtected": false,
+      "downloadable": true,
+      "created": "2026-12-17 09:42:31",
+      "updated": "2026-12-17 09:42:31",
+      "changelog": "- Perbaikan GVM-1486: Peta Titik Koordinat (Pengajuan Online → Pickup)\n- Peta Pilih Lokasi sekarang langsung berpusat di lokasi nasabah saat izin lokasi sudah diberikan, tidak lagi di Jakarta Pusat (sekitar Grand Indonesia).\n- Tombol lokasi di kanan bawah peta sekarang menampilkan ikon (sebelumnya terlihat seperti kotak putih kosong).\n- Jika izin lokasi ditolak atau GPS mati, peta tetap di titik default dan muncul pesan agar nasabah mengaktifkan GPS atau menggeser pin manual.\n- Pengambilan lokasi di halaman Pilih Lokasi memakai plugin baru (geolocator).",
+      "account": "default",
+      "builds": [
+        {
+          "buildKey": "12f5adcee6d8e952f989cd408217ad5f",
+          "version": "2.33.4-staging-",
+          "buildVersion": "1",
+          "fileSize": 90101484,
+          "created": "2026-12-17 09:42:31",
+          "changelog": "- Perbaikan GVM-1486: Peta Titik Koordinat (Pengajuan Online → Pickup)\n- Peta Pilih Lokasi sekarang langsung berpusat di lokasi nasabah saat izin lokasi sudah diberikan, tidak lagi di Jakarta Pusat (sekitar Grand Indonesia).\n- Tombol lokasi di kanan bawah peta sekarang menampilkan ikon (sebelumnya terlihat seperti kotak putih kosong).\n- Jika izin lokasi ditolak atau GPS mati, peta tetap di titik default dan muncul pesan agar nasabah mengaktifkan GPS atau menggeser pin manual.\n- Pengambilan lokasi di halaman Pilih Lokasi memakai plugin baru (geolocator)."
+        }
+      ],
+      "groupKey": "id.valuemax.customer",
+      "groupLabel": "Gadai ValueMax"
+    },
+    {
       "appKey": "37fddc532a4f532c82e85106b9f8f9cc",
       "buildKey": "f7eb1a05f90f73613e107a1825a26b47",
       "name": "Guzzilla",
@@ -1340,6 +1416,40 @@
       ],
       "groupKey": "id.logique.guzilla",
       "groupLabel": "Guzzilla"
+    },
+    {
+      "appKey": "92765a1bcaafb2489c740508005f3ce6",
+      "buildKey": "73cefb424fc96f4df4c21eed0d03345c",
+      "name": "[STAGING] GVM Penaksir",
+      "icon": "https://loadly.io/image/view/app_icons/c4134aa00b6b7a010d501a1d570fd03f/120",
+      "platform": "Android",
+      "version": "1.7.1-staging-",
+      "buildVersion": "1",
+      "identifier": "id.valuemax.penaksir.staging",
+      "fileSize": 160945695,
+      "shortcut": "OQCaTeSk",
+      "installUrl": "https://loadly.io/OQCaTeSk",
+      "channels": [],
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/25f4eb73e815e7dea9f6cf333ef92b3f401f1f7782b7a2aed3dd937fcb1acbb6",
+      "protection": "Public",
+      "isProtected": false,
+      "downloadable": true,
+      "created": "2026-12-17 10:11:05",
+      "updated": "2026-12-17 10:11:05",
+      "changelog": "Target API Android dinaikkan ke API level 36 (Android 16)\nPembaruan build tools (Gradle 8.13, Android Gradle Plugin 8.13, Kotlin 2.3.20)\nPembaruan library: deep link (app_links), Google Maps, kamera/galeri (image_picker), kompresi gambar, buka tautan (url_launcher), penyimpanan file, info versi aplikasi, dan format tanggal/angka (intl)\nPenyesuaian cara aplikasi membaca deep link karena ada perubahan API di library app_links",
+      "account": "default",
+      "builds": [
+        {
+          "buildKey": "73cefb424fc96f4df4c21eed0d03345c",
+          "version": "1.7.1-staging-",
+          "buildVersion": "1",
+          "fileSize": 160945695,
+          "created": "2026-12-17 10:11:05",
+          "changelog": "Target API Android dinaikkan ke API level 36 (Android 16)\nPembaruan build tools (Gradle 8.13, Android Gradle Plugin 8.13, Kotlin 2.3.20)\nPembaruan library: deep link (app_links), Google Maps, kamera/galeri (image_picker), kompresi gambar, buka tautan (url_launcher), penyimpanan file, info versi aplikasi, dan format tanggal/angka (intl)\nPenyesuaian cara aplikasi membaca deep link karena ada perubahan API di library app_links"
+        }
+      ],
+      "groupKey": "id.valuemax.penaksir",
+      "groupLabel": "GVM Penaksir"
     },
     {
       "appKey": "32b59ed603aa83cd518efbea37b49772",
@@ -1646,40 +1756,6 @@
           "fileSize": 168736729,
           "created": "2026-08-13 03:59:00",
           "changelog": ""
-        }
-      ],
-      "groupKey": "id.logique.jbabiddingrevamp",
-      "groupLabel": "JBA Bidding Revamp"
-    },
-    {
-      "appKey": "b03aee01e466f098ee2a894cf8856afc",
-      "buildKey": "1158ee62fadfce1437b7097f9aaf76fc",
-      "name": "JBA Indonesia ",
-      "icon": "https://loadly.io/image/view/app_icons/5ad48d097161759d511bc3d95767e0b0/120",
-      "platform": "iOS",
-      "version": "3.5.2",
-      "buildVersion": "1",
-      "identifier": "id.logique.jbabiddingrevamp",
-      "fileSize": 76255768,
-      "shortcut": "jba-bidding-ios",
-      "installUrl": "https://loadly.io/jba-bidding-ios",
-      "channels": [],
-      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/ddc26d37fd4ee6143277cb62350063cceac4379ae89934ce56490124ba76e95a",
-      "protection": "Public",
-      "isProtected": false,
-      "downloadable": true,
-      "created": "2026-11-20 08:18:07",
-      "updated": "2026-11-20 08:18:07",
-      "changelog": "Migration cocoapods",
-      "account": "default",
-      "builds": [
-        {
-          "buildKey": "1158ee62fadfce1437b7097f9aaf76fc",
-          "version": "3.5.2",
-          "buildVersion": "1",
-          "fileSize": 76255768,
-          "created": "2026-11-20 08:18:07",
-          "changelog": "Migration cocoapods"
         }
       ],
       "groupKey": "id.logique.jbabiddingrevamp",
@@ -2416,6 +2492,40 @@
       ],
       "groupKey": "com.bluet.postingtool",
       "groupLabel": "Posting Tool"
+    },
+    {
+      "appKey": "3d71d06705d02463148c077bc68876f4",
+      "buildKey": "c42b93fe53a466f783ed023834af8376",
+      "name": "Stg HTMS",
+      "icon": "https://loadly.io/image/view/app_icons/815bb209337d9e67d2045df7ed17428a/120",
+      "platform": "Android",
+      "version": "1.1.89",
+      "buildVersion": "1",
+      "identifier": "ph.logique.ajinomotohts.staging",
+      "fileSize": 100037834,
+      "shortcut": "q8jzEFiT",
+      "installUrl": "https://loadly.io/q8jzEFiT",
+      "channels": [],
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/8fd93e7b209a1a7cc240118306640294d7c5746cd92ba284718516af137a574c",
+      "protection": "Public",
+      "isProtected": false,
+      "downloadable": true,
+      "created": "2026-12-17 10:01:39",
+      "updated": "2026-12-17 10:01:39",
+      "changelog": "Fixing for:\n\n- ATS-Honeywell Printer Adjust Layout\n- ATS-IL106 & ATS-IL108: Skipped Invoice No VS Jojet Francia dan VS Georgel Aycardo\n- ATS-SKU tidak muncul di Create SO\n- ATS-IL050-Invoice is not generated: Invoice number sudah berhasil digenerate tetapi tidak ada data di trx_invoice",
+      "account": "default",
+      "builds": [
+        {
+          "buildKey": "c42b93fe53a466f783ed023834af8376",
+          "version": "1.1.89",
+          "buildVersion": "1",
+          "fileSize": 100037834,
+          "created": "2026-12-17 10:01:39",
+          "changelog": "Fixing for:\n\n- ATS-Honeywell Printer Adjust Layout\n- ATS-IL106 & ATS-IL108: Skipped Invoice No VS Jojet Francia dan VS Georgel Aycardo\n- ATS-SKU tidak muncul di Create SO\n- ATS-IL050-Invoice is not generated: Invoice number sudah berhasil digenerate tetapi tidak ada data di trx_invoice"
+        }
+      ],
+      "groupKey": "ph.logique.ajinomotohts",
+      "groupLabel": "Stg HTMS"
     }
   ]
 }
