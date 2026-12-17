@@ -1,36 +1,20 @@
 <!DOCTYPE html>
+<!--
+  Template, not a page: scripts/build-site.mjs fills the {{...}} slots and
+  writes one copy per URL into _site/. Run `npm run serve` to view it.
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Logique Loadly Terminal</title>
-<meta name="description" content="Install links, QR codes and version history for every Logique app on Loadly.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>📦</text></svg>">
-<link rel="stylesheet" href="assets/style.css">
+<title>{{TITLE}}</title>
+<meta name="description" content="Install links, changelogs and version history for LOGIQUE apps.">
+<meta name="theme-color" content="#0D0D0D">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%230D0D0D'/><rect x='4' y='4' width='8' height='8' rx='2' fill='%23F5C518'/></svg>">
+<link rel="stylesheet" href="{{ROOT}}assets/style.css{{VERSION}}">
 </head>
-<body>
-<header class="topbar">
-  <div class="wrap">
-    <h1>Logique Loadly Terminal</h1>
-    <p class="sub">Install links for every Logique app on Loadly, refreshed about every 30 minutes.</p>
-    <div class="controls">
-      <input id="search" type="search" placeholder="Search by name, version, bundle ID or channel…" autocomplete="off">
-      <div id="filters" class="filters" role="group" aria-label="Filter by platform"></div>
-      <button id="clear" class="clear" type="button" hidden>Clear filters</button>
-    </div>
-  </div>
-</header>
-
-<main class="wrap">
-  <p id="status" class="status">Loading apps…</p>
-  <div id="list" class="groups"></div>
-</main>
-
-<footer class="wrap footer">
-  <span id="generated"></span>
-  <a href="https://loadly.io/doc/view/api" target="_blank" rel="noreferrer">Loadly API docs</a>
-</footer>
-
-<script src="assets/app.js"></script>
+<body data-root="{{ROOT}}" data-view="{{VIEW}}" data-page="{{PAGE}}" data-app="{{APP}}">
+<div id="app"><p class="status">Loading apps…</p></div>
+<script src="{{ROOT}}assets/app.js{{VERSION}}"></script>
 </body>
 </html>

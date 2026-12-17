@@ -59,12 +59,10 @@ jobs:
       # Only the site is published. scripts/ holds no secrets, but there is no
       # reason to serve the sync script, the workflow or package.json.
       - name: Assemble site
-        run: |
-          mkdir -p _site
-          cp -r index.html assets data .nojekyll _site/
-          # Version the asset URLs with the commit so browsers drop cached JS/CSS
-          # after each deploy. Only the published copy is changed.
-          sed -i "s#assets/style.css#assets/style.css?v=${GITHUB_SHA::7}#; s#assets/app.js#assets/app.js?v=${GITHUB_SHA::7}#" _site/index.html
+        # Writes one index.html per client, app and squad page plus
+        # data/pages.json. Asset URLs get ?v=<sha> so browsers drop cached
+        # JS/CSS after each deploy. A config error in PAGES/SQUADS fails here.
+        run: SITE_VERSION=${GITHUB_SHA::7} node scripts/build-site.mjs
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

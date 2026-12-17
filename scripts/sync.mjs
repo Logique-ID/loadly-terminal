@@ -206,6 +206,19 @@ const iconUrl = (value) => {
   return /^https?:\/\//.test(value) ? value : `${ICON_BASE}/${value}`;
 };
 
+/** Longest changelog kept per build; Loadly notes seen so far stay under 400. */
+const CHANGELOG_MAX = 2000;
+
+/**
+ * A build's changelog (buildUpdateDescription) as plain text: Windows line
+ * endings normalized, trimmed, capped at `max` characters. Empty string means
+ * no changelog. It is not escaped: the page writes it with textContent.
+ */
+function cleanChangelog(text, max = CHANGELOG_MAX) {
+  const clean = String(text ?? '').replace(/\r\n?/g, '\n').trim();
+  return clean.length > max ? `${clean.slice(0, max - 1)}…` : clean;
+}
+
 function normalize(raw, extra = {}) {
   const installType = Number(pick(raw, 'installType') ?? 1);
   const install = INSTALL_TYPES[installType] ?? { label: 'Unknown', protected: false };
@@ -237,6 +250,7 @@ function normalize(raw, extra = {}) {
     downloadable: !install.protected || (Boolean(install.siteDownload) && platform === 'Android'),
     created: pick(raw, 'created'),
     updated: pick(raw, 'updated'),
+    changelog: cleanChangelog(pick(raw, 'changelog')),
     ...extra,
   };
 }
@@ -460,6 +474,7 @@ async function main() {
             buildVersion: pick(build, 'buildVersion'),
             fileSize: Number(pick(build, 'fileSize') ?? 0),
             created: pick(build, 'created'),
+            changelog: cleanChangelog(pick(build, 'changelog')),
           })),
         })
       );
@@ -512,7 +527,7 @@ async function main() {
   console.log(`Wrote ${DOWNLOADS_OUTPUT} (${Object.keys(downloads).length} link(s))`);
 }
 
-export { assignGroups, cleanName, compareApps, groupKeyFor, groupKeyOf, parseAccounts, parseSignedUrl };
+export { assignGroups, cleanChangelog, cleanName, compareApps, groupKeyFor, groupKeyOf, parseAccounts, parseSignedUrl };
 
 // Only sync when run as a script; importing this file (tests) must not fetch.
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

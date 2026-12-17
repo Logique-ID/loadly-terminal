@@ -1,10 +1,12 @@
-# Logique Loadly Terminal
+# LOGIQUE Loadly Terminal
 
-A small static site that lists every Loadly distribution link in one place —
-app name, icon, platform, version, install URL, QR code and version history.
+A LOGIQUE-branded "app store" for every Loadly build: one page per client
+(`/ax`), one Play Store style page per app (`/ax/inspection`) with changelog
+and version history, and one QA board per squad (`/ai`, `/ad`, `/jw`).
 
-The site itself is plain HTML/CSS/JS with no build step. All Loadly data is
-fetched by a Node script and written to `data/apps.json`, which the page reads.
+The site is plain HTML/CSS/JS with no dependencies. All Loadly data is
+fetched by a Node script and written to `data/apps.json`. A second script,
+`scripts/build-site.mjs`, writes one `index.html` per page into `_site/`.
 The API key lives in `.env` (and in a GitHub secret for CI) and never reaches
 the browser.
 
@@ -13,8 +15,9 @@ the browser.
 ```bash
 cp .env.example .env     # then paste your Loadly API key
 npm run sync             # writes data/apps.json
-npm run serve            # http://localhost:8080
-npm test                 # grouping, signed-URL and account parsing, no network
+npm run serve            # builds _site/, then http://localhost:8080
+npm run build            # only builds _site/ (no network, no key needed)
+npm test                 # pure functions and the site build, no network
 ```
 
 `npm run sync` needs Node 18+ (uses built-in `fetch`). `npm test` passes a
@@ -22,8 +25,9 @@ glob to `node --test`, which needs Node 21+; CI uses Node 22. The sync reads
 `LOADLY_API_KEY` and `LOADLY_API_KEYS` from the environment first; `.env` only
 fills in variables the environment leaves unset.
 
-Open the site through a local server, not `file://` — the page fetches
-`data/apps.json` and browsers block that on the file protocol.
+Open the site through `npm run serve`, not `file://` and not the repo's
+`index.html`: that file is a template with `{{...}}` slots that the build
+fills in, and browsers block `fetch` on the file protocol.
 
 ## Deploying to GitHub Pages
 
@@ -42,10 +46,10 @@ Open the site through a local server, not `file://` — the page fetches
 [`.github/workflows/sync.yml`](.github/workflows/sync.yml) then runs every 30
 minutes, on every push to `main` and on demand via *Run workflow*. It runs
 `npm test` (a failure stops the deploy), re-syncs `data/apps.json`, commits any
-change and publishes the site. Only `index.html`, `assets/`, `data/` and
-`.nojekyll` are published; `scripts/` and the workflow stay out of the deployed
-site. The published `index.html` gets `?v=<commit>` on its CSS and JS URLs so
-browsers fetch the new files after each deploy. A newer run cancels an older
+change, runs `scripts/build-site.mjs` and publishes `_site/`. Only the
+generated pages, `assets/`, `data/` and `.nojekyll` are published; `scripts/`
+and the workflow stay out of the deployed site. Every page gets `?v=<commit>`
+on its CSS and JS URLs so browsers fetch the new files after each deploy. A newer run cancels an older
 one still in progress.
 
 The site is live at <https://logique-id.github.io/loadly-terminal/>.
@@ -54,21 +58,56 @@ The site is live at <https://logique-id.github.io/loadly-terminal/>.
 
 | Path | Purpose |
 | --- | --- |
-| `index.html`, `assets/` | The site. No dependencies, no build. |
+| `index.html` | Page template. `build-site.mjs` fills its `{{...}}` slots once per page. |
+| `assets/` | Browser JS and CSS. No dependencies. |
 | `data/apps.json` | Generated app list, committed. |
 | `data/downloads.json` | Generated signed download links. Gitignored, deployed. |
 | `scripts/sync.mjs` | Calls the Loadly API and writes the JSON. |
-| `scripts/loadly.config.mjs` | Endpoints, field names, enums — edit here when the API changes. |
+| `scripts/loadly.config.mjs` | Endpoints, field names, enums — edit here when the API changes. Also `PAGES`, `SQUADS`, `HIDDEN`. |
+| `scripts/pages.mjs` | Resolves `PAGES` / `SQUADS` / `HIDDEN` against `apps.json` into page rows. |
+| `scripts/build-site.mjs` | Writes `_site/`: one page per URL, `data/pages.json`, `404.html`. |
 | `scripts/grouping.test.mjs` | `npm test`: how apps are grouped into sections and sorted. |
 | `scripts/downloads.test.mjs` | `npm test`: how signed download URLs are parsed. |
 | `scripts/accounts.test.mjs` | `npm test`: how `LOADLY_API_KEYS` is parsed. |
+| `scripts/changelog.test.mjs` | `npm test`: how changelogs are cleaned and capped. |
+| `scripts/pages.test.mjs` | `npm test`: how apps map to page rows and environments. |
+| `scripts/build-site.test.mjs` | `npm test`: the generated `_site/` tree. |
+| `scripts/fixtures/apps.json` | Frozen copy of `data/apps.json` the tests use, so a Loadly rename cannot fail CI. |
 | `worker/` | Cloudflare Worker that turns a click into a fresh signed download link. |
 | `docs/INDEX.md` | File and function map. |
 | `.env.example` | Template for `.env`. |
 
-Grouping rules live in `scripts/sync.mjs` only. The page reads the `groupKey`
-and `groupLabel` that the sync writes into `data/apps.json`, so the logic is
-not duplicated in the browser.
+Grouping and page logic live in `scripts/` only. The page reads the
+`groupKey` / `groupLabel` that the sync writes into `data/apps.json` and the
+rows that the build writes into `data/pages.json`, so the logic is not
+duplicated in the browser.
+
+## Pages
+
+| URL | Shows |
+| --- | --- |
+| `/` | Every app, grouped by client page. |
+| `/<client>` (`/ax`, `/jba`, ...) | One client's apps, newest PROD build first. |
+| `/<client>/<app>` (`/ax/inspection`) | One app: install, changelog, version history. `?env=stg` or `?env=dev` switches build. |
+| `/<squad>` (`/ai`, `/ad`, `/jw`) | QA board for a squad's client pages, with search and an env filter. The default squad (`ai`) also lists apps on no client page under "Other". |
+
+All pages are public. They filter the list; they do not restrict access.
+
+Everything is configured in `scripts/loadly.config.mjs`:
+
+- **Add a client page:** add a key to `PAGES` with `title`, `squad` and the
+  Loadly shortcuts in `apps`. The key is the URL slug.
+- **Put several builds on one app page:** give them the same row name with
+  `named('Inspection', 'ae-inspection', 'ae-inspect-stg', 'ax-inspect-dev')`.
+  The environment comes from the identifier, name and shortcut; force it with
+  `{ shortcut, app, env: 'dev' }`.
+- **Move an app to another client or squad:** move its shortcut, or change
+  the page's `squad`.
+- **Hide an app everywhere:** add its shortcut to `HIDDEN`.
+
+Run `npm run build` (or `npm run serve`) after editing. It fails on a reserved,
+malformed or duplicate slug and warns on a shortcut that matches no app. No
+sync or API key is needed, and a push to `main` deploys the change.
 
 ## More than one Loadly account
 
@@ -100,8 +139,8 @@ from any account.
 
 ## Channels
 
-If an app is distributed through channels, the card shows the channel links
-instead of the app's direct link.
+Channel links are a way to hand out one app under several Loadly shortcuts
+(for example a QA and a client channel).
 
 The Loadly API has no endpoint that lists channels — `buildChannelShortcut` is
 only an upload parameter, and no read endpoint returns channel data. So
@@ -118,8 +157,10 @@ export const CHANNELS = {
 ```
 
 Run `npm run sync` after editing. Apps with no entry keep their direct link +
-QR code as before. (The QR code encodes the direct link, so it is hidden on
-cards that show channels.)
+QR code as before.
+
+`CHANNELS` is empty today, and the app store pages do not render channel
+links yet. Add that rendering to `assets/app.js` before adding an entry.
 
 ## When the Loadly API changes
 
@@ -131,8 +172,9 @@ Almost every change is a one-file edit in `scripts/loadly.config.mjs`:
 - **A new install type or platform** — add it to `INSTALL_TYPES` / `PLATFORMS`.
 - **Rate limits tightened** (error 1098) — raise `REQUEST_DELAY_MS`.
 
-`description` and `updateDescription` are deliberately not fetched: nothing on
-the page renders them and they were a seventh of the published JSON.
+`description` is deliberately not fetched: nothing on the page renders it.
+The per-build changelog (`buildUpdateDescription`, field `changelog`) is
+published as written, capped at 2000 characters, and rendered as plain text.
 
 Adding a *new* field to the cards takes two edits: map it in `FIELDS` +
 `normalize()` in `scripts/sync.mjs`, then render it in `assets/app.js`.
@@ -157,7 +199,8 @@ identifier in Loadly (`id.logique.jbainventory.dev`) and the warning goes away.
 
 ## Download buttons
 
-Each public app gets a **Download APK** button that fetches the latest build
+Each downloadable Android build gets a download-icon button (**Install** on
+its app page) that fetches the build
 straight from Loadly storage, so the user skips the loadly.io install page.
 
 The browser cannot call `/app/install` itself because that endpoint needs the
@@ -165,8 +208,9 @@ API key. `npm run sync` calls it once per app, keeps the 302 target (a signed
 URL that expires about an hour later) and writes it to `data/downloads.json`.
 That file changes on every sync, so it is gitignored and only deployed. CI runs
 every 30 minutes to keep a valid link live, but GitHub often runs scheduled
-workflows hours late. Once a link has expired the button is hidden, and the
-card's **Open link** button still opens the app's loadly.io page in a new tab.
+workflows hours late. Once a link has expired the button becomes an
+open-in-new-tab icon (**Open in Loadly** on the app page), which opens the
+app's loadly.io page in a new tab.
 
 ### Download worker (links that never expire)
 
@@ -218,8 +262,9 @@ password. Anyone who can open this site can download password apps whose
 password the worker holds. To turn this off, remove `siteDownload` from type 2 in `INSTALL_TYPES`.
 `npm run sync` has no passwords, so `data/downloads.json` never has links for
 password apps. Invitation and
-question apps get no button. iOS builds would get an `itms-services://` link to Loadly's public
-plist. No iOS app exists yet, so that path is untested.
+question apps get no button. iOS builds get an **Open in Loadly** button that
+opens the app's loadly.io page: the public plist URL currently returns 404, so
+a direct `itms-services://` install does not work.
 
 ## Notes
 
