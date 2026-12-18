@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T01:53:25.521Z",
+  "generatedAt": "2026-12-18T07:29:24.614Z",
   "apps": [
     {
       "appKey": "cbfb03b9f6f6df89afd977a68ecce85b",
@@ -1295,8 +1295,8 @@
       "installUrl": "https://loadly.io/EGBbFjyx",
       "channels": [],
       "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/41baa8b30171b3f2fc3ab0bd69008aa0736861fd1ba3d9585cb00596a26a590b",
-      "protection": "Public",
-      "isProtected": false,
+      "protection": "Password",
+      "isProtected": true,
       "downloadable": true,
       "created": "2026-12-17 09:42:31",
       "updated": "2026-12-17 09:42:31",
@@ -1431,8 +1431,8 @@
       "installUrl": "https://loadly.io/OQCaTeSk",
       "channels": [],
       "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/25f4eb73e815e7dea9f6cf333ef92b3f401f1f7782b7a2aed3dd937fcb1acbb6",
-      "protection": "Public",
-      "isProtected": false,
+      "protection": "Password",
+      "isProtected": true,
       "downloadable": true,
       "created": "2026-12-17 10:11:05",
       "updated": "2026-12-17 10:11:05",
