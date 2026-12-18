@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T07:29:24.614Z",
+  "generatedAt": "2026-12-18T14:14:00.643Z",
   "apps": [
     {
       "appKey": "cbfb03b9f6f6df89afd977a68ecce85b",
@@ -1763,26 +1763,34 @@
     },
     {
       "appKey": "168f71265ff50e97ae9ed249293ceb1f",
-      "buildKey": "b9597005487ac82a22e277cc646c440a",
+      "buildKey": "48e273c44c1e1948858ff39e91c6d609",
       "name": "[DEV] JBA Indonesia",
-      "icon": "https://loadly.io/image/view/app_icons/865c36e4e5440e0bb933859dd000ac5a/120",
+      "icon": "https://loadly.io/image/view/app_icons/62aa39256c782d43bfa97761caa6089c/120",
       "platform": "Android",
       "version": "4.3.0-dev-",
-      "buildVersion": "48",
+      "buildVersion": "49",
       "identifier": "id.logique.jbabiddingrevamp.dev",
-      "fileSize": 193062910,
+      "fileSize": 193063750,
       "shortcut": "jba-bidding-dev",
       "installUrl": "https://loadly.io/jba-bidding-dev",
       "channels": [],
-      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/a42b74af5a95f3e134955922813d4aa5bb9aeb60e42d950b13cebcf9b495346f",
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/f62f884e06aea390887253a5f13f462ab86b202c3620c38465ba8ba673db7451",
       "protection": "Public",
       "isProtected": false,
       "downloadable": true,
-      "created": "2026-12-16 04:10:16",
-      "updated": "2026-12-16 04:10:16",
-      "changelog": "- fix(JBACR-1788): keep picked upload files until submit",
+      "created": "2026-12-18 09:08:22",
+      "updated": "2026-12-18 09:08:22",
+      "changelog": "- feat(JBACR-1914): add base-price note to the MoU popup\n- feat: add universal APK distribution option for Firebase and Loadly\n- fix(JBACR-1788): keep picked upload files until submit\n- ci: sync-github tidak butuh GITLAB_API_TOKEN\n- ci: sync GitLab ke GitHub via fast-forward",
       "account": "default",
       "builds": [
+        {
+          "buildKey": "48e273c44c1e1948858ff39e91c6d609",
+          "version": "4.3.0-dev-",
+          "buildVersion": "49",
+          "fileSize": 193063750,
+          "created": "2026-12-18 09:08:22",
+          "changelog": "- feat(JBACR-1914): add base-price note to the MoU popup\n- feat: add universal APK distribution option for Firebase and Loadly\n- fix(JBACR-1788): keep picked upload files until submit\n- ci: sync-github tidak butuh GITLAB_API_TOKEN\n- ci: sync GitLab ke GitHub via fast-forward"
+        },
         {
           "buildKey": "b9597005487ac82a22e277cc646c440a",
           "version": "4.3.0-dev-",
