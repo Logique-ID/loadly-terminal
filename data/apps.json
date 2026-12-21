@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T07:30:47.313Z",
+  "generatedAt": "2026-12-21T17:04:11.744Z",
   "apps": [
     {
       "appKey": "cbfb03b9f6f6df89afd977a68ecce85b",
@@ -841,26 +841,34 @@
     },
     {
       "appKey": "c07fd875d5499cf6b032d097cf3daea2",
-      "buildKey": "a218213c567aad6e764bb2f16967fb94",
+      "buildKey": "256fa59ed2e1b7abaf4554be24817423",
       "name": "Blue-T Cambodia",
-      "icon": "https://loadly.io/image/view/app_icons/0429f0b6751c3b9d5a3b46101915fb01/120",
+      "icon": "https://loadly.io/image/view/app_icons/20611de10f02a145a9a21281d7d50297/120",
       "platform": "Android",
-      "version": "3.3.1",
-      "buildVersion": "7",
+      "version": "3.4.0",
+      "buildVersion": "8",
       "identifier": "com.toyotatsusho.automotive.bluetcambodia",
-      "fileSize": 89631266,
+      "fileSize": 89785300,
       "shortcut": "blue-t-cambodia",
       "installUrl": "https://loadly.io/blue-t-cambodia",
       "channels": [],
-      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/ce575f3bb27b4869e4df62166a6d2d9fdb0bb73d04e16367b654a7835ce45e8a",
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/ad2fe79cde21274517d0068936e5967a6c596ec02b36b399572c6bec7345f24d",
       "protection": "Public",
       "isProtected": false,
       "downloadable": true,
-      "created": "2026-12-03 12:09:17",
-      "updated": "2026-12-03 12:09:17",
-      "changelog": "BLUET-1463: accept next-year YOM (up to current year + 1) and clearer year error messages. v3.3.1 (60)",
+      "created": "2026-12-21 11:42:07",
+      "updated": "2026-12-21 11:42:07",
+      "changelog": "3.4.0 (61) - BLUET-1465 Coating & Frame Logic start Left Front Door, BLUET-1466 Coating 9 points",
       "account": "account2",
       "builds": [
+        {
+          "buildKey": "256fa59ed2e1b7abaf4554be24817423",
+          "version": "3.4.0",
+          "buildVersion": "8",
+          "fileSize": 89785300,
+          "created": "2026-12-21 11:42:07",
+          "changelog": "3.4.0 (61) - BLUET-1465 Coating & Frame Logic start Left Front Door, BLUET-1466 Coating 9 points"
+        },
         {
           "buildKey": "a218213c567aad6e764bb2f16967fb94",
           "version": "3.3.1",
