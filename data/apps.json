@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T04:41:21.398Z",
+  "generatedAt": "2026-12-22T12:18:26.224Z",
   "apps": [
     {
       "appKey": "cbfb03b9f6f6df89afd977a68ecce85b",
@@ -1105,26 +1105,34 @@
     },
     {
       "appKey": "3bc8caec9367b0b71f05bb170bbe8cbf",
-      "buildKey": "f0c0e42a090607e96c76d823a57c23cd",
+      "buildKey": "5fe6f509b7c6d5a479ed24027f7ea354",
       "name": "Blue-T Dev",
-      "icon": "https://loadly.io/image/view/app_icons/1450a86fdf9a46660c3c79efa39685cc/120",
+      "icon": "https://loadly.io/image/view/app_icons/4d2d26627e0a8a8709a941948fcbdcf3/120",
       "platform": "Android",
       "version": "3.5.0",
-      "buildVersion": "21",
+      "buildVersion": "22",
       "identifier": "com.toyotatsusho.automotive.bluetsrilanka.dev",
-      "fileSize": 91160662,
+      "fileSize": 89822514,
       "shortcut": "blue-t-cam-dev",
       "installUrl": "https://loadly.io/blue-t-cam-dev",
       "channels": [],
-      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/dbedd1dba23ed997c917b5b566e21b0cddf53ef0759e959155e84a58a8b48890",
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/52d7df1679dd3dc7f3ab55587ac40157aee49ef22580534f197295d8c87db8e2",
       "protection": "Public",
       "isProtected": false,
       "downloadable": true,
-      "created": "2026-12-22 02:46:52",
-      "updated": "2026-12-22 02:46:52",
-      "changelog": "Blue-T Dev 3.5.0 (62) - Cambodia, dev server\nBranch dev-cambodia 4cbcd95e, 22 Dec 2026\n\nNEW (BLUET-1482)\n- Basic Information: new optional \"Type of Vehicle\" dropdown after Fuel type. Options: Sold Out, Side Flow, Other Makes. The blank first row clears the choice.\n- The choice is kept in the draft, sent to the DMS on upload and on resend from Waiting Upload, and shown again on re-edit.\n- A blank choice is sent as \"not set\", so it clears the value stored on the DMS vehicle.\n\nPLEASE CHECK\n- Type of Vehicle on a tablet (tested on a phone only so far).\n\nKNOWN ISSUE (not fixed in this build)\n- BLUET-1484: a successful upload from Waiting Upload can delete the photos of other drafts on the same device. Do not keep important drafts on the test device.\n\nStill included from 3.3.1 (60): BLUET-1465, BLUET-1466, and the QA simulated meter on the coating NEXT button.",
+      "created": "2026-12-22 04:59:41",
+      "updated": "2026-12-22 04:59:41",
+      "changelog": "Dev Cambodia 3.5.0 (63): BLUET-1484 fix, uploading or deleting one vehicle no longer deletes other vehicles' photos. Keep photos choice is respected. Warning when photos are missing before upload. Includes BLUET-1482 Type of Vehicle.",
       "account": "account2",
       "builds": [
+        {
+          "buildKey": "5fe6f509b7c6d5a479ed24027f7ea354",
+          "version": "3.5.0",
+          "buildVersion": "22",
+          "fileSize": 89822514,
+          "created": "2026-12-22 04:59:41",
+          "changelog": "Dev Cambodia 3.5.0 (63): BLUET-1484 fix, uploading or deleting one vehicle no longer deletes other vehicles' photos. Keep photos choice is respected. Warning when photos are missing before upload. Includes BLUET-1482 Type of Vehicle."
+        },
         {
           "buildKey": "f0c0e42a090607e96c76d823a57c23cd",
           "version": "3.5.0",
