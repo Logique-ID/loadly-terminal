@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T23:45:15.481Z",
+  "generatedAt": "2026-12-22T04:41:21.398Z",
   "apps": [
     {
       "appKey": "cbfb03b9f6f6df89afd977a68ecce85b",
@@ -1105,26 +1105,34 @@
     },
     {
       "appKey": "3bc8caec9367b0b71f05bb170bbe8cbf",
-      "buildKey": "eef153ca8491805012060e202840b03c",
+      "buildKey": "f0c0e42a090607e96c76d823a57c23cd",
       "name": "Blue-T Dev",
-      "icon": "https://loadly.io/image/view/app_icons/eaeb354481e5f9516dff7853875f5aad/120",
+      "icon": "https://loadly.io/image/view/app_icons/1450a86fdf9a46660c3c79efa39685cc/120",
       "platform": "Android",
-      "version": "3.3.1",
-      "buildVersion": "20",
+      "version": "3.5.0",
+      "buildVersion": "21",
       "identifier": "com.toyotatsusho.automotive.bluetsrilanka.dev",
-      "fileSize": 91142246,
+      "fileSize": 91160662,
       "shortcut": "blue-t-cam-dev",
       "installUrl": "https://loadly.io/blue-t-cam-dev",
       "channels": [],
-      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/77eea89feb53f5006f76920d38a4fa04705066c5301fa70e22396bbd3439b636",
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/dbedd1dba23ed997c917b5b566e21b0cddf53ef0759e959155e84a58a8b48890",
       "protection": "Public",
       "isProtected": false,
       "downloadable": true,
-      "created": "2026-12-14 02:55:19",
-      "updated": "2026-12-14 02:55:19",
-      "changelog": "dev-cambodia 9a7f0ec3 (14 Dec 2026): BLUET-1465 left-side start (coating + Frame) + exterior alias fix + BLUET-1466 coating 9 points. Dev server. QA NEXT button = simulated meter (90-170).",
+      "created": "2026-12-22 02:46:52",
+      "updated": "2026-12-22 02:46:52",
+      "changelog": "Blue-T Dev 3.5.0 (62) - Cambodia, dev server\nBranch dev-cambodia 4cbcd95e, 22 Dec 2026\n\nNEW (BLUET-1482)\n- Basic Information: new optional \"Type of Vehicle\" dropdown after Fuel type. Options: Sold Out, Side Flow, Other Makes. The blank first row clears the choice.\n- The choice is kept in the draft, sent to the DMS on upload and on resend from Waiting Upload, and shown again on re-edit.\n- A blank choice is sent as \"not set\", so it clears the value stored on the DMS vehicle.\n\nPLEASE CHECK\n- Type of Vehicle on a tablet (tested on a phone only so far).\n\nKNOWN ISSUE (not fixed in this build)\n- BLUET-1484: a successful upload from Waiting Upload can delete the photos of other drafts on the same device. Do not keep important drafts on the test device.\n\nStill included from 3.3.1 (60): BLUET-1465, BLUET-1466, and the QA simulated meter on the coating NEXT button.",
       "account": "account2",
       "builds": [
+        {
+          "buildKey": "f0c0e42a090607e96c76d823a57c23cd",
+          "version": "3.5.0",
+          "buildVersion": "21",
+          "fileSize": 91160662,
+          "created": "2026-12-22 02:46:52",
+          "changelog": "Blue-T Dev 3.5.0 (62) - Cambodia, dev server\nBranch dev-cambodia 4cbcd95e, 22 Dec 2026\n\nNEW (BLUET-1482)\n- Basic Information: new optional \"Type of Vehicle\" dropdown after Fuel type. Options: Sold Out, Side Flow, Other Makes. The blank first row clears the choice.\n- The choice is kept in the draft, sent to the DMS on upload and on resend from Waiting Upload, and shown again on re-edit.\n- A blank choice is sent as \"not set\", so it clears the value stored on the DMS vehicle.\n\nPLEASE CHECK\n- Type of Vehicle on a tablet (tested on a phone only so far).\n\nKNOWN ISSUE (not fixed in this build)\n- BLUET-1484: a successful upload from Waiting Upload can delete the photos of other drafts on the same device. Do not keep important drafts on the test device.\n\nStill included from 3.3.1 (60): BLUET-1465, BLUET-1466, and the QA simulated meter on the coating NEXT button."
+        },
         {
           "buildKey": "eef153ca8491805012060e202840b03c",
           "version": "3.3.1",
