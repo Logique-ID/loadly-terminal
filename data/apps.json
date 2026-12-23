@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T23:58:14.729Z",
+  "generatedAt": "2026-12-23T03:54:27.649Z",
   "apps": [
     {
       "appKey": "cbfb03b9f6f6df89afd977a68ecce85b",
@@ -1105,26 +1105,34 @@
     },
     {
       "appKey": "3bc8caec9367b0b71f05bb170bbe8cbf",
-      "buildKey": "5fe6f509b7c6d5a479ed24027f7ea354",
+      "buildKey": "f6952e9910af4deff6d8e857b016a3ed",
       "name": "Blue-T Dev",
-      "icon": "https://loadly.io/image/view/app_icons/4d2d26627e0a8a8709a941948fcbdcf3/120",
+      "icon": "https://loadly.io/image/view/app_icons/291f5c4160696563b4571e28c2aa909d/120",
       "platform": "Android",
-      "version": "3.5.0",
-      "buildVersion": "22",
+      "version": "3.6.0",
+      "buildVersion": "23",
       "identifier": "com.toyotatsusho.automotive.bluetsrilanka.dev",
-      "fileSize": 89822514,
+      "fileSize": 89953586,
       "shortcut": "blue-t-cam-dev",
       "installUrl": "https://loadly.io/blue-t-cam-dev",
       "channels": [],
-      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/52d7df1679dd3dc7f3ab55587ac40157aee49ef22580534f197295d8c87db8e2",
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/8f13331e08baffe9cf7b6212720d65fd6ee399863e9af844cd5b7675471695d5",
       "protection": "Public",
       "isProtected": false,
       "downloadable": true,
-      "created": "2026-12-22 04:59:41",
-      "updated": "2026-12-22 04:59:41",
-      "changelog": "Dev Cambodia 3.5.0 (63): BLUET-1484 fix, uploading or deleting one vehicle no longer deletes other vehicles' photos. Keep photos choice is respected. Warning when photos are missing before upload. Includes BLUET-1482 Type of Vehicle.",
+      "created": "2026-12-23 03:22:14",
+      "updated": "2026-12-23 03:22:14",
+      "changelog": "3.6.0 (64) dev: app event logs for photos and drafts (BLUET-1485), photo deletion fix (BLUET-1484), Type of Vehicle field, crash reporting.",
       "account": "account2",
       "builds": [
+        {
+          "buildKey": "f6952e9910af4deff6d8e857b016a3ed",
+          "version": "3.6.0",
+          "buildVersion": "23",
+          "fileSize": 89953586,
+          "created": "2026-12-23 03:22:14",
+          "changelog": "3.6.0 (64) dev: app event logs for photos and drafts (BLUET-1485), photo deletion fix (BLUET-1484), Type of Vehicle field, crash reporting."
+        },
         {
           "buildKey": "5fe6f509b7c6d5a479ed24027f7ea354",
           "version": "3.5.0",
