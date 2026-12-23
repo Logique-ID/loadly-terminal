@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T11:03:27.766Z",
+  "generatedAt": "2026-12-23T18:03:06.997Z",
   "apps": [
     {
       "appKey": "cbfb03b9f6f6df89afd977a68ecce85b",
@@ -841,26 +841,34 @@
     },
     {
       "appKey": "c07fd875d5499cf6b032d097cf3daea2",
-      "buildKey": "256fa59ed2e1b7abaf4554be24817423",
+      "buildKey": "60799e95be117f26a995c393af3ff9c4",
       "name": "Blue-T Cambodia",
-      "icon": "https://loadly.io/image/view/app_icons/20611de10f02a145a9a21281d7d50297/120",
+      "icon": "https://loadly.io/image/view/app_icons/25e86f0e2e21ea8dcbece832234cf784/120",
       "platform": "Android",
-      "version": "3.4.0",
-      "buildVersion": "8",
+      "version": "3.6.0",
+      "buildVersion": "9",
       "identifier": "com.toyotatsusho.automotive.bluetcambodia",
-      "fileSize": 89785300,
+      "fileSize": 89917904,
       "shortcut": "blue-t-cambodia",
       "installUrl": "https://loadly.io/blue-t-cambodia",
       "channels": [],
-      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/ad2fe79cde21274517d0068936e5967a6c596ec02b36b399572c6bec7345f24d",
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/2c4e477477fe80c3d4b030f95771d5da1e5237f4fb83313ef7bf482f7e8bc326",
       "protection": "Public",
       "isProtected": false,
       "downloadable": true,
-      "created": "2026-12-21 11:42:07",
-      "updated": "2026-12-21 11:42:07",
-      "changelog": "3.4.0 (61) - BLUET-1465 Coating & Frame Logic start Left Front Door, BLUET-1466 Coating 9 points",
+      "created": "2026-12-23 12:34:17",
+      "updated": "2026-12-23 12:34:17",
+      "changelog": "3.6.0 (65) - BLUET-1484 Fix photos of other drafts being deleted after an upload. BLUET-1485 Event logs for photos, drafts and uploads. Install over the existing app; do not uninstall, because that deletes local drafts.",
       "account": "account2",
       "builds": [
+        {
+          "buildKey": "60799e95be117f26a995c393af3ff9c4",
+          "version": "3.6.0",
+          "buildVersion": "9",
+          "fileSize": 89917904,
+          "created": "2026-12-23 12:34:17",
+          "changelog": "3.6.0 (65) - BLUET-1484 Fix photos of other drafts being deleted after an upload. BLUET-1485 Event logs for photos, drafts and uploads. Install over the existing app; do not uninstall, because that deletes local drafts."
+        },
         {
           "buildKey": "256fa59ed2e1b7abaf4554be24817423",
           "version": "3.4.0",
