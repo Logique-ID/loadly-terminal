@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T03:54:27.649Z",
+  "generatedAt": "2026-12-23T11:03:27.766Z",
   "apps": [
     {
       "appKey": "cbfb03b9f6f6df89afd977a68ecce85b",
@@ -1105,26 +1105,34 @@
     },
     {
       "appKey": "3bc8caec9367b0b71f05bb170bbe8cbf",
-      "buildKey": "f6952e9910af4deff6d8e857b016a3ed",
+      "buildKey": "87be4d21e5e4c1653123faa62a650944",
       "name": "Blue-T Dev",
-      "icon": "https://loadly.io/image/view/app_icons/291f5c4160696563b4571e28c2aa909d/120",
+      "icon": "https://loadly.io/image/view/app_icons/8bfa4516a968b4367a8e396cfb381154/120",
       "platform": "Android",
       "version": "3.6.0",
-      "buildVersion": "23",
+      "buildVersion": "24",
       "identifier": "com.toyotatsusho.automotive.bluetsrilanka.dev",
       "fileSize": 89953586,
       "shortcut": "blue-t-cam-dev",
       "installUrl": "https://loadly.io/blue-t-cam-dev",
       "channels": [],
-      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/8f13331e08baffe9cf7b6212720d65fd6ee399863e9af844cd5b7675471695d5",
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/ebb8651fc696a236ba234a00b4ac9d251ab077759a17fc304d1572d76316fce6",
       "protection": "Public",
       "isProtected": false,
       "downloadable": true,
-      "created": "2026-12-23 03:22:14",
-      "updated": "2026-12-23 03:22:14",
-      "changelog": "3.6.0 (64) dev: app event logs for photos and drafts (BLUET-1485), photo deletion fix (BLUET-1484), Type of Vehicle field, crash reporting.",
+      "created": "2026-12-23 08:52:48",
+      "updated": "2026-12-23 08:52:48",
+      "changelog": "3.6.0 (65) dev, BLUET-1485: app_restored is also logged when the app is opened again after a crash; back-button discard now logs draft_data and photo_files instead of data_kept.",
       "account": "account2",
       "builds": [
+        {
+          "buildKey": "87be4d21e5e4c1653123faa62a650944",
+          "version": "3.6.0",
+          "buildVersion": "24",
+          "fileSize": 89953586,
+          "created": "2026-12-23 08:52:48",
+          "changelog": "3.6.0 (65) dev, BLUET-1485: app_restored is also logged when the app is opened again after a crash; back-button discard now logs draft_data and photo_files instead of data_kept."
+        },
         {
           "buildKey": "f6952e9910af4deff6d8e857b016a3ed",
           "version": "3.6.0",
