@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T03:00:27.199Z",
+  "generatedAt": "2026-12-24T09:48:05.449Z",
   "apps": [
     {
       "appKey": "cbfb03b9f6f6df89afd977a68ecce85b",
@@ -1685,26 +1685,34 @@
     },
     {
       "appKey": "d00c07555bf799bc41e4272390534442",
-      "buildKey": "01dd39e15f40269ee1682842a1eb5665",
+      "buildKey": "6d8971138f5bfe7487bd17f2c75c876e",
       "name": "[DEV] JBA BASTK",
-      "icon": "https://loadly.io/image/view/app_icons/f0a2666d13e1ecc1d70e4b165bf0b916/120",
+      "icon": "https://loadly.io/image/view/app_icons/09ebe8a3972335d3451d2c7e5caa5ce3/120",
       "platform": "Android",
-      "version": "2.11.0-jbadev",
-      "buildVersion": "2",
+      "version": "2.12.0-jbadev",
+      "buildVersion": "3",
       "identifier": "id.logique.jbabastkjba.dev",
-      "fileSize": 18852084,
+      "fileSize": 18852331,
       "shortcut": "jba-ebastk-dev",
       "installUrl": "https://loadly.io/jba-ebastk-dev",
       "channels": [],
-      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/ce6af9c2de5483bc7e44b0326d357e7f812f3255b51294f232da773d1179cd48",
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/cf883507205d1aa282fe16ba2b2408449be6ea4a49cf54a265f6550b1ab256e8",
       "protection": "Public",
       "isProtected": false,
       "downloadable": true,
-      "created": "2026-10-06 04:50:37",
-      "updated": "2026-10-06 04:50:37",
+      "created": "2026-12-24 07:47:26",
+      "updated": "2026-12-24 07:47:26",
       "changelog": "",
       "account": "default",
       "builds": [
+        {
+          "buildKey": "6d8971138f5bfe7487bd17f2c75c876e",
+          "version": "2.12.0-jbadev",
+          "buildVersion": "3",
+          "fileSize": 18852331,
+          "created": "2026-12-24 07:47:26",
+          "changelog": ""
+        },
         {
           "buildKey": "01dd39e15f40269ee1682842a1eb5665",
           "version": "2.11.0-jbadev",
