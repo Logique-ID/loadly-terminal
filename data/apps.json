@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T07:07:27.768Z",
+  "generatedAt": "2026-12-28T18:01:20.694Z",
   "apps": [
     {
       "appKey": "cbfb03b9f6f6df89afd977a68ecce85b",
@@ -1819,26 +1819,42 @@
     },
     {
       "appKey": "168f71265ff50e97ae9ed249293ceb1f",
-      "buildKey": "48e273c44c1e1948858ff39e91c6d609",
+      "buildKey": "1f81f8f4311019191ae9d23ed9656f70",
       "name": "[DEV] JBA Indonesia",
-      "icon": "https://loadly.io/image/view/app_icons/62aa39256c782d43bfa97761caa6089c/120",
+      "icon": "https://loadly.io/image/view/app_icons/595c12c3e993e04b4eb67e878020a03c/120",
       "platform": "Android",
-      "version": "4.3.0-dev-",
-      "buildVersion": "49",
+      "version": "4.4.0-dev-",
+      "buildVersion": "51",
       "identifier": "id.logique.jbabiddingrevamp.dev",
-      "fileSize": 193063750,
+      "fileSize": 193078346,
       "shortcut": "jba-bidding-dev",
       "installUrl": "https://loadly.io/jba-bidding-dev",
       "channels": [],
-      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/f62f884e06aea390887253a5f13f462ab86b202c3620c38465ba8ba673db7451",
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/32e95f33be42fa6e52b6955a77e773ca3913bd09593d11f93fc1825300843636",
       "protection": "Public",
       "isProtected": false,
       "downloadable": true,
-      "created": "2026-12-18 09:08:22",
-      "updated": "2026-12-18 09:08:22",
-      "changelog": "- feat(JBACR-1914): add base-price note to the MoU popup\n- feat: add universal APK distribution option for Firebase and Loadly\n- fix(JBACR-1788): keep picked upload files until submit\n- ci: sync-github tidak butuh GITLAB_API_TOKEN\n- ci: sync GitLab ke GitHub via fast-forward",
+      "created": "2026-12-28 11:11:28",
+      "updated": "2026-12-28 11:11:28",
+      "changelog": "- fix(JBACR-1991): jangan isi \"Lainnya\" ke field Bank Lainnya\n- fix(JBACR-1991): samakan pilihan bank di semua form dengan form profil\n- feat(JBACR-1947): show wanprestasi cards in Riwayat Pembayaran > Pelunasan",
       "account": "default",
       "builds": [
+        {
+          "buildKey": "1f81f8f4311019191ae9d23ed9656f70",
+          "version": "4.4.0-dev-",
+          "buildVersion": "51",
+          "fileSize": 193078346,
+          "created": "2026-12-28 11:11:28",
+          "changelog": "- fix(JBACR-1991): jangan isi \"Lainnya\" ke field Bank Lainnya\n- fix(JBACR-1991): samakan pilihan bank di semua form dengan form profil\n- feat(JBACR-1947): show wanprestasi cards in Riwayat Pembayaran > Pelunasan"
+        },
+        {
+          "buildKey": "f0e4348ae6939c3f3f862047f41bc83a",
+          "version": "4.4.0-dev-",
+          "buildVersion": "50",
+          "fileSize": 193075466,
+          "created": "2026-12-28 08:00:55",
+          "changelog": "- feat(JBACR-1947): show wanprestasi cards in Riwayat Pembayaran > Pelunasan"
+        },
         {
           "buildKey": "48e273c44c1e1948858ff39e91c6d609",
           "version": "4.3.0-dev-",
