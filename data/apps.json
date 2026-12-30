@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T02:57:38.522Z",
+  "generatedAt": "2026-12-30T10:04:36.419Z",
   "apps": [
     {
       "appKey": "cbfb03b9f6f6df89afd977a68ecce85b",
@@ -1819,26 +1819,42 @@
     },
     {
       "appKey": "168f71265ff50e97ae9ed249293ceb1f",
-      "buildKey": "1f81f8f4311019191ae9d23ed9656f70",
+      "buildKey": "4d31c9f97622668cdb8036fcc7bb46bd",
       "name": "[DEV] JBA Indonesia",
-      "icon": "https://loadly.io/image/view/app_icons/595c12c3e993e04b4eb67e878020a03c/120",
+      "icon": "https://loadly.io/image/view/app_icons/8b7cd072d2d216344ae82f017a7b1f13/120",
       "platform": "Android",
       "version": "4.4.0-dev-",
-      "buildVersion": "51",
+      "buildVersion": "53",
       "identifier": "id.logique.jbabiddingrevamp.dev",
-      "fileSize": 193078346,
+      "fileSize": 193148798,
       "shortcut": "jba-bidding-dev",
       "installUrl": "https://loadly.io/jba-bidding-dev",
       "channels": [],
-      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/32e95f33be42fa6e52b6955a77e773ca3913bd09593d11f93fc1825300843636",
+      "qrCodeUrl": "https://loadly.io/app/qrcodeHistory/02ac39246d74b00657b03bfc23a7ebde621018ac254391d8d45c2c20bad013f9",
       "protection": "Public",
       "isProtected": false,
       "downloadable": true,
-      "created": "2026-12-28 11:11:28",
-      "updated": "2026-12-28 11:11:28",
-      "changelog": "- fix(JBACR-1991): jangan isi \"Lainnya\" ke field Bank Lainnya\n- fix(JBACR-1991): samakan pilihan bank di semua form dengan form profil\n- feat(JBACR-1947): show wanprestasi cards in Riwayat Pembayaran > Pelunasan",
+      "created": "2026-12-30 07:42:29",
+      "updated": "2026-12-30 07:42:29",
+      "changelog": "- fix(JBACR-1946): remove WhatsApp JBA button from wanprestasi screens\n- fix(JBACR-1947): key pelunasan cards by item",
       "account": "default",
       "builds": [
+        {
+          "buildKey": "4d31c9f97622668cdb8036fcc7bb46bd",
+          "version": "4.4.0-dev-",
+          "buildVersion": "53",
+          "fileSize": 193148798,
+          "created": "2026-12-30 07:42:29",
+          "changelog": "- fix(JBACR-1946): remove WhatsApp JBA button from wanprestasi screens\n- fix(JBACR-1947): key pelunasan cards by item"
+        },
+        {
+          "buildKey": "19b403f3d2c4e80623fa14f8e8365d8a",
+          "version": "4.4.0-dev-",
+          "buildVersion": "52",
+          "fileSize": 193151018,
+          "created": "2026-12-30 04:24:52",
+          "changelog": "- feat(JBACR-1949): wanprestasi detail, deposit deduction and membership info\n- feat(JBACR-1948): due-soon warning and locked overdue units"
+        },
         {
           "buildKey": "1f81f8f4311019191ae9d23ed9656f70",
           "version": "4.4.0-dev-",
